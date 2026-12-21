@@ -1,0 +1,6785 @@
+{
+  "reference": "Inferred only vs synthetic hidden CAD",
+  "physical": null,
+  "policy_pct": {
+    "band": 0,
+    "circle": 0,
+    "ellipse": 0,
+    "petal": 0,
+    "scroll": 0,
+    "teardrop": 0
+  },
+  "overall": {
+    "n": 288,
+    "accepted": 83,
+    "rejected_fraction": 0.7118055555555556,
+    "unmatched": 1,
+    "other_bridges": 2,
+    "g1": {
+      "mean_mm": 0.04915832272620746,
+      "mean_p95_mm": 0.09658786864516822,
+      "max_mm": 0.4794029544960245,
+      "mean_tangent_deg": 9.499598927734182,
+      "mean_area_abs_pct": 6.635013544439826
+    },
+    "chord": {
+      "mean_mm": 0.16414109809136543,
+      "mean_p95_mm": 0.2589895567538029,
+      "max_mm": 0.7302418681834731,
+      "mean_tangent_deg": 57.64597086052802,
+      "mean_area_abs_pct": 20.96426929419374
+    },
+    "worse": 6
+  },
+  "groups": {
+    "level": {
+      "10": {
+        "n": 48,
+        "accepted": 20,
+        "rejected_fraction": 0.5833333333333333,
+        "unmatched": 0,
+        "other_bridges": 1,
+        "g1": {
+          "mean_mm": 0.0453474189258528,
+          "mean_p95_mm": 0.07777602688484911,
+          "max_mm": 0.17648062979733892,
+          "mean_tangent_deg": 11.482937747450341,
+          "mean_area_abs_pct": 4.449853660339653
+        },
+        "chord": {
+          "mean_mm": 0.10003008978456698,
+          "mean_p95_mm": 0.15471569296692772,
+          "max_mm": 0.26327147350936775,
+          "mean_tangent_deg": 50.949293173217356,
+          "mean_area_abs_pct": 8.676639898280811
+        },
+        "worse": 4
+      },
+      "20": {
+        "n": 48,
+        "accepted": 23,
+        "rejected_fraction": 0.5208333333333333,
+        "unmatched": 0,
+        "other_bridges": 1,
+        "g1": {
+          "mean_mm": 0.0644355525398114,
+          "mean_p95_mm": 0.12022276375755013,
+          "max_mm": 0.4794029544960245,
+          "mean_tangent_deg": 13.127065257992317,
+          "mean_area_abs_pct": 9.379551109565396
+        },
+        "chord": {
+          "mean_mm": 0.13166593374633354,
+          "mean_p95_mm": 0.20683315875067837,
+          "max_mm": 0.4815449013358775,
+          "mean_tangent_deg": 51.83286461912729,
+          "mean_area_abs_pct": 16.60860555170571
+        },
+        "worse": 2
+      },
+      "30": {
+        "n": 48,
+        "accepted": 20,
+        "rejected_fraction": 0.5833333333333333,
+        "unmatched": 0,
+        "other_bridges": 0,
+        "g1": {
+          "mean_mm": 0.038918178102010245,
+          "mean_p95_mm": 0.08941428842339003,
+          "max_mm": 0.33784304655050035,
+          "mean_tangent_deg": 5.114623695383015,
+          "mean_area_abs_pct": 5.4086517188068015
+        },
+        "chord": {
+          "mean_mm": 0.18448156639977648,
+          "mean_p95_mm": 0.29799935526206267,
+          "max_mm": 0.5787113162764916,
+          "mean_tangent_deg": 59.91761195982191,
+          "mean_area_abs_pct": 23.999942486274612
+        },
+        "worse": 0
+      },
+      "40": {
+        "n": 48,
+        "accepted": 14,
+        "rejected_fraction": 0.7083333333333333,
+        "unmatched": 1,
+        "other_bridges": 0,
+        "g1": {
+          "mean_mm": 0.03436973226318998,
+          "mean_p95_mm": 0.06987449109815395,
+          "max_mm": 0.18246904837554773,
+          "mean_tangent_deg": 5.931706091411665,
+          "mean_area_abs_pct": 4.937092616223997
+        },
+        "chord": {
+          "mean_mm": 0.22451908355128372,
+          "mean_p95_mm": 0.3430714316459284,
+          "max_mm": 0.43124169412217744,
+          "mean_tangent_deg": 65.42883382314493,
+          "mean_area_abs_pct": 31.20621004401853
+        },
+        "worse": 0
+      },
+      "50": {
+        "n": 48,
+        "accepted": 5,
+        "rejected_fraction": 0.8958333333333334,
+        "unmatched": 0,
+        "other_bridges": 0,
+        "g1": {
+          "mean_mm": 0.05796152367037992,
+          "mean_p95_mm": 0.1451783961653733,
+          "max_mm": 0.37286283635023953,
+          "mean_tangent_deg": 8.932364654986879,
+          "mean_area_abs_pct": 8.861204972458975
+        },
+        "chord": {
+          "mean_mm": 0.2833097029215785,
+          "mean_p95_mm": 0.463552825808088,
+          "max_mm": 0.7302418681834731,
+          "mean_tangent_deg": 76.36485668359414,
+          "mean_area_abs_pct": 42.530028581483364
+        },
+        "worse": 0
+      },
+      "60": {
+        "n": 48,
+        "accepted": 1,
+        "rejected_fraction": 0.9791666666666666,
+        "unmatched": 0,
+        "other_bridges": 0,
+        "g1": {
+          "mean_mm": 0.14182726726573672,
+          "mean_p95_mm": 0.20372836875950515,
+          "max_mm": 0.20516357359304294,
+          "mean_tangent_deg": 26.887272656748983,
+          "mean_area_abs_pct": 24.381019596141474
+        },
+        "chord": {
+          "mean_mm": 0.3453458574049254,
+          "mean_p95_mm": 0.5639054226367932,
+          "max_mm": 0.567845479460813,
+          "mean_tangent_deg": 77.2936355811137,
+          "mean_area_abs_pct": 54.96769251406432
+        },
+        "worse": 0
+      }
+    },
+    "shape": {
+      "band": {
+        "n": 48,
+        "accepted": 1,
+        "rejected_fraction": 0.9791666666666666,
+        "unmatched": 0,
+        "other_bridges": 1,
+        "g1": {
+          "mean_mm": 0.11821021215754486,
+          "mean_p95_mm": 0.4145119223779354,
+          "max_mm": 0.4794029544960245,
+          "mean_tangent_deg": 54.76291743133561,
+          "mean_area_abs_pct": 37.28815908181067
+        },
+        "chord": {
+          "mean_mm": 0.16005479554747626,
+          "mean_p95_mm": 0.4230909529306759,
+          "max_mm": 0.4815449013358775,
+          "mean_tangent_deg": 22.061286404953897,
+          "mean_area_abs_pct": 47.942381147875345
+        },
+        "worse": 0
+      },
+      "circle": {
+        "n": 48,
+        "accepted": 33,
+        "rejected_fraction": 0.3125,
+        "unmatched": 0,
+        "other_bridges": 0,
+        "g1": {
+          "mean_mm": 0.0388255783835788,
+          "mean_p95_mm": 0.0707485803260542,
+          "max_mm": 0.17648062979733892,
+          "mean_tangent_deg": 7.019082473902729,
+          "mean_area_abs_pct": 4.410274654643241
+        },
+        "chord": {
+          "mean_mm": 0.17480541328488103,
+          "mean_p95_mm": 0.2562426455419289,
+          "max_mm": 0.43124169412217744,
+          "mean_tangent_deg": 61.58661928830656,
+          "mean_area_abs_pct": 21.08608665425104
+        },
+        "worse": 3
+      },
+      "ellipse": {
+        "n": 48,
+        "accepted": 16,
+        "rejected_fraction": 0.6666666666666667,
+        "unmatched": 0,
+        "other_bridges": 0,
+        "g1": {
+          "mean_mm": 0.060857937580914415,
+          "mean_p95_mm": 0.10819923521319863,
+          "max_mm": 0.2627438341398063,
+          "mean_tangent_deg": 10.789122006628386,
+          "mean_area_abs_pct": 9.001033156106846
+        },
+        "chord": {
+          "mean_mm": 0.1251605383665141,
+          "mean_p95_mm": 0.18525221567232086,
+          "max_mm": 0.4380511455772432,
+          "mean_tangent_deg": 55.3701462200149,
+          "mean_area_abs_pct": 16.25077988587531
+        },
+        "worse": 2
+      },
+      "petal": {
+        "n": 48,
+        "accepted": 12,
+        "rejected_fraction": 0.75,
+        "unmatched": 0,
+        "other_bridges": 0,
+        "g1": {
+          "mean_mm": 0.04650512840987187,
+          "mean_p95_mm": 0.09485921736756787,
+          "max_mm": 0.18246904837554773,
+          "mean_tangent_deg": 12.170273951695249,
+          "mean_area_abs_pct": 5.763646559058269
+        },
+        "chord": {
+          "mean_mm": 0.15574218185200198,
+          "mean_p95_mm": 0.271247824675876,
+          "max_mm": 0.3986376581406747,
+          "mean_tangent_deg": 56.24170402825689,
+          "mean_area_abs_pct": 19.590343672935774
+        },
+        "worse": 0
+      },
+      "scroll": {
+        "n": 48,
+        "accepted": 0,
+        "rejected_fraction": 1.0,
+        "unmatched": 1,
+        "other_bridges": 1
+      },
+      "teardrop": {
+        "n": 48,
+        "accepted": 21,
+        "rejected_fraction": 0.5625,
+        "unmatched": 0,
+        "other_bridges": 0,
+        "g1": {
+          "mean_mm": 0.05470942596411812,
+          "mean_p95_mm": 0.11419426917091649,
+          "max_mm": 0.37286283635023953,
+          "mean_tangent_deg": 8.733563447876874,
+          "mean_area_abs_pct": 7.366600585574245
+        },
+        "chord": {
+          "mean_mm": 0.18207632912126326,
+          "mean_p95_mm": 0.3046678860896983,
+          "max_mm": 0.7302418681834731,
+          "mean_tangent_deg": 55.68443193549689,
+          "mean_area_abs_pct": 23.864500401461253
+        },
+        "worse": 1
+      }
+    },
+    "corner": {
+      "False": {
+        "n": 130,
+        "accepted": 39,
+        "rejected_fraction": 0.7,
+        "unmatched": 1,
+        "other_bridges": 1,
+        "g1": {
+          "mean_mm": 0.05091538121548479,
+          "mean_p95_mm": 0.09569662073584673,
+          "max_mm": 0.4794029544960245,
+          "mean_tangent_deg": 10.842881722109347,
+          "mean_area_abs_pct": 7.4273307298617555
+        },
+        "chord": {
+          "mean_mm": 0.17134338561471,
+          "mean_p95_mm": 0.28315212551173174,
+          "max_mm": 0.7302418681834731,
+          "mean_tangent_deg": 55.72195294141544,
+          "mean_area_abs_pct": 21.80101950468881
+        },
+        "worse": 1
+      },
+      "True": {
+        "n": 158,
+        "accepted": 44,
+        "rejected_fraction": 0.7215189873417722,
+        "unmatched": 0,
+        "other_bridges": 1,
+        "g1": {
+          "mean_mm": 0.047600929974348,
+          "mean_p95_mm": 0.09737783838297592,
+          "max_mm": 0.2627438341398063,
+          "mean_tangent_deg": 8.308961905447104,
+          "mean_area_abs_pct": 5.932732402815842
+        },
+        "chord": {
+          "mean_mm": 0.1577572523320373,
+          "mean_p95_mm": 0.23757273444563864,
+          "max_mm": 0.4380511455772432,
+          "mean_tangent_deg": 59.35135037974144,
+          "mean_area_abs_pct": 20.222604334891294
+        },
+        "worse": 5
+      }
+    },
+    "shape_level": {
+      "band 10": {
+        "n": 8,
+        "accepted": 0,
+        "rejected_fraction": 1.0,
+        "unmatched": 0,
+        "other_bridges": 0
+      },
+      "band 20": {
+        "n": 8,
+        "accepted": 1,
+        "rejected_fraction": 0.875,
+        "unmatched": 0,
+        "other_bridges": 1,
+        "g1": {
+          "mean_mm": 0.11821021215754486,
+          "mean_p95_mm": 0.4145119223779354,
+          "max_mm": 0.4794029544960245,
+          "mean_tangent_deg": 54.76291743133561,
+          "mean_area_abs_pct": 37.28815908181067
+        },
+        "chord": {
+          "mean_mm": 0.16005479554747626,
+          "mean_p95_mm": 0.4230909529306759,
+          "max_mm": 0.4815449013358775,
+          "mean_tangent_deg": 22.061286404953897,
+          "mean_area_abs_pct": 47.942381147875345
+        },
+        "worse": 0
+      },
+      "band 30": {
+        "n": 8,
+        "accepted": 0,
+        "rejected_fraction": 1.0,
+        "unmatched": 0,
+        "other_bridges": 0
+      },
+      "band 40": {
+        "n": 8,
+        "accepted": 0,
+        "rejected_fraction": 1.0,
+        "unmatched": 0,
+        "other_bridges": 0
+      },
+      "band 50": {
+        "n": 8,
+        "accepted": 0,
+        "rejected_fraction": 1.0,
+        "unmatched": 0,
+        "other_bridges": 0
+      },
+      "band 60": {
+        "n": 8,
+        "accepted": 0,
+        "rejected_fraction": 1.0,
+        "unmatched": 0,
+        "other_bridges": 0
+      },
+      "circle 10": {
+        "n": 8,
+        "accepted": 8,
+        "rejected_fraction": 0.0,
+        "unmatched": 0,
+        "other_bridges": 0,
+        "g1": {
+          "mean_mm": 0.06284427258294015,
+          "mean_p95_mm": 0.10148915378756021,
+          "max_mm": 0.17648062979733892,
+          "mean_tangent_deg": 13.238403655728456,
+          "mean_area_abs_pct": 6.356809729730964
+        },
+        "chord": {
+          "mean_mm": 0.08973714833440112,
+          "mean_p95_mm": 0.1267799635085142,
+          "max_mm": 0.16664895965234322,
+          "mean_tangent_deg": 45.734681201021814,
+          "mean_area_abs_pct": 8.049824540900328
+        },
+        "worse": 3
+      },
+      "circle 20": {
+        "n": 8,
+        "accepted": 8,
+        "rejected_fraction": 0.0,
+        "unmatched": 0,
+        "other_bridges": 0,
+        "g1": {
+          "mean_mm": 0.04720301633394361,
+          "mean_p95_mm": 0.08608193940826481,
+          "max_mm": 0.14010492955871667,
+          "mean_tangent_deg": 7.957103074245428,
+          "mean_area_abs_pct": 5.834740139730666
+        },
+        "chord": {
+          "mean_mm": 0.14381152102274652,
+          "mean_p95_mm": 0.20448830875981702,
+          "max_mm": 0.2643786526953835,
+          "mean_tangent_deg": 56.080786088818854,
+          "mean_area_abs_pct": 15.503194003245383
+        },
+        "worse": 0
+      },
+      "circle 30": {
+        "n": 8,
+        "accepted": 8,
+        "rejected_fraction": 0.0,
+        "unmatched": 0,
+        "other_bridges": 0,
+        "g1": {
+          "mean_mm": 0.023689312760122927,
+          "mean_p95_mm": 0.051781608582205936,
+          "max_mm": 0.13278390461309897,
+          "mean_tangent_deg": 3.1092668894634,
+          "mean_area_abs_pct": 3.0203944401475322
+        },
+        "chord": {
+          "mean_mm": 0.19471569271115136,
+          "mean_p95_mm": 0.2860522017377852,
+          "max_mm": 0.34821756928727887,
+          "mean_tangent_deg": 65.73985505487194,
+          "mean_area_abs_pct": 23.89079330760859
+        },
+        "worse": 0
+      },
+      "circle 40": {
+        "n": 8,
+        "accepted": 7,
+        "rejected_fraction": 0.125,
+        "unmatched": 0,
+        "other_bridges": 0,
+        "g1": {
+          "mean_mm": 0.023953543809674988,
+          "mean_p95_mm": 0.04835771484164082,
+          "max_mm": 0.08444102212593307,
+          "mean_tangent_deg": 3.809867851652401,
+          "mean_area_abs_pct": 2.803108450220163
+        },
+        "chord": {
+          "mean_mm": 0.2519064053825026,
+          "mean_p95_mm": 0.3816545004919414,
+          "max_mm": 0.43124169412217744,
+          "mean_tangent_deg": 74.89639132373499,
+          "mean_area_abs_pct": 33.25668273671071
+        },
+        "worse": 0
+      },
+      "circle 50": {
+        "n": 8,
+        "accepted": 2,
+        "rejected_fraction": 0.75,
+        "unmatched": 0,
+        "other_bridges": 0,
+        "g1": {
+          "mean_mm": 0.02183823328716108,
+          "mean_p95_mm": 0.040688766322027864,
+          "max_mm": 0.04803726045569595,
+          "mean_tangent_deg": 5.261228860862482,
+          "mean_area_abs_pct": 2.110874987406264
+        },
+        "chord": {
+          "mean_mm": 0.28955945208858225,
+          "mean_p95_mm": 0.42293100369556613,
+          "max_mm": 0.42721085250548707,
+          "mean_tangent_deg": 83.82055924513537,
+          "mean_area_abs_pct": 41.746792809637526
+        },
+        "worse": 0
+      },
+      "circle 60": {
+        "n": 8,
+        "accepted": 0,
+        "rejected_fraction": 1.0,
+        "unmatched": 0,
+        "other_bridges": 0
+      },
+      "ellipse 10": {
+        "n": 8,
+        "accepted": 6,
+        "rejected_fraction": 0.25,
+        "unmatched": 0,
+        "other_bridges": 0,
+        "g1": {
+          "mean_mm": 0.03661440051461159,
+          "mean_p95_mm": 0.06827793678564946,
+          "max_mm": 0.1348657658799408,
+          "mean_tangent_deg": 8.818480297920694,
+          "mean_area_abs_pct": 3.931092320976487
+        },
+        "chord": {
+          "mean_mm": 0.10064623214217,
+          "mean_p95_mm": 0.15580972222810632,
+          "max_mm": 0.1930320021591118,
+          "mean_tangent_deg": 55.42167649862978,
+          "mean_area_abs_pct": 8.949863081022107
+        },
+        "worse": 1
+      },
+      "ellipse 20": {
+        "n": 8,
+        "accepted": 7,
+        "rejected_fraction": 0.125,
+        "unmatched": 0,
+        "other_bridges": 0,
+        "g1": {
+          "mean_mm": 0.07900952600689144,
+          "mean_p95_mm": 0.12610388793761657,
+          "max_mm": 0.19488602488537543,
+          "mean_tangent_deg": 13.310787946580104,
+          "mean_area_abs_pct": 11.939688087038048
+        },
+        "chord": {
+          "mean_mm": 0.11097478654980268,
+          "mean_p95_mm": 0.15768985167074076,
+          "max_mm": 0.23537103488172226,
+          "mean_tangent_deg": 51.119148173965975,
+          "mean_area_abs_pct": 14.527536046398435
+        },
+        "worse": 1
+      },
+      "ellipse 30": {
+        "n": 8,
+        "accepted": 1,
+        "rejected_fraction": 0.875,
+        "unmatched": 0,
+        "other_bridges": 0,
+        "g1": {
+          "mean_mm": 0.0549558790840108,
+          "mean_p95_mm": 0.12097612979766958,
+          "max_mm": 0.12214883439764089,
+          "mean_tangent_deg": 0.460525816012801,
+          "mean_area_abs_pct": 10.131417135264886
+        },
+        "chord": {
+          "mean_mm": 0.11617261012775117,
+          "mean_p95_mm": 0.14652662161289481,
+          "max_mm": 0.14798867990280262,
+          "mean_tangent_deg": 56.09482687977637,
+          "mean_area_abs_pct": 20.7690697283338
+        },
+        "worse": 0
+      },
+      "ellipse 40": {
+        "n": 8,
+        "accepted": 0,
+        "rejected_fraction": 1.0,
+        "unmatched": 0,
+        "other_bridges": 0
+      },
+      "ellipse 50": {
+        "n": 8,
+        "accepted": 2,
+        "rejected_fraction": 0.75,
+        "unmatched": 0,
+        "other_bridges": 0,
+        "g1": {
+          "mean_mm": 0.07300901853735513,
+          "mean_p95_mm": 0.15890839866814782,
+          "max_mm": 0.2627438341398063,
+          "mean_tangent_deg": 13.039514438228233,
+          "mean_area_abs_pct": 13.360371413659694
+        },
+        "chord": {
+          "mean_mm": 0.2528475525174179,
+          "mean_p95_mm": 0.3894107670402077,
+          "max_mm": 0.4380511455772432,
+          "mean_tangent_deg": 69.73170821546081,
+          "mean_area_abs_pct": 41.92573881737475
+        },
+        "worse": 0
+      },
+      "ellipse 60": {
+        "n": 8,
+        "accepted": 0,
+        "rejected_fraction": 1.0,
+        "unmatched": 0,
+        "other_bridges": 0
+      },
+      "petal 10": {
+        "n": 8,
+        "accepted": 3,
+        "rejected_fraction": 0.625,
+        "unmatched": 0,
+        "other_bridges": 0,
+        "g1": {
+          "mean_mm": 0.03201550596641834,
+          "mean_p95_mm": 0.06355438077981775,
+          "max_mm": 0.07720333549610557,
+          "mean_tangent_deg": 13.710042611410081,
+          "mean_area_abs_pct": 2.1122195739402625
+        },
+        "chord": {
+          "mean_mm": 0.11648218467588488,
+          "mean_p95_mm": 0.21688259058125134,
+          "max_mm": 0.26327147350936775,
+          "mean_tangent_deg": 57.44863229265908,
+          "mean_area_abs_pct": 9.943591893608518
+        },
+        "worse": 0
+      },
+      "petal 20": {
+        "n": 8,
+        "accepted": 3,
+        "rejected_fraction": 0.625,
+        "unmatched": 0,
+        "other_bridges": 0,
+        "g1": {
+          "mean_mm": 0.0364920289986088,
+          "mean_p95_mm": 0.08788093605684089,
+          "max_mm": 0.13127946329541426,
+          "mean_tangent_deg": 10.500912982365705,
+          "mean_area_abs_pct": 1.9251069551104596
+        },
+        "chord": {
+          "mean_mm": 0.17227952771316046,
+          "mean_p95_mm": 0.3135345786123743,
+          "max_mm": 0.3470138953050102,
+          "mean_tangent_deg": 65.31181464833448,
+          "mean_area_abs_pct": 19.359696759990836
+        },
+        "worse": 0
+      },
+      "petal 30": {
+        "n": 8,
+        "accepted": 4,
+        "rejected_fraction": 0.5,
+        "unmatched": 0,
+        "other_bridges": 0,
+        "g1": {
+          "mean_mm": 0.04834287452725969,
+          "mean_p95_mm": 0.09830202919178942,
+          "max_mm": 0.1677666294070493,
+          "mean_tangent_deg": 7.942628652009283,
+          "mean_area_abs_pct": 7.349432373855041
+        },
+        "chord": {
+          "mean_mm": 0.17321593842014466,
+          "mean_p95_mm": 0.3035810022431195,
+          "max_mm": 0.3986376581406747,
+          "mean_tangent_deg": 55.819635230925456,
+          "mean_area_abs_pct": 24.597215752529436
+        },
+        "worse": 0
+      },
+      "petal 40": {
+        "n": 8,
+        "accepted": 2,
+        "rejected_fraction": 0.75,
+        "unmatched": 0,
+        "other_bridges": 0,
+        "g1": {
+          "mean_mm": 0.07958371895717113,
+          "mean_p95_mm": 0.14539827056684038,
+          "max_mm": 0.18246904837554773,
+          "mean_tangent_deg": 20.81995301548924,
+          "mean_area_abs_pct": 13.827024813063439
+        },
+        "chord": {
+          "mean_mm": 0.15487864568815457,
+          "mean_p95_mm": 0.22469918977857856,
+          "max_mm": 0.24472433305764055,
+          "mean_tangent_deg": 41.67028329620009,
+          "mean_area_abs_pct": 24.392697552156733
+        },
+        "worse": 0
+      },
+      "petal 50": {
+        "n": 8,
+        "accepted": 0,
+        "rejected_fraction": 1.0,
+        "unmatched": 0,
+        "other_bridges": 0
+      },
+      "petal 60": {
+        "n": 8,
+        "accepted": 0,
+        "rejected_fraction": 1.0,
+        "unmatched": 0,
+        "other_bridges": 0
+      },
+      "scroll 10": {
+        "n": 8,
+        "accepted": 0,
+        "rejected_fraction": 1.0,
+        "unmatched": 0,
+        "other_bridges": 1
+      },
+      "scroll 20": {
+        "n": 8,
+        "accepted": 0,
+        "rejected_fraction": 1.0,
+        "unmatched": 0,
+        "other_bridges": 0
+      },
+      "scroll 30": {
+        "n": 8,
+        "accepted": 0,
+        "rejected_fraction": 1.0,
+        "unmatched": 0,
+        "other_bridges": 0
+      },
+      "scroll 40": {
+        "n": 8,
+        "accepted": 0,
+        "rejected_fraction": 1.0,
+        "unmatched": 1,
+        "other_bridges": 0
+      },
+      "scroll 50": {
+        "n": 8,
+        "accepted": 0,
+        "rejected_fraction": 1.0,
+        "unmatched": 0,
+        "other_bridges": 0
+      },
+      "scroll 60": {
+        "n": 8,
+        "accepted": 0,
+        "rejected_fraction": 1.0,
+        "unmatched": 0,
+        "other_bridges": 0
+      },
+      "teardrop 10": {
+        "n": 8,
+        "accepted": 3,
+        "rejected_fraction": 0.625,
+        "unmatched": 0,
+        "other_bridges": 0,
+        "g1": {
+          "mean_mm": 0.029487092288870077,
+          "mean_p95_mm": 0.04775884811438353,
+          "max_mm": 0.07598758881036716,
+          "mean_tangent_deg": 9.903505360474918,
+          "mean_area_abs_pct": 2.739794240421878
+        },
+        "chord": {
+          "mean_mm": 0.10979355404515205,
+          "mean_p95_mm": 0.16485601538601638,
+          "max_mm": 0.1831013352557642,
+          "mean_tangent_deg": 49.41081932880555,
+          "mean_area_abs_pct": 8.534749157151804
+        },
+        "worse": 0
+      },
+      "teardrop 20": {
+        "n": 8,
+        "accepted": 4,
+        "rejected_fraction": 0.5,
+        "unmatched": 0,
+        "other_bridges": 0,
+        "g1": {
+          "mean_mm": 0.08091014913562546,
+          "mean_p95_mm": 0.12889652626144008,
+          "max_mm": 0.17329606746034804,
+          "mean_tangent_deg": 14.706126083841607,
+          "mean_area_abs_pct": 10.602614461437604
+        },
+        "chord": {
+          "mean_mm": 0.10602685586203055,
+          "mean_p95_mm": 0.16343313268102036,
+          "max_mm": 0.2297165091740502,
+          "mean_tangent_deg": 41.91970749041441,
+          "mean_area_abs_pct": 12.564537977657848
+        },
+        "worse": 1
+      },
+      "teardrop 30": {
+        "n": 8,
+        "accepted": 7,
+        "rejected_fraction": 0.125,
+        "unmatched": 0,
+        "other_bridges": 0,
+        "g1": {
+          "mean_mm": 0.04864595468088171,
+          "mean_p95_mm": 0.12283552189218941,
+          "max_mm": 0.33784304655050035,
+          "mean_tangent_deg": 6.4553283382718805,
+          "mean_area_abs_pct": 6.354390317752964
+        },
+        "chord": {
+          "mean_mm": 0.18898134607114123,
+          "mean_p95_mm": 0.3301026943933711,
+          "max_mm": 0.5787113162764916,
+          "mean_tangent_deg": 56.15143299342633,
+          "mean_area_abs_pct": 24.244938646595994
+        },
+        "worse": 0
+      },
+      "teardrop 40": {
+        "n": 8,
+        "accepted": 5,
+        "rejected_fraction": 0.375,
+        "unmatched": 0,
+        "other_bridges": 0,
+        "g1": {
+          "mean_mm": 0.030866801420518508,
+          "mean_p95_mm": 0.0697884660697978,
+          "max_mm": 0.12679337422030384,
+          "mean_tangent_deg": 2.946980857443605,
+          "mean_area_abs_pct": 4.368697569893587
+        },
+        "chord": {
+          "mean_mm": 0.21403300813282894,
+          "mean_p95_mm": 0.3364040320084499,
+          "max_mm": 0.420948212376017,
+          "mean_tangent_deg": 61.6776735330968,
+          "mean_area_abs_pct": 31.0609532709942
+        },
+        "worse": 0
+      },
+      "teardrop 50": {
+        "n": 8,
+        "accepted": 1,
+        "rejected_fraction": 0.875,
+        "unmatched": 0,
+        "other_bridges": 0,
+        "g1": {
+          "mean_mm": 0.1001131147028672,
+          "mean_p95_mm": 0.32669765084651514,
+          "max_mm": 0.37286283635023953,
+          "mean_tangent_deg": 8.060336676752966,
+          "mean_area_abs_pct": 13.363532060162964
+        },
+        "chord": {
+          "mean_mm": 0.33173450539589205,
+          "mean_p95_mm": 0.6930805875688923,
+          "max_mm": 0.7302418681834731,
+          "mean_tangent_deg": 74.71974849677838,
+          "mean_area_abs_pct": 45.305079653392255
+        },
+        "worse": 0
+      },
+      "teardrop 60": {
+        "n": 8,
+        "accepted": 1,
+        "rejected_fraction": 0.875,
+        "unmatched": 0,
+        "other_bridges": 0,
+        "g1": {
+          "mean_mm": 0.14182726726573672,
+          "mean_p95_mm": 0.20372836875950515,
+          "max_mm": 0.20516357359304294,
+          "mean_tangent_deg": 26.887272656748983,
+          "mean_area_abs_pct": 24.381019596141474
+        },
+        "chord": {
+          "mean_mm": 0.3453458574049254,
+          "mean_p95_mm": 0.5639054226367932,
+          "max_mm": 0.567845479460813,
+          "mean_tangent_deg": 77.2936355811137,
+          "mean_area_abs_pct": 54.96769251406432
+        },
+        "worse": 0
+      }
+    },
+    "detected_type": {
+      "band": {
+        "n": 1,
+        "accepted": 1,
+        "rejected_fraction": 0.0,
+        "unmatched": 0,
+        "other_bridges": 1,
+        "g1": {
+          "mean_mm": 0.11821021215754486,
+          "mean_p95_mm": 0.4145119223779354,
+          "max_mm": 0.4794029544960245,
+          "mean_tangent_deg": 54.76291743133561,
+          "mean_area_abs_pct": 37.28815908181067
+        },
+        "chord": {
+          "mean_mm": 0.16005479554747626,
+          "mean_p95_mm": 0.4230909529306759,
+          "max_mm": 0.4815449013358775,
+          "mean_tangent_deg": 22.061286404953897,
+          "mean_area_abs_pct": 47.942381147875345
+        },
+        "worse": 0
+      },
+      "bead": {
+        "n": 10,
+        "accepted": 10,
+        "rejected_fraction": 0.0,
+        "unmatched": 0,
+        "other_bridges": 0,
+        "g1": {
+          "mean_mm": 0.04449268181403945,
+          "mean_p95_mm": 0.08537277705790268,
+          "max_mm": 0.33784304655050035,
+          "mean_tangent_deg": 8.704862577899142,
+          "mean_area_abs_pct": 4.581272239078569
+        },
+        "chord": {
+          "mean_mm": 0.13995905137354284,
+          "mean_p95_mm": 0.22429099618292728,
+          "max_mm": 0.5787113162764916,
+          "mean_tangent_deg": 55.461080722018,
+          "mean_area_abs_pct": 14.041014831127933
+        },
+        "worse": 1
+      },
+      "other": {
+        "n": 50,
+        "accepted": 50,
+        "rejected_fraction": 0.0,
+        "unmatched": 0,
+        "other_bridges": 0,
+        "g1": {
+          "mean_mm": 0.048720145354519476,
+          "mean_p95_mm": 0.0939935087800035,
+          "max_mm": 0.37286283635023953,
+          "mean_tangent_deg": 8.241673215721052,
+          "mean_area_abs_pct": 6.83369218969192
+        },
+        "chord": {
+          "mean_mm": 0.18556794801461962,
+          "mean_p95_mm": 0.2874612270381764,
+          "max_mm": 0.7302418681834731,
+          "mean_tangent_deg": 60.41383377228353,
+          "mean_area_abs_pct": 25.20913615421937
+        },
+        "worse": 3
+      },
+      "petal": {
+        "n": 11,
+        "accepted": 11,
+        "rejected_fraction": 0.0,
+        "unmatched": 0,
+        "other_bridges": 0,
+        "g1": {
+          "mean_mm": 0.06564617021979227,
+          "mean_p95_mm": 0.12241407744581255,
+          "max_mm": 0.2798257119376922,
+          "mean_tangent_deg": 11.057990353689156,
+          "mean_area_abs_pct": 8.069410259798733
+        },
+        "chord": {
+          "mean_mm": 0.12576473091083565,
+          "mean_p95_mm": 0.19189696919524987,
+          "max_mm": 0.4853644849511565,
+          "mean_tangent_deg": 51.409349483903746,
+          "mean_area_abs_pct": 14.275310084400727
+        },
+        "worse": 2
+      },
+      "teardrop": {
+        "n": 11,
+        "accepted": 11,
+        "rejected_fraction": 0.0,
+        "unmatched": 0,
+        "other_bridges": 0,
+        "g1": {
+          "mean_mm": 0.032626237803053695,
+          "mean_p95_mm": 0.063847555789808,
+          "max_mm": 0.1452119790308528,
+          "mean_tangent_deg": 10.266692101361523,
+          "mean_area_abs_pct": 3.3779200339570092
+        },
+        "chord": {
+          "mean_mm": 0.12747785377729562,
+          "mean_p95_mm": 0.2132912984317384,
+          "max_mm": 0.3470138953050102,
+          "mean_tangent_deg": 56.522632260143084,
+          "mean_area_abs_pct": 12.199691210868123
+        },
+        "worse": 0
+      },
+      "unmatched": {
+        "n": 205,
+        "accepted": 0,
+        "rejected_fraction": 1.0,
+        "unmatched": 1,
+        "other_bridges": 1
+      }
+    }
+  },
+  "rows": [
+    {
+      "level": 10,
+      "index": 0,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": false,
+      "pen_px": 5,
+      "angle": 5.62222213555745,
+      "area_hidden_pct": 10.000000000125782,
+      "iou": 0.9865479631734538,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "bead",
+      "g1": {
+        "mean_mm": 0.04718606852098596,
+        "p95_mm": 0.06493365929783723,
+        "max_mm": 0.06554253718259274,
+        "tangent_deg": [
+          10.073107577416875,
+          16.083359873415
+        ],
+        "area_abs_pct": 4.582243098778993
+      },
+      "chord": {
+        "mean_mm": 0.09583550754368612,
+        "p95_mm": 0.14441681489820715,
+        "max_mm": 0.14482012556004153,
+        "tangent_deg": [
+          45.89306359627515,
+          46.70758985019532
+        ],
+        "area_abs_pct": 9.205098808627564
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 10,
+      "index": 1,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": false,
+      "pen_px": 4,
+      "angle": -164.40527064263745,
+      "area_hidden_pct": 9.999999999971097,
+      "iou": 0.9867024392025167,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 10,
+      "index": 2,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": false,
+      "pen_px": 5,
+      "angle": 9.900925704927147,
+      "area_hidden_pct": 9.999999999892225,
+      "iou": 0.9841524956720842,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 10,
+      "index": 3,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 2,
+      "angle": -40.47097686773736,
+      "area_hidden_pct": 9.999999999912603,
+      "iou": 0.9845816899510744,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 10,
+      "index": 4,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": false,
+      "pen_px": 3,
+      "angle": 12.866838016072052,
+      "area_hidden_pct": 9.999999999911731,
+      "iou": 0.9707952016499117,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 10,
+      "index": 5,
+      "shape": "band",
+      "kind": "band",
+      "corner": false,
+      "pen_px": 3,
+      "angle": -115.34835128675056,
+      "area_hidden_pct": 10.000000000282146,
+      "iou": 0.9771122663373547,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 10,
+      "index": 6,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": true,
+      "pen_px": 6,
+      "angle": -10.880468261068444,
+      "area_hidden_pct": 10.000000000131834,
+      "iou": 0.9883829932701046,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "petal",
+      "g1": {
+        "mean_mm": 0.09054582958843632,
+        "p95_mm": 0.15568321338816699,
+        "max_mm": 0.15606657234045374,
+        "tangent_deg": [
+          12.00836978021084,
+          18.095677738950094
+        ],
+        "area_abs_pct": 8.954887571910497
+      },
+      "chord": {
+        "mean_mm": 0.07557632788698196,
+        "p95_mm": 0.10685107273105304,
+        "max_mm": 0.11062056005570675,
+        "tangent_deg": [
+          43.95247438614166,
+          43.24698159022768
+        ],
+        "area_abs_pct": 6.708280470497541
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 10,
+      "index": 7,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 2,
+      "angle": -47.778475482319095,
+      "area_hidden_pct": 9.999999999891731,
+      "iou": 0.9882711558178843,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.07034228751377913,
+        "p95_mm": 0.1340815887135055,
+        "max_mm": 0.1348657658799408,
+        "tangent_deg": [
+          14.958936774360655,
+          10.359694765980336
+        ],
+        "area_abs_pct": 8.73159447165477
+      },
+      "chord": {
+        "mean_mm": 0.06874715573648005,
+        "p95_mm": 0.1129616639184437,
+        "max_mm": 0.11866964326908065,
+        "tangent_deg": [
+          62.43889238937071,
+          34.647715082190594
+        ],
+        "area_abs_pct": 7.547556225811903
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 10,
+      "index": 8,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": true,
+      "pen_px": 2,
+      "angle": 126.70958799533565,
+      "area_hidden_pct": 9.999999999886999,
+      "iou": 0.9871534241010768,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 10,
+      "index": 9,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 2,
+      "angle": 150.94606643394258,
+      "area_hidden_pct": 9.999999999975959,
+      "iou": 0.9854681590943188,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 10,
+      "index": 10,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": true,
+      "pen_px": 4,
+      "angle": 83.3826180920309,
+      "area_hidden_pct": 10.00000000011305,
+      "iou": 0.9279667149806231,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 10,
+      "index": 11,
+      "shape": "band",
+      "kind": "band",
+      "corner": false,
+      "pen_px": 6,
+      "angle": -90.36645569603671,
+      "area_hidden_pct": 10.00000000025791,
+      "iou": 0.9539864019752412,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 10,
+      "index": 12,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": false,
+      "pen_px": 3,
+      "angle": -171.88408136248373,
+      "area_hidden_pct": 9.999999999984217,
+      "iou": 0.9906915412811066,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "bead",
+      "g1": {
+        "mean_mm": 0.020129088046201078,
+        "p95_mm": 0.026311180604647686,
+        "max_mm": 0.028571582847007594,
+        "tangent_deg": [
+          7.85374535548596,
+          5.955065885238848
+        ],
+        "area_abs_pct": 1.668159262967328
+      },
+      "chord": {
+        "mean_mm": 0.10766540722559202,
+        "p95_mm": 0.16210089318512033,
+        "max_mm": 0.16257013408471072,
+        "tangent_deg": [
+          46.84519906315852,
+          46.7853774687304
+        ],
+        "area_abs_pct": 8.394461778204388
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 10,
+      "index": 13,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": false,
+      "pen_px": 2,
+      "angle": -93.5905830280889,
+      "area_hidden_pct": 9.999999999910854,
+      "iou": 0.9875617612585331,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "teardrop",
+      "g1": {
+        "mean_mm": 0.026498130299979817,
+        "p95_mm": 0.04132852288457621,
+        "max_mm": 0.041875207888011544,
+        "tangent_deg": [
+          9.30880209423339,
+          18.145610042835717
+        ],
+        "area_abs_pct": 2.409233739329797
+      },
+      "chord": {
+        "mean_mm": 0.11123217419707893,
+        "p95_mm": 0.17976762285062292,
+        "max_mm": 0.18058622860236542,
+        "tangent_deg": [
+          57.187484784974956,
+          58.18744443484483
+        ],
+        "area_abs_pct": 9.420321108437147
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 10,
+      "index": 14,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": false,
+      "pen_px": 3,
+      "angle": -25.994948383914505,
+      "area_hidden_pct": 10.00000000009396,
+      "iou": 0.9891562777266062,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "teardrop",
+      "g1": {
+        "mean_mm": 0.025769290044444376,
+        "p95_mm": 0.035302244719362795,
+        "max_mm": 0.040190642377813605,
+        "tangent_deg": [
+          10.023231055655065,
+          14.244559546151978
+        ],
+        "area_abs_pct": 2.3628302202512774
+      },
+      "chord": {
+        "mean_mm": 0.11562931379771148,
+        "p95_mm": 0.1823982712685623,
+        "max_mm": 0.1831013352557642,
+        "tangent_deg": [
+          52.69845321796531,
+          42.48780961014326
+        ],
+        "area_abs_pct": 8.69128444669849
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 10,
+      "index": 15,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 3,
+      "angle": 88.59454709736877,
+      "area_hidden_pct": 10.000000000033477,
+      "iou": 0.9880543457800598,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "teardrop",
+      "g1": {
+        "mean_mm": 0.025491459413465985,
+        "p95_mm": 0.05137359421951985,
+        "max_mm": 0.07228292014692937,
+        "tangent_deg": [
+          19.114965250752103,
+          16.50266966363939
+        ],
+        "area_abs_pct": 0.713017634998625
+      },
+      "chord": {
+        "mean_mm": 0.1207983306975268,
+        "p95_mm": 0.2432857630225449,
+        "max_mm": 0.26327147350936775,
+        "tangent_deg": [
+          53.20043164456443,
+          59.50140294109828
+        ],
+        "area_abs_pct": 9.88261931665071
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 10,
+      "index": 16,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": false,
+      "pen_px": 3,
+      "angle": -62.75578525838597,
+      "area_hidden_pct": 9.999999999997804,
+      "iou": 0.8362105495606739,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 10,
+      "index": 17,
+      "shape": "band",
+      "kind": "band",
+      "corner": false,
+      "pen_px": 3,
+      "angle": -177.84873127085385,
+      "area_hidden_pct": 9.999999999894001,
+      "iou": 0.9753167399533547,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 10,
+      "index": 18,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": true,
+      "pen_px": 5,
+      "angle": 137.83286146712197,
+      "area_hidden_pct": 10.00000000000031,
+      "iou": 0.9873809159964752,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "petal",
+      "g1": {
+        "mean_mm": 0.10715312733551013,
+        "p95_mm": 0.17603584332564612,
+        "max_mm": 0.17648062979733892,
+        "tangent_deg": [
+          19.63256372253333,
+          16.989542719384463
+        ],
+        "area_abs_pct": 11.85983433849167
+      },
+      "chord": {
+        "mean_mm": 0.06306771989595328,
+        "p95_mm": 0.07567413582837829,
+        "max_mm": 0.0763566616122454,
+        "tangent_deg": [
+          41.06525258537284,
+          40.229514003695975
+        ],
+        "area_abs_pct": 6.350070385957807
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 10,
+      "index": 19,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 4,
+      "angle": -100.82158199377908,
+      "area_hidden_pct": 10.00000000013422,
+      "iou": 0.9897498852763028,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "petal",
+      "g1": {
+        "mean_mm": 0.03311928185427809,
+        "p95_mm": 0.07055467522020603,
+        "max_mm": 0.07164857040600703,
+        "tangent_deg": [
+          9.318344936151078,
+          4.287545450721515
+        ],
+        "area_abs_pct": 3.482501742103672
+      },
+      "chord": {
+        "mean_mm": 0.10440001010327567,
+        "p95_mm": 0.14723962897609608,
+        "max_mm": 0.15200507736591717,
+        "tangent_deg": [
+          53.20738296311187,
+          66.97521401822485
+        ],
+        "area_abs_pct": 9.209427757237664
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 10,
+      "index": 20,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": true,
+      "pen_px": 3,
+      "angle": -166.22662119924433,
+      "area_hidden_pct": 9.99999999989828,
+      "iou": 0.989724913137352,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "teardrop",
+      "g1": {
+        "mean_mm": 0.038190364499685596,
+        "p95_mm": 0.07520577065465281,
+        "max_mm": 0.07598758881036716,
+        "tangent_deg": [
+          15.453284571743334,
+          2.867070472184786
+        ],
+        "area_abs_pct": 3.591587816735653
+      },
+      "chord": {
+        "mean_mm": 0.10143343169182671,
+        "p95_mm": 0.13937192425290623,
+        "max_mm": 0.14212202417541828,
+        "tangent_deg": [
+          39.56355333285351,
+          59.97523365297855
+        ],
+        "area_abs_pct": 8.248363712999717
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 10,
+      "index": 21,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 1,
+      "angle": 21.674879981862887,
+      "area_hidden_pct": 10.000000000085318,
+      "iou": 0.9873938612890416,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 10,
+      "index": 22,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": true,
+      "pen_px": 3,
+      "angle": -58.08458678085785,
+      "area_hidden_pct": 10.000000000209468,
+      "iou": 0.8610517176894182,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 10,
+      "index": 23,
+      "shape": "band",
+      "kind": "band",
+      "corner": true,
+      "pen_px": 5,
+      "angle": -31.78395497303424,
+      "area_hidden_pct": 9.9999999998024,
+      "iou": 0.9557716195831976,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 10,
+      "index": 24,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": false,
+      "pen_px": 2,
+      "angle": 115.62073261604434,
+      "area_hidden_pct": 10.000000000170933,
+      "iou": 0.9889431941498525,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "petal",
+      "g1": {
+        "mean_mm": 0.04109830770743473,
+        "p95_mm": 0.05824902875586065,
+        "max_mm": 0.05876719270245864,
+        "tangent_deg": [
+          12.14374135909476,
+          12.307497940585133
+        ],
+        "area_abs_pct": 4.299415785432803
+      },
+      "chord": {
+        "mean_mm": 0.08877116426074357,
+        "p95_mm": 0.13144361907973376,
+        "max_mm": 0.13177603683450637,
+        "tangent_deg": [
+          40.83076540271617,
+          40.09789245586175
+        ],
+        "area_abs_pct": 8.029225427555819
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 10,
+      "index": 25,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": false,
+      "pen_px": 1,
+      "angle": 105.77388452212142,
+      "area_hidden_pct": 9.99999999990317,
+      "iou": 0.988848483028394,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "teardrop",
+      "g1": {
+        "mean_mm": 0.014667057500442929,
+        "p95_mm": 0.028467551592288823,
+        "max_mm": 0.028855886854071738,
+        "tangent_deg": [
+          5.462039194667234,
+          1.168643218846632
+        ],
+        "area_abs_pct": 1.3985720307684413
+      },
+      "chord": {
+        "mean_mm": 0.11957386937175761,
+        "p95_mm": 0.19205958244507107,
+        "max_mm": 0.1930320021591118,
+        "tangent_deg": [
+          65.25365392463385,
+          53.95355863502549
+        ],
+        "area_abs_pct": 9.722197285052081
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 10,
+      "index": 26,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": false,
+      "pen_px": 3,
+      "angle": -119.32082644067725,
+      "area_hidden_pct": 9.999999999919782,
+      "iou": 0.9895868280932534,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.02450162232248027,
+        "p95_mm": 0.032768528969134986,
+        "max_mm": 0.03687534218611827,
+        "tangent_deg": [
+          7.964902913298348,
+          8.867983603816002
+        ],
+        "area_abs_pct": 2.264964684278703
+      },
+      "chord": {
+        "mean_mm": 0.11231791664591798,
+        "p95_mm": 0.17279785063658054,
+        "max_mm": 0.17338751000102842,
+        "tangent_deg": [
+          58.901546896738495,
+          42.83831926215419
+        ],
+        "area_abs_pct": 8.664599311757204
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 10,
+      "index": 27,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": false,
+      "pen_px": 1,
+      "angle": 168.9671926035354,
+      "area_hidden_pct": 9.999999999882572,
+      "iou": 0.9844538757624552,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 10,
+      "index": 28,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": false,
+      "pen_px": 6,
+      "angle": -3.459524541056794,
+      "area_hidden_pct": 9.999999999794902,
+      "iou": 0.9252730658267886,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 10,
+      "index": 29,
+      "shape": "band",
+      "kind": "band",
+      "corner": false,
+      "pen_px": 1,
+      "angle": 138.1935786514141,
+      "area_hidden_pct": 9.99999999983033,
+      "iou": 0.9737752046951623,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 10,
+      "index": 30,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": true,
+      "pen_px": 5,
+      "angle": 50.550936215199044,
+      "area_hidden_pct": 10.000000000135833,
+      "iou": 0.9899855527981466,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "bead",
+      "g1": {
+        "mean_mm": 0.0634724528508105,
+        "p95_mm": 0.11726288143287532,
+        "max_mm": 0.11833008590483861,
+        "tangent_deg": [
+          11.457612703312407,
+          9.628098585848772
+        ],
+        "area_abs_pct": 6.074032976478083
+      },
+      "chord": {
+        "mean_mm": 0.09536759346913075,
+        "p95_mm": 0.12625530670693508,
+        "max_mm": 0.12900103658640708,
+        "tangent_deg": [
+          51.07519012292868,
+          50.808502491372394
+        ],
+        "area_abs_pct": 8.469520420863596
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 10,
+      "index": 31,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 2,
+      "angle": 162.5630461245022,
+      "area_hidden_pct": 10.000000000089699,
+      "iou": 0.987804666635327,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 10,
+      "index": 32,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": true,
+      "pen_px": 1,
+      "angle": 176.62631752066437,
+      "area_hidden_pct": 9.999999999833408,
+      "iou": 0.9888158730315618,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 10,
+      "index": 33,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 3,
+      "angle": 87.364560340227,
+      "area_hidden_pct": 9.999999999980101,
+      "iou": 0.9883641045577153,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "teardrop",
+      "g1": {
+        "mean_mm": 0.026930207640091755,
+        "p95_mm": 0.06230588643974669,
+        "max_mm": 0.07056851176852434,
+        "tangent_deg": [
+          15.364492998817393,
+          3.764827420829082
+        ],
+        "area_abs_pct": 1.2260714691460395
+      },
+      "chord": {
+        "mean_mm": 0.1305622751837846,
+        "p95_mm": 0.23542786719165945,
+        "max_mm": 0.23665787357696902,
+        "tangent_deg": [
+          56.55726200763666,
+          58.501789028164104
+        ],
+        "area_abs_pct": 9.760952402377733
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 10,
+      "index": 34,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": true,
+      "pen_px": 2,
+      "angle": 63.14410668156725,
+      "area_hidden_pct": 10.000000000046882,
+      "iou": 0.961577033371295,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 10,
+      "index": 35,
+      "shape": "band",
+      "kind": "band",
+      "corner": true,
+      "pen_px": 3,
+      "angle": -7.679824574207714,
+      "area_hidden_pct": 9.99999999994426,
+      "iou": 0.9737610551330647,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 10,
+      "index": 36,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": false,
+      "pen_px": 6,
+      "angle": 157.810845259965,
+      "area_hidden_pct": 10.000000000014557,
+      "iou": 0.9875604226337608,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "bead",
+      "g1": {
+        "mean_mm": 0.04945414433201199,
+        "p95_mm": 0.06893996124460872,
+        "max_mm": 0.06932583009627744,
+        "tangent_deg": [
+          11.542837636322613,
+          17.941433521558398
+        ],
+        "area_abs_pct": 4.299622315464902
+      },
+      "chord": {
+        "mean_mm": 0.11079202194961411,
+        "p95_mm": 0.1661722045947712,
+        "max_mm": 0.16664895965234322,
+        "tangent_deg": [
+          48.04447291330957,
+          48.416852455468536
+        ],
+        "area_abs_pct": 9.539035425669118
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 10,
+      "index": 37,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": false,
+      "pen_px": 4,
+      "angle": 79.69394606521388,
+      "area_hidden_pct": 9.99999999997632,
+      "iou": 0.9889763428083066,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "teardrop",
+      "g1": {
+        "mean_mm": 0.013795734031019065,
+        "p95_mm": 0.019554362888261064,
+        "max_mm": 0.03423833326825394,
+        "tangent_deg": [
+          9.391048303935559,
+          6.860329310912932
+        ],
+        "area_abs_pct": 1.1194484030732088
+      },
+      "chord": {
+        "mean_mm": 0.11823521169071055,
+        "p95_mm": 0.18610759842642668,
+        "max_mm": 0.18685453284126893,
+        "tangent_deg": [
+          52.71745300768782,
+          59.92507553017959
+        ],
+        "area_abs_pct": 9.318471224930958
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 10,
+      "index": 38,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": false,
+      "pen_px": 3,
+      "angle": 103.72458033985856,
+      "area_hidden_pct": 9.999999999880572,
+      "iou": 0.9908037807931454,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 10,
+      "index": 39,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 5,
+      "angle": -64.87366521078239,
+      "area_hidden_pct": 9.999999999913518,
+      "iou": 0.9810672267773308,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.04362485084569728,
+        "p95_mm": 0.07698366168018674,
+        "max_mm": 0.07720333549610557,
+        "tangent_deg": [
+          4.209060081107718,
+          23.304240253314806
+        ],
+        "area_abs_pct": 4.3975696176761225
+      },
+      "chord": {
+        "mean_mm": 0.09808594814634326,
+        "p95_mm": 0.17193414152954964,
+        "max_mm": 0.1815464666500729,
+        "tangent_deg": [
+          78.81822813789171,
+          38.11267999659927
+        ],
+        "area_abs_pct": 10.18720396179711
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 10,
+      "index": 40,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": false,
+      "pen_px": 6,
+      "angle": 8.934338139344987,
+      "area_hidden_pct": 10.000000000190983,
+      "iou": 0.9670680330124786,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 10,
+      "index": 41,
+      "shape": "band",
+      "kind": "band",
+      "corner": false,
+      "pen_px": 4,
+      "angle": 87.42921198416246,
+      "area_hidden_pct": 9.999999999794598,
+      "iou": 0.9668771409425142,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 10,
+      "index": 42,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": true,
+      "pen_px": 6,
+      "angle": -41.05106808063371,
+      "area_hidden_pct": 9.999999999875389,
+      "iou": 0.9885249883432609,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "bead",
+      "g1": {
+        "mean_mm": 0.08371516228213045,
+        "p95_mm": 0.14449746225083895,
+        "max_mm": 0.14510392701148508,
+        "tangent_deg": [
+          13.45596333003945,
+          16.645840762258363
+        ],
+        "area_abs_pct": 9.116282488323435
+      },
+      "chord": {
+        "mean_mm": 0.08082144444350713,
+        "p95_mm": 0.1013256610439146,
+        "max_mm": 0.10242805599723616,
+        "tangent_deg": [
+          48.751221398130944,
+          49.004549432763476
+        ],
+        "area_abs_pct": 7.7029036098267945
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 10,
+      "index": 43,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 2,
+      "angle": -129.27905712365722,
+      "area_hidden_pct": 9.999999999791218,
+      "iou": 0.9866974371514787,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.0612639118881705,
+        "p95_mm": 0.11568091941505908,
+        "max_mm": 0.11660192339796406,
+        "tangent_deg": [
+          11.221288767440273,
+          5.339480714963008
+        ],
+        "area_abs_pct": 6.445203538929034
+      },
+      "chord": {
+        "mean_mm": 0.0816889717537171,
+        "p95_mm": 0.11672223675197752,
+        "max_mm": 0.12104377045690871,
+        "tangent_deg": [
+          36.38213028459382,
+          64.18411292871896
+        ],
+        "area_abs_pct": 8.481204884662885
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 10,
+      "index": 44,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": true,
+      "pen_px": 3,
+      "angle": 129.77290526640581,
+      "area_hidden_pct": 9.99999999999489,
+      "iou": 0.9875013850119472,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 10,
+      "index": 45,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 6,
+      "angle": -159.24613416015887,
+      "area_hidden_pct": 9.999999999805588,
+      "iou": 0.9834193153853004,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 10,
+      "index": 46,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": true,
+      "pen_px": 1,
+      "angle": 21.644672398729114,
+      "area_hidden_pct": 10.000000000102004,
+      "iou": 0.9762489772443425,
+      "accepted": false,
+      "other_bridges": 1,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 10,
+      "index": 47,
+      "shape": "band",
+      "kind": "band",
+      "corner": true,
+      "pen_px": 1,
+      "angle": 106.17310036614214,
+      "area_hidden_pct": 9.999999999928937,
+      "iou": 0.9654846137166437,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 20,
+      "index": 0,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": false,
+      "pen_px": 6,
+      "angle": 110.71086192549768,
+      "area_hidden_pct": 20.00000000017029,
+      "iou": 0.9866012517944766,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "bead",
+      "g1": {
+        "mean_mm": 0.025878586206367432,
+        "p95_mm": 0.037060002018098455,
+        "max_mm": 0.03755943218279567,
+        "tangent_deg": [
+          11.100869401969216,
+          5.805883215443196
+        ],
+        "area_abs_pct": 2.877613253833
+      },
+      "chord": {
+        "mean_mm": 0.16403154403680711,
+        "p95_mm": 0.25313552811950846,
+        "max_mm": 0.25397272733577275,
+        "tangent_deg": [
+          59.853691661582225,
+          59.003454181934956
+        ],
+        "area_abs_pct": 17.10844684464402
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 20,
+      "index": 1,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": false,
+      "pen_px": 2,
+      "angle": 158.39012891383737,
+      "area_hidden_pct": 20.00000000021472,
+      "iou": 0.9879829988785037,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.0697021834769535,
+        "p95_mm": 0.10509593643619658,
+        "max_mm": 0.10565372888103358,
+        "tangent_deg": [
+          14.29855408653636,
+          13.881707943698222
+        ],
+        "area_abs_pct": 8.405051079837333
+      },
+      "chord": {
+        "mean_mm": 0.11096510288731856,
+        "p95_mm": 0.16307287549484692,
+        "max_mm": 0.16345804516989665,
+        "tangent_deg": [
+          47.941264565396935,
+          33.841829662039466
+        ],
+        "area_abs_pct": 12.130908275470532
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 20,
+      "index": 2,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": false,
+      "pen_px": 6,
+      "angle": 16.701059062192314,
+      "area_hidden_pct": 20.000000000008708,
+      "iou": 0.9858309864258124,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.08421858828396225,
+        "p95_mm": 0.12269740714688626,
+        "max_mm": 0.12306022780343671,
+        "tangent_deg": [
+          10.270815740367498,
+          20.492720807627453
+        ],
+        "area_abs_pct": 10.82496202479042
+      },
+      "chord": {
+        "mean_mm": 0.10458754401449816,
+        "p95_mm": 0.1665580824836221,
+        "max_mm": 0.16716270105637063,
+        "tangent_deg": [
+          58.50272000255163,
+          18.83750648395985
+        ],
+        "area_abs_pct": 12.984891839314406
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 20,
+      "index": 3,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 2,
+      "angle": -53.74859297972924,
+      "area_hidden_pct": 19.99999999992739,
+      "iou": 0.9877082280891609,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 20,
+      "index": 4,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": false,
+      "pen_px": 3,
+      "angle": -155.89828111198324,
+      "area_hidden_pct": 19.99999999988014,
+      "iou": 0.5735102186820811,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 20,
+      "index": 5,
+      "shape": "band",
+      "kind": "band",
+      "corner": false,
+      "pen_px": 5,
+      "angle": 169.6003676527934,
+      "area_hidden_pct": 19.999999999944347,
+      "iou": 0.9678444495596885,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 20,
+      "index": 6,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": true,
+      "pen_px": 5,
+      "angle": 147.8763434051648,
+      "area_hidden_pct": 20.000000000036458,
+      "iou": 0.9872999332947467,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "petal",
+      "g1": {
+        "mean_mm": 0.05650945474968502,
+        "p95_mm": 0.1172908760606848,
+        "max_mm": 0.1180480884194761,
+        "tangent_deg": [
+          8.98034060864114,
+          1.3181909626252517
+        ],
+        "area_abs_pct": 6.934712175893898
+      },
+      "chord": {
+        "mean_mm": 0.13540150676538046,
+        "p95_mm": 0.17126466482961256,
+        "max_mm": 0.17186079114655656,
+        "tangent_deg": [
+          53.992430258642266,
+          53.60630920103918
+        ],
+        "area_abs_pct": 15.158622516501218
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 20,
+      "index": 7,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 6,
+      "angle": -101.9103575388393,
+      "area_hidden_pct": 19.999999999786017,
+      "iou": 0.9854261008286319,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 20,
+      "index": 8,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": true,
+      "pen_px": 2,
+      "angle": 125.09869444952562,
+      "area_hidden_pct": 20.00000000015785,
+      "iou": 0.9852088268486346,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 20,
+      "index": 9,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 3,
+      "angle": 92.73453989274981,
+      "area_hidden_pct": 20.000000000112706,
+      "iou": 0.9883335113562339,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "teardrop",
+      "g1": {
+        "mean_mm": 0.03827539298500198,
+        "p95_mm": 0.10145038460927298,
+        "max_mm": 0.10943694245767034,
+        "tangent_deg": [
+          12.119876604327718,
+          3.3332645492582893
+        ],
+        "area_abs_pct": 3.6168597856716778
+      },
+      "chord": {
+        "mean_mm": 0.18130519010648147,
+        "p95_mm": 0.34120444412217554,
+        "max_mm": 0.3470138953050102,
+        "tangent_deg": [
+          70.23682945451674,
+          61.31978186584184
+        ],
+        "area_abs_pct": 19.27886283659901
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 20,
+      "index": 10,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": true,
+      "pen_px": 1,
+      "angle": 95.4815540751257,
+      "area_hidden_pct": 19.999999999884423,
+      "iou": 0.9018166231198573,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 20,
+      "index": 11,
+      "shape": "band",
+      "kind": "band",
+      "corner": true,
+      "pen_px": 5,
+      "angle": 0.7983535727594244,
+      "area_hidden_pct": 20.000000000120615,
+      "iou": 0.9681845369610225,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 20,
+      "index": 12,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": false,
+      "pen_px": 5,
+      "angle": -75.1600903204228,
+      "area_hidden_pct": 20.00000000015237,
+      "iou": 0.9873594055122985,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "petal",
+      "g1": {
+        "mean_mm": 0.08422255309783457,
+        "p95_mm": 0.12217466850277896,
+        "max_mm": 0.1226217782342872,
+        "tangent_deg": [
+          17.996444325858526,
+          19.352073364394794
+        ],
+        "area_abs_pct": 11.275261996337882
+      },
+      "chord": {
+        "mean_mm": 0.12927893483656713,
+        "p95_mm": 0.19479100019976794,
+        "max_mm": 0.19532777735591614,
+        "tangent_deg": [
+          51.61639366290561,
+          50.37808834008582
+        ],
+        "area_abs_pct": 14.678460490535628
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 20,
+      "index": 13,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": false,
+      "pen_px": 5,
+      "angle": 33.19764981616012,
+      "area_hidden_pct": 20.000000000045652,
+      "iou": 0.9840635795007041,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.09336066775813842,
+        "p95_mm": 0.13875157839627852,
+        "max_mm": 0.13956175564336998,
+        "tangent_deg": [
+          24.023067475635454,
+          8.923532224372252
+        ],
+        "area_abs_pct": 13.65754947026494
+      },
+      "chord": {
+        "mean_mm": 0.10760610628744383,
+        "p95_mm": 0.15834802533561446,
+        "max_mm": 0.15874169347846298,
+        "tangent_deg": [
+          33.5680984777207,
+          60.394778782256225
+        ],
+        "area_abs_pct": 14.553515076276069
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 20,
+      "index": 14,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": false,
+      "pen_px": 4,
+      "angle": 31.78113830521204,
+      "area_hidden_pct": 19.99999999988772,
+      "iou": 0.9853271810375945,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 20,
+      "index": 15,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 6,
+      "angle": -120.05340490397722,
+      "area_hidden_pct": 19.999999999924942,
+      "iou": 0.9846641100592137,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.04280688321601334,
+        "p95_mm": 0.10022674842604978,
+        "max_mm": 0.13127946329541426,
+        "tangent_deg": [
+          12.84949115358641,
+          9.608168879922873
+        ],
+        "area_abs_pct": 0.7595162597756611
+      },
+      "chord": {
+        "mean_mm": 0.16198303287672364,
+        "p95_mm": 0.2855928792180195,
+        "max_mm": 0.2988003926010511,
+        "tangent_deg": [
+          47.75603198869352,
+          84.09546189897246
+        ],
+        "area_abs_pct": 18.41518383499897
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 20,
+      "index": 16,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": false,
+      "pen_px": 3,
+      "angle": -69.64822342911397,
+      "area_hidden_pct": 20.000000000035214,
+      "iou": 0.8610416669709332,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 20,
+      "index": 17,
+      "shape": "band",
+      "kind": "band",
+      "corner": false,
+      "pen_px": 3,
+      "angle": 177.58394655877333,
+      "area_hidden_pct": 20.000000000000057,
+      "iou": 0.9720190230136283,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 20,
+      "index": 18,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": true,
+      "pen_px": 6,
+      "angle": 42.28798639099077,
+      "area_hidden_pct": 19.999999999840135,
+      "iou": 0.9869076586643298,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.0727772991840644,
+        "p95_mm": 0.13952584026284556,
+        "max_mm": 0.14010492955871667,
+        "tangent_deg": [
+          8.183749134849498,
+          10.711127540213237
+        ],
+        "area_abs_pct": 8.55582167288398
+      },
+      "chord": {
+        "mean_mm": 0.12612541035394115,
+        "p95_mm": 0.15910315132350883,
+        "max_mm": 0.15954798929254482,
+        "tangent_deg": [
+          51.92949927403105,
+          52.354135710298934
+        ],
+        "area_abs_pct": 13.488782695566115
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 20,
+      "index": 19,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 6,
+      "angle": -20.45491691858365,
+      "area_hidden_pct": 20.000000000240092,
+      "iou": 0.9845270222135313,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.11385996579008828,
+        "p95_mm": 0.19403722211928442,
+        "max_mm": 0.19488602488537543,
+        "tangent_deg": [
+          7.924139954574553,
+          20.51487977837524
+        ],
+        "area_abs_pct": 19.146912527944735
+      },
+      "chord": {
+        "mean_mm": 0.08501760302491317,
+        "p95_mm": 0.10780586795113155,
+        "max_mm": 0.10926465149087329,
+        "tangent_deg": [
+          60.44033058154563,
+          36.932452031888516
+        ],
+        "area_abs_pct": 12.472528658215076
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 20,
+      "index": 20,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": true,
+      "pen_px": 3,
+      "angle": 1.1197428609253848,
+      "area_hidden_pct": 19.999999999917243,
+      "iou": 0.9856683189863085,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.08196309827480706,
+        "p95_mm": 0.13950113413984078,
+        "max_mm": 0.14060356749128045,
+        "tangent_deg": [
+          4.64089808311082,
+          21.251032395916436
+        ],
+        "area_abs_pct": 10.661163166538046
+      },
+      "chord": {
+        "mean_mm": 0.10476566225257505,
+        "p95_mm": 0.15225886089602736,
+        "max_mm": 0.15618112830235478,
+        "tangent_deg": [
+          62.91536660911559,
+          24.788139524297712
+        ],
+        "area_abs_pct": 12.229445309666453
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 20,
+      "index": 21,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 2,
+      "angle": -125.5938182719223,
+      "area_hidden_pct": 20.00000000020383,
+      "iou": 0.9844691043828303,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 20,
+      "index": 22,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": true,
+      "pen_px": 6,
+      "angle": -150.4071823398197,
+      "area_hidden_pct": 20.00000000025107,
+      "iou": 0.6075288483677546,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 20,
+      "index": 23,
+      "shape": "band",
+      "kind": "band",
+      "corner": true,
+      "pen_px": 1,
+      "angle": 92.4031657881348,
+      "area_hidden_pct": 20.000000000621426,
+      "iou": 0.9681707845714436,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 20,
+      "index": 24,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": false,
+      "pen_px": 1,
+      "angle": 83.29754803709909,
+      "area_hidden_pct": 20.000000000106823,
+      "iou": 0.9893853387712459,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "bead",
+      "g1": {
+        "mean_mm": 0.014889278266309007,
+        "p95_mm": 0.02563982060811904,
+        "max_mm": 0.025845660151440603,
+        "tangent_deg": [
+          2.259121598074484,
+          1.1602068381733732
+        ],
+        "area_abs_pct": 1.723142135059097
+      },
+      "chord": {
+        "mean_mm": 0.16880385464597628,
+        "p95_mm": 0.263432897389278,
+        "max_mm": 0.2643786526953835,
+        "tangent_deg": [
+          59.90339027013869,
+          60.13553718260164
+        ],
+        "area_abs_pct": 16.72336605774808
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 20,
+      "index": 25,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": false,
+      "pen_px": 5,
+      "angle": -21.292880099864306,
+      "area_hidden_pct": 19.99999999998914,
+      "iou": 0.9836735945619055,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "petal",
+      "g1": {
+        "mean_mm": 0.09570243116851088,
+        "p95_mm": 0.13847258155365147,
+        "max_mm": 0.1391743350116408,
+        "tangent_deg": [
+          18.8810158751723,
+          21.335288549839813
+        ],
+        "area_abs_pct": 15.754138185474375
+      },
+      "chord": {
+        "mean_mm": 0.09829933217200357,
+        "p95_mm": 0.14332853470449042,
+        "max_mm": 0.14368756853023618,
+        "tangent_deg": [
+          52.60816048768616,
+          36.200813028157604
+        ],
+        "area_abs_pct": 14.088961683422486
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 20,
+      "index": 26,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": false,
+      "pen_px": 3,
+      "angle": 12.461521067076063,
+      "area_hidden_pct": 20.000000000237552,
+      "iou": 0.9876563142398993,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 20,
+      "index": 27,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 3,
+      "angle": 65.43636918465484,
+      "area_hidden_pct": 19.99999999986271,
+      "iou": 0.9856008860125155,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 20,
+      "index": 28,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": false,
+      "pen_px": 6,
+      "angle": 154.05957420910016,
+      "area_hidden_pct": 19.99999999981214,
+      "iou": 0.5803497317497,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 20,
+      "index": 29,
+      "shape": "band",
+      "kind": "band",
+      "corner": false,
+      "pen_px": 4,
+      "angle": 19.300532205821042,
+      "area_hidden_pct": 19.999999999906002,
+      "iou": 0.9791369752054809,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 20,
+      "index": 30,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": true,
+      "pen_px": 6,
+      "angle": 60.69677416362555,
+      "area_hidden_pct": 19.999999999792475,
+      "iou": 0.9874455860438972,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "petal",
+      "g1": {
+        "mean_mm": 0.06906948213595814,
+        "p95_mm": 0.13400247607795562,
+        "max_mm": 0.13525033304456135,
+        "tangent_deg": [
+          15.850967921911348,
+          5.942839266593639
+        ],
+        "area_abs_pct": 8.977019697250288
+      },
+      "chord": {
+        "mean_mm": 0.13396653189245863,
+        "p95_mm": 0.17486753841858388,
+        "max_mm": 0.17628270851363306,
+        "tangent_deg": [
+          58.00574973755491,
+          57.98868997120729
+        ],
+        "area_abs_pct": 15.450031707165335
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 20,
+      "index": 31,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 3,
+      "angle": 77.62334954288269,
+      "area_hidden_pct": 20.000000000133596,
+      "iou": 0.9890485586127756,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "bead",
+      "g1": {
+        "mean_mm": 0.02209741924166531,
+        "p95_mm": 0.03919431707109578,
+        "max_mm": 0.04040810955200679,
+        "tangent_deg": [
+          12.476124910870446,
+          3.265219714366174
+        ],
+        "area_abs_pct": 1.1644168851222991
+      },
+      "chord": {
+        "mean_mm": 0.16069320457184083,
+        "p95_mm": 0.23212805511435897,
+        "max_mm": 0.23537103488172226,
+        "tangent_deg": [
+          63.56835585232663,
+          74.78359848684575
+        ],
+        "area_abs_pct": 18.37635964704608
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 20,
+      "index": 32,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": true,
+      "pen_px": 4,
+      "angle": -150.27209619659953,
+      "area_hidden_pct": 20.000000000222247,
+      "iou": 0.9847939251934534,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "teardrop",
+      "g1": {
+        "mean_mm": 0.043227904903538485,
+        "p95_mm": 0.08084956451262108,
+        "max_mm": 0.0820949365540451,
+        "tangent_deg": [
+          16.64989556509261,
+          7.468785297132453
+        ],
+        "area_abs_pct": 5.8406659835988695
+      },
+      "chord": {
+        "mean_mm": 0.13929627404156036,
+        "p95_mm": 0.2182150655839919,
+        "max_mm": 0.2297165091740502,
+        "tangent_deg": [
+          44.52592996413238,
+          62.654878319302824
+        ],
+        "area_abs_pct": 15.782194886686817
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 20,
+      "index": 33,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 3,
+      "angle": -76.17330148166377,
+      "area_hidden_pct": 19.99999999984108,
+      "iou": 0.988033999562891,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 20,
+      "index": 34,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": true,
+      "pen_px": 5,
+      "angle": -76.37428279823698,
+      "area_hidden_pct": 20.000000000047216,
+      "iou": 0.8482667362794036,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 20,
+      "index": 35,
+      "shape": "band",
+      "kind": "band",
+      "corner": true,
+      "pen_px": 1,
+      "angle": -171.7231099431354,
+      "area_hidden_pct": 19.999999999869573,
+      "iou": 0.9731462178204098,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 20,
+      "index": 36,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": false,
+      "pen_px": 3,
+      "angle": 32.418282151288054,
+      "area_hidden_pct": 19.999999999928608,
+      "iou": 0.9893029250571256,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "bead",
+      "g1": {
+        "mean_mm": 0.018606130511847882,
+        "p95_mm": 0.025426076219987413,
+        "max_mm": 0.029955027139411797,
+        "tangent_deg": [
+          7.147378392356321,
+          4.317392555831362
+        ],
+        "area_abs_pct": 2.255637229704055
+      },
+      "chord": {
+        "mean_mm": 0.15946305009902645,
+        "p95_mm": 0.24480841327497838,
+        "max_mm": 0.2456056062447128,
+        "tangent_deg": [
+          59.22198729689013,
+          59.217914187557945
+        ],
+        "area_abs_pct": 17.23081178877852
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 20,
+      "index": 37,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": false,
+      "pen_px": 5,
+      "angle": 31.616426387741512,
+      "area_hidden_pct": 20.00000000024697,
+      "iou": 0.9841075477990056,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.08069475089177415,
+        "p95_mm": 0.12265602395442345,
+        "max_mm": 0.12309617749220172,
+        "tangent_deg": [
+          23.959131698362178,
+          3.339214678479552
+        ],
+        "area_abs_pct": 11.969859990553179
+      },
+      "chord": {
+        "mean_mm": 0.12360219628956198,
+        "p95_mm": 0.18458587200650925,
+        "max_mm": 0.18507453602045315,
+        "tangent_deg": [
+          38.5034562526453,
+          70.29783454239387
+        ],
+        "area_abs_pct": 16.36418649361665
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 20,
+      "index": 38,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": false,
+      "pen_px": 4,
+      "angle": 20.22268836518208,
+      "area_hidden_pct": 20.000000000061824,
+      "iou": 0.9890358932415935,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.11423100508019406,
+        "p95_mm": 0.1725379992464122,
+        "max_mm": 0.17329606746034804,
+        "tangent_deg": [
+          11.536420826029856,
+          25.338439955455733
+        ],
+        "area_abs_pct": 15.083666670823082
+      },
+      "chord": {
+        "mean_mm": 0.0754579431394886,
+        "p95_mm": 0.11670052176044006,
+        "max_mm": 0.11708446751585536,
+        "tangent_deg": [
+          44.56124713192888,
+          18.57187188802638
+        ],
+        "area_abs_pct": 9.261619874963712
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 20,
+      "index": 39,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 1,
+      "angle": 111.14324174928055,
+      "area_hidden_pct": 19.99999999987969,
+      "iou": 0.9882287328352138,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 20,
+      "index": 40,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": false,
+      "pen_px": 3,
+      "angle": -150.05114449465282,
+      "area_hidden_pct": 20.000000000121737,
+      "iou": 0.6207385114513031,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 20,
+      "index": 41,
+      "shape": "band",
+      "kind": "band",
+      "corner": false,
+      "pen_px": 5,
+      "angle": -64.85361134933085,
+      "area_hidden_pct": 20.00000000037126,
+      "iou": 0.644056990243867,
+      "accepted": true,
+      "other_bridges": 1,
+      "detected_type": "band",
+      "g1": {
+        "mean_mm": 0.11821021215754486,
+        "p95_mm": 0.4145119223779354,
+        "max_mm": 0.4794029544960245,
+        "tangent_deg": [
+          20.87742459205732,
+          88.6484102706139
+        ],
+        "area_abs_pct": 37.28815908181067
+      },
+      "chord": {
+        "mean_mm": 0.16005479554747626,
+        "p95_mm": 0.4230909529306759,
+        "max_mm": 0.4815449013358775,
+        "tangent_deg": [
+          29.982024037357057,
+          14.140548772550737
+        ],
+        "area_abs_pct": 47.942381147875345
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 20,
+      "index": 42,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": true,
+      "pen_px": 1,
+      "angle": 84.81023437713498,
+      "area_hidden_pct": 20.000000000099686,
+      "iou": 0.9885958064220739,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "petal",
+      "g1": {
+        "mean_mm": 0.0356713465194824,
+        "p95_mm": 0.08753575551564853,
+        "max_mm": 0.08861105188428064,
+        "tangent_deg": [
+          3.8914592283701173,
+          3.295604832621321
+        ],
+        "area_abs_pct": 4.078712956883135
+      },
+      "chord": {
+        "mean_mm": 0.13342133555181493,
+        "p95_mm": 0.1745032765232981,
+        "max_mm": 0.17621610497865547,
+        "tangent_deg": [
+          55.08061949361953,
+          55.00468699101147
+        ],
+        "area_abs_pct": 14.187029925024152
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 20,
+      "index": 43,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 2,
+      "angle": 20.231303105729666,
+      "area_hidden_pct": 19.999999999969795,
+      "iou": 0.9865631847135369,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "teardrop",
+      "g1": {
+        "mean_mm": 0.0776492637211096,
+        "p95_mm": 0.1445195560323857,
+        "max_mm": 0.1452119790308528,
+        "tangent_deg": [
+          9.98849791165348,
+          3.5406564501854456
+        ],
+        "area_abs_pct": 13.479888470069469
+      },
+      "chord": {
+        "mean_mm": 0.09063996061553703,
+        "p95_mm": 0.11455973108823382,
+        "max_mm": 0.11601245081290057,
+        "tangent_deg": [
+          38.642087205818534,
+          67.94501447880238
+        ],
+        "area_abs_pct": 13.706292490742156
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 20,
+      "index": 44,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": true,
+      "pen_px": 1,
+      "angle": 60.856218646912254,
+      "area_hidden_pct": 19.999999999779764,
+      "iou": 0.9856524499929286,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 20,
+      "index": 45,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 6,
+      "angle": -95.73715006650036,
+      "area_hidden_pct": 20.00000000015028,
+      "iou": 0.9827997981495472,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "teardrop",
+      "g1": {
+        "mean_mm": 0.028393810794811087,
+        "p95_mm": 0.06196567513519991,
+        "max_mm": 0.07272981260579094,
+        "tangent_deg": [
+          17.985112531726926,
+          7.109564175372018
+        ],
+        "area_abs_pct": 1.3989448198840404
+      },
+      "chord": {
+        "mean_mm": 0.1735503601562763,
+        "p95_mm": 0.31380641249692787,
+        "max_mm": 0.3143558975170937,
+        "tangent_deg": [
+          60.69637265467988,
+          67.76641002730243
+        ],
+        "area_abs_pct": 20.38504360837453
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 20,
+      "index": 46,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": true,
+      "pen_px": 1,
+      "angle": -105.48881804246392,
+      "area_hidden_pct": 19.999999999867025,
+      "iou": 0.7814794997549364,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 20,
+      "index": 47,
+      "shape": "band",
+      "kind": "band",
+      "corner": true,
+      "pen_px": 4,
+      "angle": 94.46689214469774,
+      "area_hidden_pct": 19.999999999619032,
+      "iou": 0.9619595755427772,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 30,
+      "index": 0,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": false,
+      "pen_px": 1,
+      "angle": 0.1461376381743662,
+      "area_hidden_pct": 29.999999999787985,
+      "iou": 0.9883856649081888,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.01510415773619208,
+        "p95_mm": 0.02086307945301387,
+        "max_mm": 0.021069436584230994,
+        "tangent_deg": [
+          4.216800936373672,
+          2.0530861960493967
+        ],
+        "area_abs_pct": 2.1268405243059285
+      },
+      "chord": {
+        "mean_mm": 0.1955689854497018,
+        "p95_mm": 0.3011036651929483,
+        "max_mm": 0.3020259020325265,
+        "tangent_deg": [
+          64.76443656906939,
+          64.65014948661224
+        ],
+        "area_abs_pct": 24.43232524957183
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 30,
+      "index": 1,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": false,
+      "pen_px": 3,
+      "angle": 99.67433300099043,
+      "area_hidden_pct": 30.000000000163634,
+      "iou": 0.9870776176675062,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 30,
+      "index": 2,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": false,
+      "pen_px": 1,
+      "angle": 74.22214054127133,
+      "area_hidden_pct": 29.999999999833275,
+      "iou": 0.9889093961175386,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "bead",
+      "g1": {
+        "mean_mm": 0.09949848788206489,
+        "p95_mm": 0.3044624098309182,
+        "max_mm": 0.33784304655050035,
+        "tangent_deg": [
+          5.848228118750144,
+          0.07976158125144626
+        ],
+        "area_abs_pct": 12.051572745054495
+      },
+      "chord": {
+        "mean_mm": 0.25611688575024755,
+        "p95_mm": 0.5491341875022006,
+        "max_mm": 0.5787113162764916,
+        "tangent_deg": [
+          57.448261323959365,
+          73.75340520418979
+        ],
+        "area_abs_pct": 27.66014392987116
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 30,
+      "index": 3,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 1,
+      "angle": -153.5793890257454,
+      "area_hidden_pct": 30.000000000055234,
+      "iou": 0.9864846994881508,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 30,
+      "index": 4,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": false,
+      "pen_px": 2,
+      "angle": -120.05656403724801,
+      "area_hidden_pct": 30.00000000012202,
+      "iou": 0.7477663031479589,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 30,
+      "index": 5,
+      "shape": "band",
+      "kind": "band",
+      "corner": false,
+      "pen_px": 3,
+      "angle": -137.0381900318856,
+      "area_hidden_pct": 30.00000000018131,
+      "iou": 0.9366333061598519,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 30,
+      "index": 6,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": true,
+      "pen_px": 4,
+      "angle": -169.85098102997424,
+      "area_hidden_pct": 29.999999999877666,
+      "iou": 0.9874269157217949,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.019467526009309417,
+        "p95_mm": 0.053859465355622145,
+        "max_mm": 0.054598654594493645,
+        "tangent_deg": [
+          1.6362682046250598,
+          2.123785489599804
+        ],
+        "area_abs_pct": 1.588302813169773
+      },
+      "chord": {
+        "mean_mm": 0.1862627769631872,
+        "p95_mm": 0.2557334282610282,
+        "max_mm": 0.2586598448024863,
+        "tangent_deg": [
+          66.98410765222015,
+          66.77676234171348
+        ],
+        "area_abs_pct": 23.294107209005332
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 30,
+      "index": 7,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 5,
+      "angle": 14.131494607105282,
+      "area_hidden_pct": 29.999999999714355,
+      "iou": 0.9817609971484279,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 30,
+      "index": 8,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": true,
+      "pen_px": 2,
+      "angle": -11.154633963407832,
+      "area_hidden_pct": 29.99999999992026,
+      "iou": 0.9818203730618132,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.01769921287289811,
+        "p95_mm": 0.04259404137614405,
+        "max_mm": 0.04379650791712387,
+        "tangent_deg": [
+          2.950845194800554,
+          7.606196197999831
+        ],
+        "area_abs_pct": 1.6062130327050506
+      },
+      "chord": {
+        "mean_mm": 0.15265129066198113,
+        "p95_mm": 0.22648991747573544,
+        "max_mm": 0.2331931327201992,
+        "tangent_deg": [
+          69.4016572598248,
+          32.56014362065491
+        ],
+        "area_abs_pct": 21.908526086893122
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 30,
+      "index": 9,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 3,
+      "angle": 159.78141656031227,
+      "area_hidden_pct": 30.00000000032806,
+      "iou": 0.9821567472952971,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 30,
+      "index": 10,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": true,
+      "pen_px": 2,
+      "angle": 125.82570534521113,
+      "area_hidden_pct": 30.000000000171,
+      "iou": 0.7873359577266928,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 30,
+      "index": 11,
+      "shape": "band",
+      "kind": "band",
+      "corner": true,
+      "pen_px": 5,
+      "angle": 60.41286456233985,
+      "area_hidden_pct": 30.00000000002467,
+      "iou": 0.9212940771915024,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 30,
+      "index": 12,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": false,
+      "pen_px": 6,
+      "angle": -107.8014025574805,
+      "area_hidden_pct": 29.99999999979962,
+      "iou": 0.9814197896387382,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.020503767332608697,
+        "p95_mm": 0.030914756931008532,
+        "max_mm": 0.032698185451036914,
+        "tangent_deg": [
+          3.4310308035885355,
+          5.899320075581777
+        ],
+        "area_abs_pct": 2.623394593532602
+      },
+      "chord": {
+        "mean_mm": 0.19508638793827218,
+        "p95_mm": 0.29986542405108985,
+        "max_mm": 0.3008335418000939,
+        "tangent_deg": [
+          66.90265449634965,
+          67.03416795999094
+        ],
+        "area_abs_pct": 26.46450479781901
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 30,
+      "index": 13,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": false,
+      "pen_px": 2,
+      "angle": 128.7006084924762,
+      "area_hidden_pct": 29.99999999989983,
+      "iou": 0.9874411643307837,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 30,
+      "index": 14,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": false,
+      "pen_px": 6,
+      "angle": -146.20458268897573,
+      "area_hidden_pct": 29.999999999890797,
+      "iou": 0.9850841855469306,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "petal",
+      "g1": {
+        "mean_mm": 0.015608039336465587,
+        "p95_mm": 0.03157955219233664,
+        "max_mm": 0.033065549857974844,
+        "tangent_deg": [
+          14.996474589580972,
+          2.1834596115279825
+        ],
+        "area_abs_pct": 0.36433943833098503
+      },
+      "chord": {
+        "mean_mm": 0.19861424604024666,
+        "p95_mm": 0.3290799946859683,
+        "max_mm": 0.3315867229326936,
+        "tangent_deg": [
+          52.6315338560196,
+          65.42111451526725
+        ],
+        "area_abs_pct": 25.4270780255073
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 30,
+      "index": 15,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 6,
+      "angle": -76.0151640158353,
+      "area_hidden_pct": 30.000000000221966,
+      "iou": 0.9820046532801631,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 30,
+      "index": 16,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": false,
+      "pen_px": 2,
+      "angle": -105.89529005160699,
+      "area_hidden_pct": 30.000000000102837,
+      "iou": 0.8168184842323056,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 30,
+      "index": 17,
+      "shape": "band",
+      "kind": "band",
+      "corner": false,
+      "pen_px": 4,
+      "angle": -127.1835894778275,
+      "area_hidden_pct": 30.000000000205404,
+      "iou": 0.810091560073299,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 30,
+      "index": 18,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": true,
+      "pen_px": 2,
+      "angle": -156.24967688243166,
+      "area_hidden_pct": 29.999999999803734,
+      "iou": 0.9883580700114707,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.02982802293814479,
+        "p95_mm": 0.07924265886562049,
+        "max_mm": 0.08038914962082043,
+        "tangent_deg": [
+          2.3580080611740013,
+          3.1784731998607674
+        ],
+        "area_abs_pct": 3.417305198992837
+      },
+      "chord": {
+        "mean_mm": 0.19674530063197446,
+        "p95_mm": 0.2725100323909105,
+        "max_mm": 0.27686049865596596,
+        "tangent_deg": [
+          65.75865035450985,
+          65.70116925838538
+        ],
+        "area_abs_pct": 23.413939960984564
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 30,
+      "index": 19,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 1,
+      "angle": -167.18408540331856,
+      "area_hidden_pct": 30.00000000001237,
+      "iou": 0.9839149341125724,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.0549558790840108,
+        "p95_mm": 0.12097612979766958,
+        "max_mm": 0.12214883439764089,
+        "tangent_deg": [
+          0.39044000992663885,
+          0.5306116220989632
+        ],
+        "area_abs_pct": 10.131417135264886
+      },
+      "chord": {
+        "mean_mm": 0.11617261012775117,
+        "p95_mm": 0.14652662161289481,
+        "max_mm": 0.14798867990280262,
+        "tangent_deg": [
+          45.18906509426287,
+          67.00058866528987
+        ],
+        "area_abs_pct": 20.7690697283338
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 30,
+      "index": 20,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": true,
+      "pen_px": 2,
+      "angle": -177.4766769682872,
+      "area_hidden_pct": 30.000000000232824,
+      "iou": 0.9843543393264784,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.03641868197161914,
+        "p95_mm": 0.08073669860916884,
+        "max_mm": 0.081895561313714,
+        "tangent_deg": [
+          7.805104808093075,
+          0.7282499902096079
+        ],
+        "area_abs_pct": 5.45982638399265
+      },
+      "chord": {
+        "mean_mm": 0.1416967230164302,
+        "p95_mm": 0.21444584229016833,
+        "max_mm": 0.22178187460981125,
+        "tangent_deg": [
+          24.779079021046016,
+          70.16564958575358
+        ],
+        "area_abs_pct": 20.33488707007195
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 30,
+      "index": 21,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 5,
+      "angle": -41.9779365799931,
+      "area_hidden_pct": 29.99999999977217,
+      "iou": 0.981894516261846,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 30,
+      "index": 22,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": true,
+      "pen_px": 6,
+      "angle": 60.18137518783956,
+      "area_hidden_pct": 29.999999999991225,
+      "iou": 0.9663594504344327,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 30,
+      "index": 23,
+      "shape": "band",
+      "kind": "band",
+      "corner": true,
+      "pen_px": 6,
+      "angle": 128.05720753228832,
+      "area_hidden_pct": 29.999999999893646,
+      "iou": 0.9443393841286869,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 30,
+      "index": 24,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": false,
+      "pen_px": 4,
+      "angle": 54.894410485419485,
+      "area_hidden_pct": 30.000000000065288,
+      "iou": 0.988716314240212,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.005617101537333238,
+        "p95_mm": 0.012286433810127971,
+        "max_mm": 0.027689675991195577,
+        "tangent_deg": [
+          2.746185945957295,
+          0.06114692047069074
+        ],
+        "area_abs_pct": 0.5433934705603605
+      },
+      "chord": {
+        "mean_mm": 0.22016683986859087,
+        "p95_mm": 0.34691296299767554,
+        "max_mm": 0.34821756928727887,
+        "tangent_deg": [
+          67.56595212556041,
+          67.99317567143603
+        ],
+        "area_abs_pct": 24.79686906830423
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 30,
+      "index": 25,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": false,
+      "pen_px": 6,
+      "angle": -109.76543246631387,
+      "area_hidden_pct": 30.00000000015116,
+      "iou": 0.9868044942461319,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 30,
+      "index": 26,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": false,
+      "pen_px": 1,
+      "angle": 97.33492447809704,
+      "area_hidden_pct": 30.000000000133905,
+      "iou": 0.9862085897876385,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "petal",
+      "g1": {
+        "mean_mm": 0.09340801892411907,
+        "p95_mm": 0.25497618131100247,
+        "max_mm": 0.2798257119376922,
+        "tangent_deg": [
+          3.5934868875310366,
+          0.8748581088619757
+        ],
+        "area_abs_pct": 12.782688969676869
+      },
+      "chord": {
+        "mean_mm": 0.22261493061376633,
+        "p95_mm": 0.46182319517076653,
+        "max_mm": 0.4853644849511565,
+        "tangent_deg": [
+          63.582556056396015,
+          55.283065640936826
+        ],
+        "area_abs_pct": 27.74122253900305
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 30,
+      "index": 27,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": false,
+      "pen_px": 5,
+      "angle": -174.5018307103411,
+      "area_hidden_pct": 29.99999999986957,
+      "iou": 0.9812041643929934,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.04490215173136935,
+        "p95_mm": 0.05429329792557002,
+        "max_mm": 0.05487122959655224,
+        "tangent_deg": [
+          14.196652067109117,
+          15.374858791831407
+        ],
+        "area_abs_pct": 6.830293712076929
+      },
+      "chord": {
+        "mean_mm": 0.15080617093317242,
+        "p95_mm": 0.2389404834338697,
+        "max_mm": 0.2398462797221099,
+        "tangent_deg": [
+          44.57100970623671,
+          44.03914020023253
+        ],
+        "area_abs_pct": 22.05061389628158
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 30,
+      "index": 28,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": false,
+      "pen_px": 6,
+      "angle": 86.11890503198339,
+      "area_hidden_pct": 30.00000000004746,
+      "iou": 0.9604857328697322,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 30,
+      "index": 29,
+      "shape": "band",
+      "kind": "band",
+      "corner": false,
+      "pen_px": 4,
+      "angle": 63.43661629835887,
+      "area_hidden_pct": 29.999999999737962,
+      "iou": 0.942068675886359,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 30,
+      "index": 30,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": true,
+      "pen_px": 1,
+      "angle": -58.54728525290824,
+      "area_hidden_pct": 29.99999999999377,
+      "iou": 0.98674319978102,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.016872545714861728,
+        "p95_mm": 0.058515147936395014,
+        "max_mm": 0.059368073017045386,
+        "tangent_deg": [
+          2.188247886954526,
+          2.6495135063893063
+        ],
+        "area_abs_pct": 2.0434427714949965
+      },
+      "chord": {
+        "mean_mm": 0.1948346500238971,
+        "p95_mm": 0.2743980819726242,
+        "max_mm": 0.2748330280038791,
+        "tangent_deg": [
+          69.08655643877694,
+          69.16556734072833
+        ],
+        "area_abs_pct": 23.870183573767022
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 30,
+      "index": 31,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 3,
+      "angle": 36.14381341944022,
+      "area_hidden_pct": 29.99999999983724,
+      "iou": 0.9871868261601349,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 30,
+      "index": 32,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": true,
+      "pen_px": 5,
+      "angle": -163.6179309491141,
+      "area_hidden_pct": 29.999999999735948,
+      "iou": 0.9784091705757243,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.06375766617054267,
+        "p95_mm": 0.11027736268935906,
+        "max_mm": 0.11155698492862597,
+        "tangent_deg": [
+          20.138315439619422,
+          9.351659093439137
+        ],
+        "area_abs_pct": 10.473757609655344
+      },
+      "chord": {
+        "mean_mm": 0.15798166217097326,
+        "p95_mm": 0.2374265381281548,
+        "max_mm": 0.24495972230557633,
+        "tangent_deg": [
+          37.387651908563555,
+          69.61516546205046
+        ],
+        "area_abs_pct": 23.25498002522808
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 30,
+      "index": 33,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 2,
+      "angle": 79.0932785188748,
+      "area_hidden_pct": 29.9999999998746,
+      "iou": 0.9850518612947202,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.06543042927868703,
+        "p95_mm": 0.15524326348592335,
+        "max_mm": 0.1677666294070493,
+        "tangent_deg": [
+          1.4371263727526857,
+          1.5546306171559572
+        ],
+        "area_abs_pct": 9.913420882059153
+      },
+      "chord": {
+        "mean_mm": 0.21118325149357212,
+        "p95_mm": 0.3935868558724947,
+        "max_mm": 0.3986376581406747,
+        "tangent_deg": [
+          65.91131159146728,
+          79.95140492475961
+        ],
+        "area_abs_pct": 28.410402758392696
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 30,
+      "index": 34,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": true,
+      "pen_px": 2,
+      "angle": 85.34904943260858,
+      "area_hidden_pct": 30.000000000091468,
+      "iou": 0.9715578069477283,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 30,
+      "index": 35,
+      "shape": "band",
+      "kind": "band",
+      "corner": true,
+      "pen_px": 4,
+      "angle": -153.84946759275,
+      "area_hidden_pct": 30.00000000012798,
+      "iou": 0.972503733321118,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 30,
+      "index": 36,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": false,
+      "pen_px": 3,
+      "angle": -109.03315931734723,
+      "area_hidden_pct": 30.00000000010555,
+      "iou": 0.9885808713485166,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.01932281540992424,
+        "p95_mm": 0.026753512491113293,
+        "max_mm": 0.02717426965953463,
+        "tangent_deg": [
+          4.751580482093638,
+          3.9144746540000503
+        ],
+        "area_abs_pct": 2.5082234742720644
+      },
+      "chord": {
+        "mean_mm": 0.20683120466330532,
+        "p95_mm": 0.3200766487524606,
+        "max_mm": 0.3211636134274683,
+        "tangent_deg": [
+          64.96380753155215,
+          64.54996745221862
+        ],
+        "area_abs_pct": 23.291151558210988
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 30,
+      "index": 37,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": false,
+      "pen_px": 4,
+      "angle": -74.32574033067603,
+      "area_hidden_pct": 29.9999999999303,
+      "iou": 0.9858111406985993,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 30,
+      "index": 38,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": false,
+      "pen_px": 5,
+      "angle": 18.186094354184974,
+      "area_hidden_pct": 29.999999999700982,
+      "iou": 0.982231032012978,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 30,
+      "index": 39,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": false,
+      "pen_px": 2,
+      "angle": 174.33627696811595,
+      "area_hidden_pct": 29.999999999865683,
+      "iou": 0.9810565200660247,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.03758497284054875,
+        "p95_mm": 0.06001501743813717,
+        "max_mm": 0.06049969154807628,
+        "tangent_deg": [
+          16.028693878139734,
+          5.435016921551775
+        ],
+        "area_abs_pct": 5.791742541026812
+      },
+      "chord": {
+        "mean_mm": 0.12250665262072875,
+        "p95_mm": 0.18873653490940975,
+        "max_mm": 0.1893056827659323,
+        "tangent_deg": [
+          32.62656265263939,
+          36.456236749683455
+        ],
+        "area_abs_pct": 19.477123582348156
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 30,
+      "index": 40,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": false,
+      "pen_px": 4,
+      "angle": 66.25811441614377,
+      "area_hidden_pct": 29.999999999941583,
+      "iou": 0.9733868104531893,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 30,
+      "index": 41,
+      "shape": "band",
+      "kind": "band",
+      "corner": false,
+      "pen_px": 6,
+      "angle": 164.61744985644793,
+      "area_hidden_pct": 29.999999999880625,
+      "iou": 0.967931071340762,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 30,
+      "index": 42,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": true,
+      "pen_px": 3,
+      "angle": -16.5193512016844,
+      "area_hidden_pct": 30.000000000021057,
+      "iou": 0.9855018674257555,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.06279856540260921,
+        "p95_mm": 0.13181781381474617,
+        "max_mm": 0.13278390461309897,
+        "tangent_deg": [
+          7.405255033825263,
+          1.1350928348706264
+        ],
+        "area_abs_pct": 9.312252674851695
+      },
+      "chord": {
+        "mean_mm": 0.16222939615028184,
+        "p95_mm": 0.21781737028354495,
+        "max_mm": 0.22154029654014867,
+        "tangent_deg": [
+          61.208657718932244,
+          58.7318984798952
+        ],
+        "area_abs_pct": 21.56326504320576
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 30,
+      "index": 43,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 2,
+      "angle": 78.91894462633763,
+      "area_hidden_pct": 29.999999999918114,
+      "iou": 0.9842003251868485,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 30,
+      "index": 44,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": true,
+      "pen_px": 2,
+      "angle": -162.89459859944785,
+      "area_hidden_pct": 29.999999999970868,
+      "iou": 0.9845276653344073,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.014131575608462515,
+        "p95_mm": 0.03522240723639669,
+        "max_mm": 0.036532860814193935,
+        "tangent_deg": [
+          8.363206284277446,
+          5.854750829863682
+        ],
+        "area_abs_pct": 1.7423340448553537
+      },
+      "chord": {
+        "mean_mm": 0.19319368424434366,
+        "p95_mm": 0.2923191855006039,
+        "max_mm": 0.2978130183357541,
+        "tangent_deg": [
+          42.93113293911005,
+          71.15964551419658
+        ],
+        "area_abs_pct": 23.38773284959731
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 30,
+      "index": 45,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 3,
+      "angle": 90.49111932820801,
+      "area_hidden_pct": 30.00000000018438,
+      "iou": 0.9869538396558362,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.04545394425843362,
+        "p95_mm": 0.12365653791752712,
+        "max_mm": 0.12997765090910274,
+        "tangent_deg": [
+          7.301730597159077,
+          2.2123199703745184
+        ],
+        "area_abs_pct": 6.862272360257271
+      },
+      "chord": {
+        "mean_mm": 0.20836767863310537,
+        "p95_mm": 0.39306013475670387,
+        "max_mm": 0.39346514439655433,
+        "tangent_deg": [
+          71.67700313711462,
+          71.32441288527005
+        ],
+        "area_abs_pct": 28.45072277309533
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 30,
+      "index": 46,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": true,
+      "pen_px": 4,
+      "angle": -66.48106624898453,
+      "area_hidden_pct": 29.999999999931248,
+      "iou": 0.9650447165793067,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 30,
+      "index": 47,
+      "shape": "band",
+      "kind": "band",
+      "corner": false,
+      "pen_px": 4,
+      "angle": 89.97718075428958,
+      "area_hidden_pct": 29.999999999620716,
+      "iou": 0.9614460280913881,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 40,
+      "index": 0,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": false,
+      "pen_px": 5,
+      "angle": -113.61171962726038,
+      "area_hidden_pct": 39.99999999977746,
+      "iou": 0.9824441594407127,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.037745422030953074,
+        "p95_mm": 0.06129189666938624,
+        "max_mm": 0.061821782856466154,
+        "tangent_deg": [
+          6.558815233970556,
+          1.7804996937238264
+        ],
+        "area_abs_pct": 5.985287881212198
+      },
+      "chord": {
+        "mean_mm": 0.24033585316651085,
+        "p95_mm": 0.36938663642461206,
+        "max_mm": 0.37050475144915823,
+        "tangent_deg": [
+          74.23979835699475,
+          72.90017343708311
+        ],
+        "area_abs_pct": 33.78491629094377
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 40,
+      "index": 1,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": false,
+      "pen_px": 4,
+      "angle": -67.62719912070092,
+      "area_hidden_pct": 39.999999999826514,
+      "iou": 0.9875050993066371,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 40,
+      "index": 2,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": false,
+      "pen_px": 1,
+      "angle": -134.60407089561082,
+      "area_hidden_pct": 40.00000000010892,
+      "iou": 0.9852912604257552,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.0601296718702268,
+        "p95_mm": 0.1256419677967191,
+        "max_mm": 0.12679337422030384,
+        "tangent_deg": [
+          8.260124949626624,
+          1.6166876807224533
+        ],
+        "area_abs_pct": 8.769499167567696
+      },
+      "chord": {
+        "mean_mm": 0.24717154770661354,
+        "p95_mm": 0.4162301695279343,
+        "max_mm": 0.420948212376017,
+        "tangent_deg": [
+          66.03740628259007,
+          69.74990078662235
+        ],
+        "area_abs_pct": 32.946502566515875
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 40,
+      "index": 3,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 4,
+      "angle": 131.04129334198683,
+      "area_hidden_pct": 40.00000000025278,
+      "iou": 0.981289202547905,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 40,
+      "index": 4,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": false,
+      "pen_px": 2,
+      "angle": -27.159676658490838,
+      "area_hidden_pct": 39.99999999989428,
+      "iou": 0.9603716226080251,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 40,
+      "index": 5,
+      "shape": "band",
+      "kind": "band",
+      "corner": false,
+      "pen_px": 5,
+      "angle": -2.4183315579499833,
+      "area_hidden_pct": 40.00000000010589,
+      "iou": 0.9666156751642727,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 40,
+      "index": 6,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": true,
+      "pen_px": 5,
+      "angle": 118.06334368721099,
+      "area_hidden_pct": 40.00000000006495,
+      "iou": 0.9849271892410197,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 40,
+      "index": 7,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 4,
+      "angle": 127.18405721424648,
+      "area_hidden_pct": 40.00000000004469,
+      "iou": 0.9846221586993271,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 40,
+      "index": 8,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": true,
+      "pen_px": 3,
+      "angle": -136.1040366085175,
+      "area_hidden_pct": 40.00000000007707,
+      "iou": 0.9863325646818517,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.03518656506091302,
+        "p95_mm": 0.07774720385922203,
+        "max_mm": 0.09087706049208978,
+        "tangent_deg": [
+          3.6133356771547245,
+          1.3752124907593264
+        ],
+        "area_abs_pct": 5.643782885146454
+      },
+      "chord": {
+        "mean_mm": 0.25550510592994147,
+        "p95_mm": 0.4021528487344183,
+        "max_mm": 0.4046808324464358,
+        "tangent_deg": [
+          71.01716927974236,
+          76.7118738928316
+        ],
+        "area_abs_pct": 35.997043393410664
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 40,
+      "index": 9,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 2,
+      "angle": -97.66875064517393,
+      "area_hidden_pct": 40.00000000017987,
+      "iou": 0.9850462771145493,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 40,
+      "index": 10,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": true,
+      "pen_px": 4,
+      "angle": -118.44514544624874,
+      "area_hidden_pct": 40.000000000122874,
+      "iou": 0.8215911326984783,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 40,
+      "index": 11,
+      "shape": "band",
+      "kind": "band",
+      "corner": false,
+      "pen_px": 5,
+      "angle": -108.2154275671736,
+      "area_hidden_pct": 40.00000000011374,
+      "iou": 0.7350144204808188,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 40,
+      "index": 12,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": false,
+      "pen_px": 3,
+      "angle": -128.0404971548518,
+      "area_hidden_pct": 40.00000000009267,
+      "iou": 0.9849880750043671,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.019063662111919188,
+        "p95_mm": 0.029148442885668556,
+        "max_mm": 0.0295457424970262,
+        "tangent_deg": [
+          2.193170197657379,
+          2.438313075679059
+        ],
+        "area_abs_pct": 2.9473824652531233
+      },
+      "chord": {
+        "mean_mm": 0.24388752900786834,
+        "p95_mm": 0.3793334115284481,
+        "max_mm": 0.3806233484591127,
+        "tangent_deg": [
+          72.8041221257154,
+          72.70606781128824
+        ],
+        "area_abs_pct": 32.088609806523436
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 40,
+      "index": 13,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": false,
+      "pen_px": 6,
+      "angle": -136.92606305785617,
+      "area_hidden_pct": 39.99999999984903,
+      "iou": 0.9744406818871373,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 40,
+      "index": 14,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": false,
+      "pen_px": 1,
+      "angle": 12.656211451327465,
+      "area_hidden_pct": 40.00000000023665,
+      "iou": 0.970728064297441,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 40,
+      "index": 15,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 1,
+      "angle": 137.0695882301909,
+      "area_hidden_pct": 39.99999999993433,
+      "iou": 0.9810753298816469,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 40,
+      "index": 16,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": false,
+      "pen_px": 5,
+      "angle": -141.91525208819917,
+      "area_hidden_pct": 39.999999999820254,
+      "iou": 0.7055686248592569,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 40,
+      "index": 17,
+      "shape": "band",
+      "kind": "band",
+      "corner": false,
+      "pen_px": 3,
+      "angle": 26.24065393984543,
+      "area_hidden_pct": 40.000000000029516,
+      "iou": 0.966020222089449,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 40,
+      "index": 18,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": true,
+      "pen_px": 6,
+      "angle": 57.590670718737016,
+      "area_hidden_pct": 39.999999999839844,
+      "iou": 0.9836190401869223,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.030308104645263095,
+        "p95_mm": 0.08296784059916738,
+        "max_mm": 0.08444102212593307,
+        "tangent_deg": [
+          5.137515068469536,
+          2.2257717731099924
+        ],
+        "area_abs_pct": 4.592129002581813
+      },
+      "chord": {
+        "mean_mm": 0.2564345666138868,
+        "p95_mm": 0.380669161039487,
+        "max_mm": 0.39146326378152296,
+        "tangent_deg": [
+          77.55862832343077,
+          78.32490552376953
+        ],
+        "area_abs_pct": 34.97731124879391
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 40,
+      "index": 19,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 1,
+      "angle": -71.13234805296298,
+      "area_hidden_pct": 39.99999999980216,
+      "iou": 0.9852834276351954,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 40,
+      "index": 20,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": true,
+      "pen_px": 1,
+      "angle": 152.3434590580302,
+      "area_hidden_pct": 40.000000000208246,
+      "iou": 0.9832181447371191,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 40,
+      "index": 21,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 5,
+      "angle": -87.25469317704272,
+      "area_hidden_pct": 39.99999999989719,
+      "iou": 0.9804380945313134,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 40,
+      "index": 22,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": true,
+      "pen_px": 5,
+      "angle": -62.17100169821235,
+      "area_hidden_pct": 40.00000000008906,
+      "iou": 0.9581870342751146,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 40,
+      "index": 23,
+      "shape": "band",
+      "kind": "band",
+      "corner": true,
+      "pen_px": 4,
+      "angle": 163.7555223693899,
+      "area_hidden_pct": 40.00000000005549,
+      "iou": 0.973337426763313,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 40,
+      "index": 24,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": false,
+      "pen_px": 2,
+      "angle": -89.29210208934414,
+      "area_hidden_pct": 40.000000000128665,
+      "iou": 0.9849926712578121,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.012315321687186997,
+        "p95_mm": 0.02173666333905249,
+        "max_mm": 0.02482982956991644,
+        "tangent_deg": [
+          5.867075697805595,
+          3.4987662925471024
+        ],
+        "area_abs_pct": 0.0949294672305534
+      },
+      "chord": {
+        "mean_mm": 0.2709973897311725,
+        "p95_mm": 0.42950496996616283,
+        "max_mm": 0.43124169412217744,
+        "tangent_deg": [
+          73.84387668583798,
+          74.38104059215291
+        ],
+        "area_abs_pct": 32.50297202470968
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 40,
+      "index": 25,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": false,
+      "pen_px": 5,
+      "angle": -117.79859767487744,
+      "area_hidden_pct": 40.00000000019301,
+      "iou": 0.9859355805745216,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 40,
+      "index": 26,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": false,
+      "pen_px": 2,
+      "angle": -143.92962582617602,
+      "area_hidden_pct": 40.000000000267804,
+      "iou": 0.9831790832750754,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.029641199184417242,
+        "p95_mm": 0.06599811500615362,
+        "max_mm": 0.06673972179794004,
+        "tangent_deg": [
+          1.165612811229873,
+          2.835794470651196
+        ],
+        "area_abs_pct": 4.373897398249094
+      },
+      "chord": {
+        "mean_mm": 0.2120549787999929,
+        "p95_mm": 0.3490456143095385,
+        "max_mm": 0.35130982715877407,
+        "tangent_deg": [
+          48.3944704153859,
+          66.04705092709648
+        ],
+        "area_abs_pct": 30.935573416435137
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 40,
+      "index": 27,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 5,
+      "angle": 41.798966386646555,
+      "area_hidden_pct": 40.00000000010581,
+      "iou": 0.9744122946202385,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 40,
+      "index": 28,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": false,
+      "pen_px": 1,
+      "angle": 174.28700462000592,
+      "area_hidden_pct": 40.00000000015821,
+      "iou": 0.48962652011179075,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "unmatched"
+    },
+    {
+      "level": 40,
+      "index": 29,
+      "shape": "band",
+      "kind": "band",
+      "corner": false,
+      "pen_px": 5,
+      "angle": 131.97376248824855,
+      "area_hidden_pct": 40.000000000113836,
+      "iou": 0.919233425359384,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 40,
+      "index": 30,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": true,
+      "pen_px": 5,
+      "angle": 155.13324313989165,
+      "area_hidden_pct": 39.999999999759005,
+      "iou": 0.9830917221123693,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.014933527803756605,
+        "p95_mm": 0.04614657028884819,
+        "max_mm": 0.04741643424192743,
+        "tangent_deg": [
+          3.3998936661183237,
+          0.6769622483719483
+        ],
+        "area_abs_pct": 1.335734725404003
+      },
+      "chord": {
+        "mean_mm": 0.2555981551254813,
+        "p95_mm": 0.37887670997617956,
+        "max_mm": 0.3845717482758285,
+        "tangent_deg": [
+          78.75586124589555,
+          79.63561919951218
+        ],
+        "area_abs_pct": 35.39405518336285
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 40,
+      "index": 31,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 2,
+      "angle": 52.50021846050703,
+      "area_hidden_pct": 39.99999999996469,
+      "iou": 0.9856953983625436,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 40,
+      "index": 32,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": true,
+      "pen_px": 4,
+      "angle": -20.475084011031697,
+      "area_hidden_pct": 40.0000000002087,
+      "iou": 0.9824446783463827,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.011264779927316558,
+        "p95_mm": 0.025969747399909704,
+        "max_mm": 0.03617952944201221,
+        "tangent_deg": [
+          1.5756166167742902,
+          7.1359037055931225
+        ],
+        "area_abs_pct": 0.4641453402613016
+      },
+      "chord": {
+        "mean_mm": 0.2153414984846636,
+        "p95_mm": 0.320968434993507,
+        "max_mm": 0.32526482318202077,
+        "tangent_deg": [
+          73.23115096812579,
+          44.809528110895535
+        ],
+        "area_abs_pct": 31.044338525408698
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 40,
+      "index": 33,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 4,
+      "angle": -171.5339003044819,
+      "area_hidden_pct": 39.99999999993745,
+      "iou": 0.9817253256821585,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.05796299639746192,
+        "p95_mm": 0.1096737270732904,
+        "max_mm": 0.11086718016453398,
+        "tangent_deg": [
+          1.2605358489980507,
+          26.51396341306398
+        ],
+        "area_abs_pct": 9.243194305451908
+      },
+      "chord": {
+        "mean_mm": 0.1534765009234543,
+        "p95_mm": 0.20553551317878044,
+        "max_mm": 0.20601600861370342,
+        "tangent_deg": [
+          45.94539977744726,
+          39.026079917706454
+        ],
+        "area_abs_pct": 23.957671814557948
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 40,
+      "index": 34,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": true,
+      "pen_px": 6,
+      "angle": -78.50548453157434,
+      "area_hidden_pct": 39.99999999995826,
+      "iou": 0.969405361722691,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 40,
+      "index": 35,
+      "shape": "band",
+      "kind": "band",
+      "corner": true,
+      "pen_px": 3,
+      "angle": 176.78641070689866,
+      "area_hidden_pct": 39.999999999989285,
+      "iou": 0.9743318248912789,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 40,
+      "index": 36,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": false,
+      "pen_px": 6,
+      "angle": -140.78457241627342,
+      "area_hidden_pct": 40.00000000010444,
+      "iou": 0.9830146120864639,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.03239151519213486,
+        "p95_mm": 0.05024551109152153,
+        "max_mm": 0.05071208233940485,
+        "tangent_deg": [
+          6.071518619818117,
+          3.5425408063898525
+        ],
+        "area_abs_pct": 4.548722620451784
+      },
+      "chord": {
+        "mean_mm": 0.247631212542128,
+        "p95_mm": 0.381408517891047,
+        "max_mm": 0.38263048117156667,
+        "tangent_deg": [
+          72.80527617918206,
+          70.94351131398575
+        ],
+        "area_abs_pct": 31.705840285425204
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 40,
+      "index": 37,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": false,
+      "pen_px": 5,
+      "angle": -9.378260404858509,
+      "area_hidden_pct": 39.99999999976409,
+      "iou": 0.9799438437293732,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 40,
+      "index": 38,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": false,
+      "pen_px": 6,
+      "angle": 14.529254169279966,
+      "area_hidden_pct": 39.99999999968589,
+      "iou": 0.9629439060577061,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 40,
+      "index": 39,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": false,
+      "pen_px": 3,
+      "angle": -17.593675763087987,
+      "area_hidden_pct": 39.99999999985112,
+      "iou": 0.9822919165103946,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.10120444151688035,
+        "p95_mm": 0.18112281406039035,
+        "max_mm": 0.18246904837554773,
+        "tangent_deg": [
+          46.02767064325321,
+          9.477642156641718
+        ],
+        "area_abs_pct": 18.41085532067497
+      },
+      "chord": {
+        "mean_mm": 0.15628079045285487,
+        "p95_mm": 0.24386286637837665,
+        "max_mm": 0.24472433305764055,
+        "tangent_deg": [
+          36.20358239520555,
+          45.50607109444109
+        ],
+        "area_abs_pct": 24.82772328975552
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 40,
+      "index": 40,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": false,
+      "pen_px": 1,
+      "angle": 24.528196199425963,
+      "area_hidden_pct": 39.999999999933536,
+      "iou": 0.9733260484531812,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 40,
+      "index": 41,
+      "shape": "band",
+      "kind": "band",
+      "corner": false,
+      "pen_px": 3,
+      "angle": -55.676165036096506,
+      "area_hidden_pct": 39.999999999784,
+      "iou": 0.9022296265176905,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 40,
+      "index": 42,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": true,
+      "pen_px": 1,
+      "angle": 141.49627930185693,
+      "area_hidden_pct": 39.99999999999836,
+      "iou": 0.9868306633143408,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.02091725319651109,
+        "p95_mm": 0.04696707901784143,
+        "max_mm": 0.04829756523366457,
+        "tangent_deg": [
+          2.0352542815139065,
+          7.912053267958421
+        ],
+        "area_abs_pct": 0.11757298940766603
+      },
+      "chord": {
+        "mean_mm": 0.24846013149047025,
+        "p95_mm": 0.352402096617653,
+        "max_mm": 0.3537174386950876,
+        "tangent_deg": [
+          74.86575323758393,
+          74.78484449985768
+        ],
+        "area_abs_pct": 32.34307431721607
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 40,
+      "index": 43,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 1,
+      "angle": -90.21225565140975,
+      "area_hidden_pct": 39.99999999989185,
+      "iou": 0.9844097654476636,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 40,
+      "index": 44,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": true,
+      "pen_px": 2,
+      "angle": 5.308284953827524,
+      "area_hidden_pct": 40.000000000342546,
+      "iou": 0.9783747474394531,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.01811179105971891,
+        "p95_mm": 0.053585296286984545,
+        "max_mm": 0.05456413343016031,
+        "tangent_deg": [
+          1.2262140777605794,
+          0.6653060941638588
+        ],
+        "area_abs_pct": 2.5921630582433908
+      },
+      "chord": {
+        "mean_mm": 0.14009190974293306,
+        "p95_mm": 0.19362309247685142,
+        "max_mm": 0.19472714128252386,
+        "tangent_deg": [
+          75.49798717926092,
+          25.280197488416885
+        ],
+        "area_abs_pct": 24.381308453200624
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 40,
+      "index": 45,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 1,
+      "angle": 111.36068319225495,
+      "area_hidden_pct": 39.99999999994009,
+      "iou": 0.9849689798212256,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 40,
+      "index": 46,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": true,
+      "pen_px": 6,
+      "angle": -114.25015755318593,
+      "area_hidden_pct": 40.00000000015347,
+      "iou": 0.8239843203637418,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 40,
+      "index": 47,
+      "shape": "band",
+      "kind": "band",
+      "corner": false,
+      "pen_px": 4,
+      "angle": -97.36691457940039,
+      "area_hidden_pct": 39.999999999784976,
+      "iou": 0.5144350616244655,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 0,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": false,
+      "pen_px": 4,
+      "angle": -113.90253353206688,
+      "area_hidden_pct": 50.00000000006896,
+      "iou": 0.9842547746415069,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 1,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": false,
+      "pen_px": 1,
+      "angle": 139.31807399279188,
+      "area_hidden_pct": 49.99999999983827,
+      "iou": 0.9801421343182838,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 2,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": false,
+      "pen_px": 4,
+      "angle": 54.85981754026409,
+      "area_hidden_pct": 49.99999999994112,
+      "iou": 0.9829850096149956,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 3,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 4,
+      "angle": -98.87082107667685,
+      "area_hidden_pct": 50.000000000203144,
+      "iou": 0.9802362093449379,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 4,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": false,
+      "pen_px": 5,
+      "angle": 111.69203686173586,
+      "area_hidden_pct": 50.000000000000604,
+      "iou": 0.9638095307225137,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 5,
+      "shape": "band",
+      "kind": "band",
+      "corner": false,
+      "pen_px": 6,
+      "angle": 55.1727172490277,
+      "area_hidden_pct": 50.000000000257174,
+      "iou": 0.9309305202692848,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 6,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": true,
+      "pen_px": 2,
+      "angle": 58.45709079799906,
+      "area_hidden_pct": 50.000000000144546,
+      "iou": 0.9843684817924019,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 7,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 6,
+      "angle": 168.26577484830455,
+      "area_hidden_pct": 49.999999999938424,
+      "iou": 0.9744303172533599,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 8,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": true,
+      "pen_px": 3,
+      "angle": -41.54106270120582,
+      "area_hidden_pct": 49.99999999989803,
+      "iou": 0.9809091436986811,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 9,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 3,
+      "angle": -168.58106913198918,
+      "area_hidden_pct": 50.00000000011491,
+      "iou": 0.9675795885228892,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 10,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": true,
+      "pen_px": 3,
+      "angle": 102.77066335754625,
+      "area_hidden_pct": 49.99999999987475,
+      "iou": 0.9680259503545025,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 11,
+      "shape": "band",
+      "kind": "band",
+      "corner": true,
+      "pen_px": 5,
+      "angle": 124.47831949551954,
+      "area_hidden_pct": 50.000000000151964,
+      "iou": 0.9426634636547097,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 12,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": false,
+      "pen_px": 5,
+      "angle": 43.65374995296173,
+      "area_hidden_pct": 49.999999999930424,
+      "iou": 0.9803377411040407,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 13,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": false,
+      "pen_px": 6,
+      "angle": 162.65001906387846,
+      "area_hidden_pct": 50.00000000016392,
+      "iou": 0.9726702797092613,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 14,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": false,
+      "pen_px": 6,
+      "angle": 67.56392507599818,
+      "area_hidden_pct": 49.999999999954014,
+      "iou": 0.9799202447637104,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.1001131147028672,
+        "p95_mm": 0.32669765084651514,
+        "max_mm": 0.37286283635023953,
+        "tangent_deg": [
+          13.911174270367558,
+          2.209499083138374
+        ],
+        "area_abs_pct": 13.363532060162964
+      },
+      "chord": {
+        "mean_mm": 0.33173450539589205,
+        "p95_mm": 0.6930805875688923,
+        "max_mm": 0.7302418681834731,
+        "tangent_deg": [
+          68.01045662565653,
+          81.42904036790021
+        ],
+        "area_abs_pct": 45.305079653392255
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 50,
+      "index": 15,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 5,
+      "angle": 79.69859016589447,
+      "area_hidden_pct": 49.99999999994349,
+      "iou": 0.9709019557394603,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 16,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": false,
+      "pen_px": 2,
+      "angle": 110.10454952843952,
+      "area_hidden_pct": 50.000000000035314,
+      "iou": 0.9656936811060184,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 17,
+      "shape": "band",
+      "kind": "band",
+      "corner": false,
+      "pen_px": 1,
+      "angle": 55.174899824102766,
+      "area_hidden_pct": 50.00000000028502,
+      "iou": 0.9625523571507378,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 18,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": true,
+      "pen_px": 6,
+      "angle": 83.34089180295803,
+      "area_hidden_pct": 50.000000000058755,
+      "iou": 0.9796913370453824,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 19,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 5,
+      "angle": 132.95519815148168,
+      "area_hidden_pct": 49.999999999927816,
+      "iou": 0.9687993146661856,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 20,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": true,
+      "pen_px": 5,
+      "angle": 176.37994817767725,
+      "area_hidden_pct": 49.999999999755275,
+      "iou": 0.9772547970578864,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 21,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 1,
+      "angle": 59.25047866333799,
+      "area_hidden_pct": 49.99999999982732,
+      "iou": 0.980775960421471,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 22,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": true,
+      "pen_px": 4,
+      "angle": -95.65244152370853,
+      "area_hidden_pct": 49.999999999920625,
+      "iou": 0.9643613708909435,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 23,
+      "shape": "band",
+      "kind": "band",
+      "corner": true,
+      "pen_px": 1,
+      "angle": 62.71154782193207,
+      "area_hidden_pct": 50.00000000026389,
+      "iou": 0.961439405136922,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 24,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": false,
+      "pen_px": 2,
+      "angle": -4.395564771169006,
+      "area_hidden_pct": 50.000000000259924,
+      "iou": 0.9840177812582878,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 25,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": false,
+      "pen_px": 1,
+      "angle": -147.2245983393326,
+      "area_hidden_pct": 50.000000000234394,
+      "iou": 0.9793884030127725,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 26,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": false,
+      "pen_px": 5,
+      "angle": -122.03144078435935,
+      "area_hidden_pct": 49.999999999991715,
+      "iou": 0.9756486585952451,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 27,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 2,
+      "angle": -42.6041576113912,
+      "area_hidden_pct": 50.00000000022477,
+      "iou": 0.9771460689745691,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 28,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": false,
+      "pen_px": 6,
+      "angle": 147.8406332770159,
+      "area_hidden_pct": 50.000000000101934,
+      "iou": 0.7211681220350386,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 29,
+      "shape": "band",
+      "kind": "band",
+      "corner": false,
+      "pen_px": 1,
+      "angle": 8.250171608293982,
+      "area_hidden_pct": 49.999999999971344,
+      "iou": 0.979862410018733,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 30,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": true,
+      "pen_px": 4,
+      "angle": -148.8899343888569,
+      "area_hidden_pct": 49.99999999982621,
+      "iou": 0.9841858074564557,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.017961302851338082,
+        "p95_mm": 0.035701222666334596,
+        "max_mm": 0.038343321400282834,
+        "tangent_deg": [
+          2.593947876210477,
+          4.511370036580317
+        ],
+        "area_abs_pct": 0.8153889610583387
+      },
+      "chord": {
+        "mean_mm": 0.2893763062136799,
+        "p95_mm": 0.4261989382616388,
+        "max_mm": 0.42721085250548707,
+        "tangent_deg": [
+          85.37977103109917,
+          85.32471048577712
+        ],
+        "area_abs_pct": 43.33787577129016
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 50,
+      "index": 31,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 3,
+      "angle": -79.07451121290865,
+      "area_hidden_pct": 49.999999999955364,
+      "iou": 0.9793323325316425,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 32,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": true,
+      "pen_px": 5,
+      "angle": 37.479828773379865,
+      "area_hidden_pct": 49.99999999975083,
+      "iou": 0.9738770573641475,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 33,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 1,
+      "angle": -127.4838878208131,
+      "area_hidden_pct": 49.99999999976897,
+      "iou": 0.9830255632866886,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 34,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": true,
+      "pen_px": 4,
+      "angle": 172.8660137993669,
+      "area_hidden_pct": 50.00000000017924,
+      "iou": 0.5842381312673502,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 35,
+      "shape": "band",
+      "kind": "band",
+      "corner": true,
+      "pen_px": 1,
+      "angle": 121.37510007406064,
+      "area_hidden_pct": 50.00000000008842,
+      "iou": 0.9662112233961553,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 36,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": false,
+      "pen_px": 4,
+      "angle": -9.63775957758753,
+      "area_hidden_pct": 49.99999999974417,
+      "iou": 0.9795026671740276,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 37,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": false,
+      "pen_px": 1,
+      "angle": 8.021197751747877,
+      "area_hidden_pct": 49.999999999972914,
+      "iou": 0.9823692333747281,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.0369029094065213,
+        "p95_mm": 0.06953347944253695,
+        "max_mm": 0.07021282190000686,
+        "tangent_deg": [
+          0.7150715471387965,
+          7.832082360599597
+        ],
+        "area_abs_pct": 5.648752359994114
+      },
+      "chord": {
+        "mean_mm": 0.23643708024871868,
+        "p95_mm": 0.3523844409445152,
+        "max_mm": 0.35324661156965986,
+        "tangent_deg": [
+          57.247949505952455,
+          89.1834427583055
+        ],
+        "area_abs_pct": 35.78157379860279
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 50,
+      "index": 38,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": false,
+      "pen_px": 1,
+      "angle": 26.795098288923413,
+      "area_hidden_pct": 50.00000000019666,
+      "iou": 0.9767601241322343,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 39,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 1,
+      "angle": -59.06729992641681,
+      "area_hidden_pct": 49.99999999972302,
+      "iou": 0.9792224008689814,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 40,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": false,
+      "pen_px": 4,
+      "angle": -110.23790261324407,
+      "area_hidden_pct": 50.00000000003152,
+      "iou": 0.9330524558184996,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 41,
+      "shape": "band",
+      "kind": "band",
+      "corner": false,
+      "pen_px": 6,
+      "angle": -42.970831916815115,
+      "area_hidden_pct": 50.00000000007137,
+      "iou": 0.9574929880767824,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 42,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": true,
+      "pen_px": 4,
+      "angle": -53.28055519432016,
+      "area_hidden_pct": 50.00000000025401,
+      "iou": 0.9828426173710193,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.02571516372298408,
+        "p95_mm": 0.04567630997772114,
+        "max_mm": 0.04803726045569595,
+        "tangent_deg": [
+          6.511527088642328,
+          7.428070442016805
+        ],
+        "area_abs_pct": 3.406361013754189
+      },
+      "chord": {
+        "mean_mm": 0.28974259796348467,
+        "p95_mm": 0.4196630691294934,
+        "max_mm": 0.4214027650035516,
+        "tangent_deg": [
+          82.29563913475828,
+          82.28211632890688
+        ],
+        "area_abs_pct": 40.1557098479849
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 50,
+      "index": 43,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 4,
+      "angle": 40.47745621398059,
+      "area_hidden_pct": 49.99999999998829,
+      "iou": 0.9707332622463157,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.10911512766818895,
+        "p95_mm": 0.2482833178937587,
+        "max_mm": 0.2627438341398063,
+        "tangent_deg": [
+          0.3434197165158493,
+          43.26748412865869
+        ],
+        "area_abs_pct": 21.071990467325275
+      },
+      "chord": {
+        "mean_mm": 0.26925802478611716,
+        "p95_mm": 0.42643709313590017,
+        "max_mm": 0.4380511455772432,
+        "tangent_deg": [
+          66.82457270277199,
+          65.67086789481327
+        ],
+        "area_abs_pct": 48.06990383614671
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 50,
+      "index": 44,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": true,
+      "pen_px": 2,
+      "angle": 16.932225224037126,
+      "area_hidden_pct": 50.000000000012456,
+      "iou": 0.9747383458288496,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 45,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 6,
+      "angle": -161.2019401919144,
+      "area_hidden_pct": 49.99999999996909,
+      "iou": 0.9580343929206564,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 46,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": true,
+      "pen_px": 3,
+      "angle": 12.96265366341325,
+      "area_hidden_pct": 50.000000000015376,
+      "iou": 0.9476468797239654,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 50,
+      "index": 47,
+      "shape": "band",
+      "kind": "band",
+      "corner": true,
+      "pen_px": 4,
+      "angle": -125.07174750227166,
+      "area_hidden_pct": 49.99999999998105,
+      "iou": 0.9573727331695987,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 0,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": false,
+      "pen_px": 5,
+      "angle": -148.71288975021048,
+      "area_hidden_pct": 59.99999999979269,
+      "iou": 0.9738275101655016,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 1,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": false,
+      "pen_px": 4,
+      "angle": -148.48919114574494,
+      "area_hidden_pct": 59.99999999991722,
+      "iou": 0.9747408439456748,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 2,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": false,
+      "pen_px": 4,
+      "angle": -109.30577482432207,
+      "area_hidden_pct": 59.99999999998543,
+      "iou": 0.9696879130009756,
+      "accepted": true,
+      "other_bridges": 0,
+      "detected_type": "other",
+      "g1": {
+        "mean_mm": 0.14182726726573672,
+        "p95_mm": 0.20372836875950515,
+        "max_mm": 0.20516357359304294,
+        "tangent_deg": [
+          11.740236039959196,
+          42.034309273538774
+        ],
+        "area_abs_pct": 24.381019596141474
+      },
+      "chord": {
+        "mean_mm": 0.3453458574049254,
+        "p95_mm": 0.5639054226367932,
+        "max_mm": 0.567845479460813,
+        "tangent_deg": [
+          88.47819299398282,
+          66.10907816824458
+        ],
+        "area_abs_pct": 54.96769251406432
+      },
+      "chord_valid": true
+    },
+    {
+      "level": 60,
+      "index": 3,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 2,
+      "angle": -73.42480420093233,
+      "area_hidden_pct": 60.00000000022519,
+      "iou": 0.9796492157773903,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 4,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": false,
+      "pen_px": 1,
+      "angle": 37.315256573709746,
+      "area_hidden_pct": 59.99999999991566,
+      "iou": 0.9695634283048851,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 5,
+      "shape": "band",
+      "kind": "band",
+      "corner": false,
+      "pen_px": 4,
+      "angle": -74.53908800167434,
+      "area_hidden_pct": 59.99999999982242,
+      "iou": 0.6957130417793304,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 6,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": true,
+      "pen_px": 3,
+      "angle": 104.08229026362318,
+      "area_hidden_pct": 59.999999999929194,
+      "iou": 0.9818007543341009,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 7,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 6,
+      "angle": -103.08874425880407,
+      "area_hidden_pct": 59.999999999755914,
+      "iou": 0.9771466811850994,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 8,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": true,
+      "pen_px": 3,
+      "angle": 26.337384357096198,
+      "area_hidden_pct": 59.99999999978001,
+      "iou": 0.9727863107528589,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 9,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 2,
+      "angle": -137.34773575154168,
+      "area_hidden_pct": 59.999999999680334,
+      "iou": 0.9679573600203658,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 10,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": true,
+      "pen_px": 5,
+      "angle": -105.71671698275517,
+      "area_hidden_pct": 59.99999999993827,
+      "iou": 0.9518024878479346,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 11,
+      "shape": "band",
+      "kind": "band",
+      "corner": true,
+      "pen_px": 1,
+      "angle": -68.44110208352816,
+      "area_hidden_pct": 60.00000000000197,
+      "iou": 0.8729725299491868,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 12,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": false,
+      "pen_px": 3,
+      "angle": -35.52771913614549,
+      "area_hidden_pct": 60.000000000017124,
+      "iou": 0.9803421304194643,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 13,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": false,
+      "pen_px": 6,
+      "angle": 55.482611036173694,
+      "area_hidden_pct": 59.99999999994033,
+      "iou": 0.9755940153427615,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 14,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": false,
+      "pen_px": 4,
+      "angle": -178.04831834262026,
+      "area_hidden_pct": 59.99999999998939,
+      "iou": 0.9536571499724202,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 15,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 4,
+      "angle": 75.25108870805329,
+      "area_hidden_pct": 59.999999999892374,
+      "iou": 0.9754479945136074,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 16,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": false,
+      "pen_px": 3,
+      "angle": 156.97207342699807,
+      "area_hidden_pct": 60.000000000189495,
+      "iou": 0.6569242781432186,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 17,
+      "shape": "band",
+      "kind": "band",
+      "corner": false,
+      "pen_px": 4,
+      "angle": -35.310529743274316,
+      "area_hidden_pct": 60.00000000002711,
+      "iou": 0.9715056234376057,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 18,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": true,
+      "pen_px": 5,
+      "angle": 102.8093968165187,
+      "area_hidden_pct": 60.00000000000558,
+      "iou": 0.9740320297271541,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 19,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 5,
+      "angle": -104.16931845105486,
+      "area_hidden_pct": 60.00000000014134,
+      "iou": 0.9809288395893827,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 20,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": true,
+      "pen_px": 1,
+      "angle": -13.083532620120792,
+      "area_hidden_pct": 60.000000000238934,
+      "iou": 0.9750278819427419,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 21,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 5,
+      "angle": 29.09138909728216,
+      "area_hidden_pct": 60.0000000002842,
+      "iou": 0.9523762223409467,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 22,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": true,
+      "pen_px": 5,
+      "angle": -125.53226185608186,
+      "area_hidden_pct": 59.99999999985024,
+      "iou": 0.9629175003698576,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 23,
+      "shape": "band",
+      "kind": "band",
+      "corner": true,
+      "pen_px": 3,
+      "angle": 64.98371861638145,
+      "area_hidden_pct": 60.00000000001831,
+      "iou": 0.8824661907088706,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 24,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": false,
+      "pen_px": 3,
+      "angle": -89.13010049005577,
+      "area_hidden_pct": 60.00000000011703,
+      "iou": 0.9789894361894674,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 25,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": false,
+      "pen_px": 1,
+      "angle": 170.9801706741361,
+      "area_hidden_pct": 59.99999999987768,
+      "iou": 0.9775484166549224,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 26,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": false,
+      "pen_px": 3,
+      "angle": -136.86347912843763,
+      "area_hidden_pct": 59.99999999992897,
+      "iou": 0.9777752821624376,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 27,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": false,
+      "pen_px": 4,
+      "angle": -8.460260076084268,
+      "area_hidden_pct": 59.99999999979521,
+      "iou": 0.9666642739144834,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 28,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": false,
+      "pen_px": 3,
+      "angle": 160.60742625396836,
+      "area_hidden_pct": 59.99999999978325,
+      "iou": 0.5632530488372907,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 29,
+      "shape": "band",
+      "kind": "band",
+      "corner": false,
+      "pen_px": 5,
+      "angle": -28.18904562102375,
+      "area_hidden_pct": 60.0000000000617,
+      "iou": 0.9672818445169701,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 30,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": true,
+      "pen_px": 2,
+      "angle": 43.68928987501974,
+      "area_hidden_pct": 59.999999999785125,
+      "iou": 0.9784890475182256,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 31,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 1,
+      "angle": 79.00341928370335,
+      "area_hidden_pct": 60.00000000020754,
+      "iou": 0.9811637217584073,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 32,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": true,
+      "pen_px": 6,
+      "angle": 127.57447693474023,
+      "area_hidden_pct": 60.00000000017853,
+      "iou": 0.9754148094642986,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 33,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 1,
+      "angle": -140.59607636606128,
+      "area_hidden_pct": 59.999999999799,
+      "iou": 0.9751947694944656,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 34,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": true,
+      "pen_px": 2,
+      "angle": 55.4852902932806,
+      "area_hidden_pct": 59.999999999936826,
+      "iou": 0.9558389526791146,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 35,
+      "shape": "band",
+      "kind": "band",
+      "corner": true,
+      "pen_px": 2,
+      "angle": -154.1391629809013,
+      "area_hidden_pct": 59.99999999989586,
+      "iou": 0.9656390043760614,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 36,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": false,
+      "pen_px": 3,
+      "angle": 2.890108595170119,
+      "area_hidden_pct": 59.99999999984513,
+      "iou": 0.9795248201801121,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 37,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": false,
+      "pen_px": 5,
+      "angle": 170.42385441733848,
+      "area_hidden_pct": 59.99999999981889,
+      "iou": 0.9662433674042682,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 38,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": false,
+      "pen_px": 1,
+      "angle": 65.3196228468444,
+      "area_hidden_pct": 60.00000000000111,
+      "iou": 0.9808496149105498,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 39,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": false,
+      "pen_px": 6,
+      "angle": -178.4663892027343,
+      "area_hidden_pct": 60.00000000029273,
+      "iou": 0.9690773897743109,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 40,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": false,
+      "pen_px": 3,
+      "angle": 30.50585348002113,
+      "area_hidden_pct": 59.99999999971561,
+      "iou": 0.9242087154254623,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 41,
+      "shape": "band",
+      "kind": "band",
+      "corner": false,
+      "pen_px": 3,
+      "angle": -94.5968772875634,
+      "area_hidden_pct": 59.99999999967684,
+      "iou": 0.5996971694601579,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 42,
+      "shape": "circle",
+      "kind": "bead",
+      "corner": true,
+      "pen_px": 6,
+      "angle": 64.74985396004124,
+      "area_hidden_pct": 59.99999999997392,
+      "iou": 0.9782987079312756,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 43,
+      "shape": "ellipse",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 5,
+      "angle": -41.97424163268087,
+      "area_hidden_pct": 59.99999999997247,
+      "iou": 0.9734891063714354,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 44,
+      "shape": "teardrop",
+      "kind": "teardrop",
+      "corner": true,
+      "pen_px": 5,
+      "angle": -58.18394807591345,
+      "area_hidden_pct": 59.9999999998218,
+      "iou": 0.9733376231371641,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 45,
+      "shape": "petal",
+      "kind": "petal",
+      "corner": true,
+      "pen_px": 1,
+      "angle": 97.23465071461186,
+      "area_hidden_pct": 59.99999999997594,
+      "iou": 0.9810310577255333,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 46,
+      "shape": "scroll",
+      "kind": "scroll",
+      "corner": true,
+      "pen_px": 6,
+      "angle": 145.43043677757123,
+      "area_hidden_pct": 59.9999999998195,
+      "iou": 0.7247527052833853,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    },
+    {
+      "level": 60,
+      "index": 47,
+      "shape": "band",
+      "kind": "band",
+      "corner": true,
+      "pen_px": 2,
+      "angle": 138.10959785815697,
+      "area_hidden_pct": 60.0000000000292,
+      "iou": 0.9591204179722469,
+      "accepted": false,
+      "other_bridges": 0,
+      "reason": "no supported bridge"
+    }
+  ]
+}
