@@ -1,0 +1,134 @@
+"""One object per part. Stage writes locally until actual read-back succeeds."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import json
+import xml.etree.ElementTree as ET
+
+import numpy as np
+from shapely import Polygon
+
+from .export import _check, _same
+from .trace import validate
+from . import scale
+
+
+def records(result,height):
+    polys = {p.id:Polygon(p.outline["points"]) for p in result.parts}
+    _check(len(polys)==len(result.parts)>0 and np.isfinite(height) and height>0)
+    shown = {p.id:Polygon(p.displayed["points"]) for p in result.parts}
+    for part in result.parts:
+        validate([part.displayed])
+        validate([part.outline])
+        poly = polys[part.id]
+        parent = min((i for i,q in polys.items() if q.area>poly.area and q.covers(poly)),
+                     key=lambda i:(polys[i].area,i),default=None)
+        _check(part.parent_id==parent and part.type==part.layer)
+        shown_poly = shown[part.id]
+        parent = min((i for i,q in shown.items() if q.area>shown_poly.area and q.covers(shown_poly)),
+                     key=lambda i:(shown[i].area,i),default=None)
+        meta = dict(id=part.id,parent_id=parent,z_order=part.z_order,name=part.name,
+                    completed=part.completed and not part.suggestion,ranges_mm=[] if part.suggestion else part.completed_ranges,
+                    suggestion_excluded=part.suggestion)
+        yield part.layer,True,np.array(part.displayed["points"]),meta
+    for i,f in enumerate(result.open_curves):
+        xy = np.array(f["points"])
+        _check(len(xy)>=2 and np.isfinite(xy).all() and not np.array_equal(xy[0],xy[-1])
+               and (f["part_id"] in polys or (f["part_id"] is None and f["layer"]=="centrelines")))
+        yield f["layer"],False,xy,dict(name=f"{f['layer']}_{i+1:03}",parent_id=f["part_id"])
+
+
+def svg(path,rows,height,unscaled):
+    lo = np.vstack([r[2] for r in rows]).min(0)
+    hi = np.vstack([r[2] for r in rows]).max(0)
+    w,h = hi-lo
+    root = ET.Element("svg",xmlns="http://www.w3.org/2000/svg",width=f"{w}mm",height=f"{h}mm",
+                      viewBox=f"{lo[0]} {lo[1]} {w} {h}",fill="none",stroke="black",
+                      **{"stroke-width":".025"})
+    for layer in sorted({r[0] for r in rows}):
+        group = ET.SubElement(root,"g",id=layer)
+        for key,closed,q,meta in rows:
+            if key==layer:
+                ET.SubElement(group,"polygon" if closed else "polyline",
+                    points=" ".join(f"{x},{y}" for x,y in q),attrib={"data-part":json.dumps(meta)})
+    if unscaled:
+        scale.mark_svg(root)
+    ET.ElementTree(root).write(path,encoding="utf-8")
+    read = ET.parse(path).getroot()
+    _check(all(read.get(k)==root.get(k) for k in ("width","height","data-units")))
+    _same(list(map(float,read.get("viewBox").split())),[*lo,w,h])
+    for group in read:
+        for el in group:
+            yield group.get("id"),el.tag.endswith("polygon"),np.fromstring(
+                el.get("points").replace(","," "),sep=" ").reshape(-1,2),json.loads(el.get("data-part"))
+
+
+def dxf(path,rows,height,unscaled):
+    import ezdxf
+    doc = ezdxf.new("R2010",units=ezdxf.units.MM)
+    doc.appids.add("FILIGREE")
+    for layer in sorted({r[0] for r in rows}):
+        doc.layers.add(layer)
+    for layer,closed,q,meta in rows:
+        obj = doc.modelspace().add_lwpolyline(np.c_[q[:,0],height-q[:,1]],close=closed,
+                                            dxfattribs={"layer":layer})
+        text = json.dumps(meta)
+        obj.set_xdata("FILIGREE",[(1000,text[i:i+200]) for i in range(0,len(text),200)])
+    if unscaled:
+        scale.mark_dxf(doc)
+    doc.saveas(path)
+    read = ezdxf.readfile(path)
+    for obj in scale.read_dxf(read,unscaled):
+        q = np.array(obj.get_points("xy"))
+        yield obj.dxf.layer,obj.closed,np.c_[q[:,0],height-q[:,1]],json.loads(
+            "".join(t.value for t in obj.get_xdata("FILIGREE")))
+
+
+def rhino(path,rows,height,unscaled):
+    import rhino3dm as r
+    doc = r.File3dm()
+    doc.Settings.ModelUnitSystem = r.UnitSystem.Millimeters
+    layers = {key:doc.Layers.AddLayer(key,(0,0,0,255)) for key in sorted({r[0] for r in rows})}
+    for layer,closed,q,meta in rows:
+        attrs = r.ObjectAttributes()
+        attrs.Name = meta["name"]
+        attrs.LayerIndex = layers[layer]
+        attrs.SetUserString("Filigree",json.dumps(meta))
+        pts = [r.Point3d(x,height-y,0) for x,y in q]
+        doc.Objects.AddCurve(r.PolylineCurve(pts+pts[:int(closed)]),attrs)
+    if unscaled:
+        scale.mark_rhino(doc)
+    _check(doc.Write(str(path),7))
+    read = r.File3dm.Read(str(path))
+    for obj in scale.read_rhino(read,unscaled):
+        c = obj.Geometry
+        _check(c.IsValid)
+        pts = [c.Point(i) for i in range(c.PointCount-int(c.IsClosed))]
+        yield (read.Layers[obj.Attributes.LayerIndex].Name,c.IsClosed,
+               np.array([[p.X,height-p.Y] for p in pts]),json.loads(obj.Attributes.GetUserString("Filigree")))
+
+
+def export_parts(path,result,height,*,source=None):
+    path,authorization = scale.authorize(path,source,result.report["pitch"])
+    unscaled = authorization["units"]=="unitless"
+    writer = {".svg":svg,".dxf":dxf,".3dm":rhino}.get(path.suffix.lower())
+    if not writer:
+        raise ValueError("Choose SVG, DXF or 3DM.")
+    rows = sorted(records(result,height),key=lambda row:row[0])
+    with TemporaryDirectory(dir=path.parent) as tmp:
+        staged = Path(tmp)/path.name
+        actual = list(writer(staged,rows,height,unscaled))
+        _check(len(rows)==len(actual))
+        for (layer,closed,xy,meta),(key,state,coords,data) in zip(rows,actual):
+            _check((layer,closed,meta)==(key,state,data))
+            _same(xy,coords)
+            if closed:
+                _check(Polygon(coords).is_valid)
+        report = staged.with_suffix(staged.suffix+".report.json")
+        report.write_text(json.dumps(dict(units=authorization["units"],scale_source=authorization,
+            units_note=authorization["units_note"],round_trip=True,source_y_down=True,
+            height_mm=None if unscaled else height,
+            working_grid_note="All mm-labelled diagnostics are provisional grid values only." if unscaled else None,
+            exported_objects=[r[3] for r in rows],**result.data()),allow_nan=False),encoding="utf8")
+        staged.replace(path)
+        report.replace(path.with_suffix(path.suffix+".report.json"))
+    return path

@@ -1,0 +1,3901 @@
+{
+  "reference": "Source ink and measured boundaries only. Nominal .03 mm/px.",
+  "closed_before": 152,
+  "closed_after": 152,
+  "changed_closed": [],
+  "open_before": 54,
+  "open_after": 28,
+  "original_causes": {
+    "duplicate perimeter": 6,
+    "facet candidate": 48
+  },
+  "remaining_causes": {
+    "facet candidate": 28
+  },
+  "review_outputs": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    12,
+    16
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "owner": 168,
+      "points": [
+        [
+          19.154999999999998,
+          26.805
+        ],
+        [
+          19.395,
+          27.075
+        ]
+      ],
+      "length_mm": 0.36124783736376986,
+      "action": "suppress",
+      "perimeter_fraction": 1.0,
+      "outside_mm": 0.0017527352744050565,
+      "cause": "duplicate perimeter",
+      "evidence": "At least 90% within two source pixels of the measured closed edge"
+    },
+    {
+      "id": 2,
+      "owner": 168,
+      "points": [
+        [
+          19.365,
+          27.165
+        ],
+        [
+          19.125,
+          27.794999999999998
+        ],
+        [
+          19.125,
+          27.915
+        ]
+      ],
+      "length_mm": 0.7941661516273265,
+      "action": "retain",
+      "perimeter_fraction": 0.0,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 1,
+      "joined": "Aligned continuation on measured ink"
+    },
+    {
+      "id": 3,
+      "owner": 168,
+      "points": [
+        [
+          19.005,
+          28.125
+        ],
+        [
+          18.555,
+          29.294999999999998
+        ],
+        [
+          18.435,
+          29.564999999999998
+        ],
+        [
+          18.375,
+          29.564999999999998
+        ]
+      ],
+      "length_mm": 1.6090206790004506,
+      "action": "retain",
+      "perimeter_fraction": 0.0,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 1,
+      "joined": "Aligned continuation on measured ink"
+    },
+    {
+      "id": 4,
+      "owner": 168,
+      "points": [
+        [
+          18.375,
+          29.805
+        ],
+        [
+          18.675,
+          30.945
+        ]
+      ],
+      "length_mm": 1.1788129622633108,
+      "action": "retain",
+      "perimeter_fraction": 0.0,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 2,
+      "joined": "Aligned continuation on measured ink"
+    },
+    {
+      "id": 5,
+      "owner": 168,
+      "points": [
+        [
+          18.765,
+          31.064999999999998
+        ],
+        [
+          18.765,
+          31.185
+        ],
+        [
+          19.035,
+          31.665
+        ],
+        [
+          19.064999999999998,
+          31.814999999999998
+        ]
+      ],
+      "length_mm": 0.8236973779283574,
+      "action": "retain",
+      "perimeter_fraction": 0.0,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 2,
+      "joined": "Aligned continuation on measured ink"
+    },
+    {
+      "id": 6,
+      "owner": 168,
+      "points": [
+        [
+          19.095,
+          31.845
+        ],
+        [
+          19.095,
+          31.935
+        ],
+        [
+          18.974999999999998,
+          32.115
+        ]
+      ],
+      "length_mm": 0.3063330765278425,
+      "action": "retain",
+      "perimeter_fraction": 0.17386604604201464,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": true,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 3
+    },
+    {
+      "id": 7,
+      "owner": 168,
+      "points": [
+        [
+          19.904999999999998,
+          31.575
+        ],
+        [
+          19.275,
+          31.785
+        ],
+        [
+          19.245,
+          31.845
+        ]
+      ],
+      "length_mm": 0.7311603479603505,
+      "action": "retain",
+      "perimeter_fraction": 0.0,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 4,
+      "joined": "Aligned continuation on measured ink"
+    },
+    {
+      "id": 8,
+      "owner": 168,
+      "points": [
+        [
+          20.115,
+          31.575
+        ],
+        [
+          20.805,
+          31.845
+        ]
+      ],
+      "length_mm": 0.7409453421137091,
+      "action": "retain",
+      "perimeter_fraction": 0.0,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 5,
+      "joined": "Aligned continuation on measured ink"
+    },
+    {
+      "id": 9,
+      "owner": 168,
+      "points": [
+        [
+          20.925,
+          31.845
+        ],
+        [
+          21.075,
+          32.115
+        ]
+      ],
+      "length_mm": 0.30886890422961205,
+      "action": "retain",
+      "perimeter_fraction": 0.18525178000027576,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": true,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 6
+    },
+    {
+      "id": 10,
+      "owner": 168,
+      "points": [
+        [
+          20.805,
+          31.845
+        ],
+        [
+          20.715,
+          31.965
+        ],
+        [
+          20.355,
+          32.144999999999996
+        ],
+        [
+          20.355,
+          32.205
+        ]
+      ],
+      "length_mm": 0.6124922359499629,
+      "action": "retain",
+      "perimeter_fraction": 0.0,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 7
+    },
+    {
+      "id": 11,
+      "owner": 168,
+      "points": [
+        [
+          21.255,
+          31.064999999999998
+        ],
+        [
+          21.224999999999998,
+          31.215
+        ],
+        [
+          20.955,
+          31.695
+        ],
+        [
+          20.955,
+          31.814999999999998
+        ]
+      ],
+      "length_mm": 0.8236973779283581,
+      "action": "retain",
+      "perimeter_fraction": 0.0,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 8,
+      "joined": "Aligned continuation on measured ink"
+    },
+    {
+      "id": 12,
+      "owner": 168,
+      "points": [
+        [
+          21.255,
+          31.064999999999998
+        ],
+        [
+          21.075,
+          31.064999999999998
+        ],
+        [
+          20.835,
+          31.215
+        ],
+        [
+          20.145,
+          31.485
+        ],
+        [
+          20.115,
+          31.575
+        ]
+      ],
+      "length_mm": 1.2988331058804583,
+      "action": "retain",
+      "perimeter_fraction": 0.0,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 4,
+      "joined": "Aligned continuation on measured ink"
+    },
+    {
+      "id": 13,
+      "owner": 168,
+      "points": [
+        [
+          19.904999999999998,
+          31.575
+        ],
+        [
+          20.115,
+          31.575
+        ]
+      ],
+      "length_mm": 0.21000000000000085,
+      "action": "retain",
+      "perimeter_fraction": 0.0,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": true,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 5,
+      "joined": "Aligned continuation on measured ink"
+    },
+    {
+      "id": 14,
+      "owner": 168,
+      "points": [
+        [
+          18.765,
+          31.064999999999998
+        ],
+        [
+          19.005,
+          31.095
+        ],
+        [
+          19.814999999999998,
+          31.455
+        ],
+        [
+          19.904999999999998,
+          31.575
+        ]
+      ],
+      "length_mm": 1.2782649346106039,
+      "action": "retain",
+      "perimeter_fraction": 0.0,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 5,
+      "joined": "Aligned continuation on measured ink"
+    },
+    {
+      "id": 15,
+      "owner": 168,
+      "points": [
+        [
+          17.955,
+          30.645
+        ],
+        [
+          18.075,
+          30.645
+        ],
+        [
+          18.525,
+          30.915
+        ],
+        [
+          18.675,
+          30.945
+        ]
+      ],
+      "length_mm": 0.797756255943863,
+      "action": "retain",
+      "perimeter_fraction": 0.0,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 5,
+      "joined": "Aligned continuation on measured ink"
+    },
+    {
+      "id": 16,
+      "owner": 168,
+      "points": [
+        [
+          17.955,
+          30.645
+        ],
+        [
+          18.075,
+          31.305
+        ],
+        [
+          18.015,
+          31.424999999999997
+        ]
+      ],
+      "length_mm": 0.8049844718999217,
+      "action": "retain",
+      "perimeter_fraction": 0.062345347942043716,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 9
+    },
+    {
+      "id": 17,
+      "owner": 168,
+      "points": [
+        [
+          17.925,
+          30.584999999999997
+        ],
+        [
+          17.595,
+          30.615
+        ],
+        [
+          17.535,
+          30.674999999999997
+        ]
+      ],
+      "length_mm": 0.41621364425800367,
+      "action": "retain",
+      "perimeter_fraction": 0.12437728932602427,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 10
+    },
+    {
+      "id": 18,
+      "owner": 168,
+      "points": [
+        [
+          18.375,
+          29.805
+        ],
+        [
+          18.285,
+          29.834999999999997
+        ],
+        [
+          18.015,
+          30.435
+        ],
+        [
+          17.925,
+          30.494999999999997
+        ]
+      ],
+      "length_mm": 0.8609862340528097,
+      "action": "retain",
+      "perimeter_fraction": 0.0,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 11
+    },
+    {
+      "id": 19,
+      "owner": 168,
+      "points": [
+        [
+          18.375,
+          29.564999999999998
+        ],
+        [
+          18.375,
+          29.805
+        ]
+      ],
+      "length_mm": 0.240000000000002,
+      "action": "retain",
+      "perimeter_fraction": 0.0,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": true,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 2,
+      "joined": "Aligned continuation on measured ink"
+    },
+    {
+      "id": 20,
+      "owner": 168,
+      "points": [
+        [
+          18.134999999999998,
+          28.724999999999998
+        ],
+        [
+          18.195,
+          28.755
+        ],
+        [
+          18.314999999999998,
+          29.474999999999998
+        ],
+        [
+          18.375,
+          29.564999999999998
+        ]
+      ],
+      "length_mm": 0.905180081224702,
+      "action": "retain",
+      "perimeter_fraction": 0.0,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 2,
+      "joined": "Aligned continuation on measured ink"
+    },
+    {
+      "id": 21,
+      "owner": 168,
+      "points": [
+        [
+          17.835,
+          28.455
+        ],
+        [
+          18.134999999999998,
+          28.605
+        ]
+      ],
+      "length_mm": 0.33541019662496685,
+      "action": "retain",
+      "perimeter_fraction": 0.17781020551062537,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": true,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 12
+    },
+    {
+      "id": 22,
+      "owner": 168,
+      "points": [
+        [
+          19.005,
+          28.125
+        ],
+        [
+          18.884999999999998,
+          28.125
+        ],
+        [
+          18.404999999999998,
+          28.485
+        ],
+        [
+          18.224999999999998,
+          28.544999999999998
+        ]
+      ],
+      "length_mm": 0.9097366596101031,
+      "action": "retain",
+      "perimeter_fraction": 0.0,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 13
+    },
+    {
+      "id": 23,
+      "owner": 168,
+      "points": [
+        [
+          19.125,
+          27.915
+        ],
+        [
+          19.005,
+          28.125
+        ]
+      ],
+      "length_mm": 0.24186773244895773,
+      "action": "retain",
+      "perimeter_fraction": 0.0,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": true,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 1,
+      "joined": "Aligned continuation on measured ink"
+    },
+    {
+      "id": 24,
+      "owner": 168,
+      "points": [
+        [
+          19.965,
+          27.255
+        ],
+        [
+          19.365,
+          27.794999999999998
+        ],
+        [
+          19.125,
+          27.915
+        ]
+      ],
+      "length_mm": 1.0755456001243968,
+      "action": "retain",
+      "perimeter_fraction": 0.0,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 14,
+      "joined": "Aligned continuation on measured ink"
+    },
+    {
+      "id": 25,
+      "owner": 168,
+      "points": [
+        [
+          20.085,
+          27.255
+        ],
+        [
+          20.085,
+          27.345
+        ],
+        [
+          20.265,
+          27.435
+        ],
+        [
+          20.685,
+          27.825
+        ],
+        [
+          20.895,
+          27.915
+        ]
+      ],
+      "length_mm": 1.0928685063871817,
+      "action": "retain",
+      "perimeter_fraction": 0.0,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 15,
+      "joined": "Aligned continuation on measured ink"
+    },
+    {
+      "id": 26,
+      "owner": 168,
+      "points": [
+        [
+          21.015,
+          28.125
+        ],
+        [
+          21.255,
+          28.845
+        ],
+        [
+          21.525,
+          29.474999999999998
+        ],
+        [
+          21.615,
+          29.564999999999998
+        ]
+      ],
+      "length_mm": 1.5716454385817384,
+      "action": "retain",
+      "perimeter_fraction": 0.0,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 16,
+      "joined": "Aligned continuation on measured ink"
+    },
+    {
+      "id": 27,
+      "owner": 168,
+      "points": [
+        [
+          21.645,
+          29.775
+        ],
+        [
+          22.005,
+          30.465
+        ],
+        [
+          22.095,
+          30.494999999999997
+        ]
+      ],
+      "length_mm": 0.8731356360694221,
+      "action": "retain",
+      "perimeter_fraction": 0.0,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 16,
+      "joined": "Aligned continuation on measured ink"
+    },
+    {
+      "id": 28,
+      "owner": 168,
+      "points": [
+        [
+          22.064999999999998,
+          30.645
+        ],
+        [
+          21.915,
+          30.645
+        ],
+        [
+          21.585,
+          30.855
+        ],
+        [
+          21.345,
+          30.915
+        ]
+      ],
+      "length_mm": 0.7885384818492178,
+      "action": "retain",
+      "perimeter_fraction": 0.0,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 4,
+      "joined": "Aligned continuation on measured ink"
+    },
+    {
+      "id": 29,
+      "owner": 168,
+      "points": [
+        [
+          22.095,
+          30.555
+        ],
+        [
+          22.485,
+          30.645
+        ]
+      ],
+      "length_mm": 0.40024992192379055,
+      "action": "clip to owner",
+      "perimeter_fraction": 0.19404479396455618,
+      "outside_mm": 0.009108582284834113,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 17
+    },
+    {
+      "id": 30,
+      "owner": 168,
+      "points": [
+        [
+          21.645,
+          29.775
+        ],
+        [
+          21.585,
+          29.805
+        ],
+        [
+          21.345,
+          30.915
+        ]
+      ],
+      "length_mm": 1.202731633169855,
+      "action": "retain",
+      "perimeter_fraction": 0.0,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 8,
+      "joined": "Aligned continuation on measured ink"
+    },
+    {
+      "id": 31,
+      "owner": 168,
+      "points": [
+        [
+          21.615,
+          29.564999999999998
+        ],
+        [
+          21.645,
+          29.775
+        ]
+      ],
+      "length_mm": 0.21213203435596525,
+      "action": "retain",
+      "perimeter_fraction": 0.0,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": true,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 16,
+      "joined": "Aligned continuation on measured ink"
+    },
+    {
+      "id": 32,
+      "owner": 168,
+      "points": [
+        [
+          21.825,
+          28.695
+        ],
+        [
+          21.675,
+          29.535
+        ],
+        [
+          21.615,
+          29.564999999999998
+        ]
+      ],
+      "length_mm": 0.9203697985246678,
+      "action": "retain",
+      "perimeter_fraction": 0.0,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 8,
+      "joined": "Aligned continuation on measured ink"
+    },
+    {
+      "id": 33,
+      "owner": 168,
+      "points": [
+        [
+          21.825,
+          28.695
+        ],
+        [
+          22.005,
+          28.814999999999998
+        ],
+        [
+          22.395,
+          29.325
+        ],
+        [
+          22.515,
+          29.325
+        ]
+      ],
+      "length_mm": 0.9783611132988212,
+      "action": "retain",
+      "perimeter_fraction": 0.06269302920213284,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 18,
+      "joined": "Aligned continuation on measured ink"
+    },
+    {
+      "id": 34,
+      "owner": 168,
+      "points": [
+        [
+          22.185,
+          28.455
+        ],
+        [
+          21.825,
+          28.605
+        ]
+      ],
+      "length_mm": 0.3900000000000003,
+      "action": "retain",
+      "perimeter_fraction": 0.11277062047474377,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 19
+    },
+    {
+      "id": 35,
+      "owner": 168,
+      "points": [
+        [
+          21.015,
+          28.125
+        ],
+        [
+          21.134999999999998,
+          28.125
+        ],
+        [
+          21.285,
+          28.275
+        ],
+        [
+          21.794999999999998,
+          28.575
+        ]
+      ],
+      "length_mm": 0.9238245220554414,
+      "action": "retain",
+      "perimeter_fraction": 0.0,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 18,
+      "joined": "Aligned continuation on measured ink"
+    },
+    {
+      "id": 36,
+      "owner": 168,
+      "points": [
+        [
+          21.675,
+          27.945
+        ],
+        [
+          21.794999999999998,
+          28.575
+        ]
+      ],
+      "length_mm": 0.641326749792957,
+      "action": "retain",
+      "perimeter_fraction": 0.0,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 8,
+      "joined": "Aligned continuation on measured ink"
+    },
+    {
+      "id": 37,
+      "owner": 168,
+      "points": [
+        [
+          20.895,
+          27.915
+        ],
+        [
+          21.015,
+          28.125
+        ]
+      ],
+      "length_mm": 0.24186773244895773,
+      "action": "retain",
+      "perimeter_fraction": 0.0,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": true,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 16,
+      "joined": "Aligned continuation on measured ink"
+    },
+    {
+      "id": 38,
+      "owner": 168,
+      "points": [
+        [
+          20.654999999999998,
+          27.224999999999998
+        ],
+        [
+          20.895,
+          27.915
+        ]
+      ],
+      "length_mm": 0.7305477397131571,
+      "action": "retain",
+      "perimeter_fraction": 0.0,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 16,
+      "joined": "Aligned continuation on measured ink"
+    },
+    {
+      "id": 39,
+      "owner": 168,
+      "points": [
+        [
+          20.564999999999998,
+          27.075
+        ],
+        [
+          20.175,
+          27.165
+        ],
+        [
+          20.085,
+          27.255
+        ]
+      ],
+      "length_mm": 0.5275291425373654,
+      "action": "retain",
+      "perimeter_fraction": 0.09486373091200613,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 14,
+      "joined": "Aligned continuation on measured ink"
+    },
+    {
+      "id": 40,
+      "owner": 168,
+      "points": [
+        [
+          19.455,
+          27.075
+        ],
+        [
+          19.935,
+          27.195
+        ],
+        [
+          19.965,
+          27.255
+        ]
+      ],
+      "length_mm": 0.5618547143991129,
+      "action": "retain",
+      "perimeter_fraction": 0.10243542522420672,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 15,
+      "joined": "Aligned continuation on measured ink"
+    },
+    {
+      "id": 41,
+      "owner": 168,
+      "points": [
+        [
+          20.835,
+          26.834999999999997
+        ],
+        [
+          20.625,
+          27.075
+        ]
+      ],
+      "length_mm": 0.31890437438204156,
+      "action": "suppress",
+      "perimeter_fraction": 1.0,
+      "outside_mm": 0.31890437438204156,
+      "cause": "duplicate perimeter",
+      "evidence": "At least 90% within two source pixels of the measured closed edge"
+    },
+    {
+      "id": 42,
+      "owner": 84,
+      "points": [
+        [
+          18.345,
+          53.775
+        ],
+        [
+          18.375,
+          53.955
+        ],
+        [
+          18.945,
+          54.705
+        ]
+      ],
+      "length_mm": 1.1245019839954016,
+      "action": "retain",
+      "perimeter_fraction": 0.05307747537949286,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 20
+    },
+    {
+      "id": 43,
+      "owner": 84,
+      "points": [
+        [
+          18.945,
+          54.705
+        ],
+        [
+          18.884999999999998,
+          54.824999999999996
+        ],
+        [
+          18.375,
+          55.335
+        ],
+        [
+          18.255,
+          55.394999999999996
+        ]
+      ],
+      "length_mm": 0.9895770741102529,
+      "action": "retain",
+      "perimeter_fraction": 0.0,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 21
+    },
+    {
+      "id": 44,
+      "owner": 84,
+      "points": [
+        [
+          18.255,
+          55.394999999999996
+        ],
+        [
+          18.224999999999998,
+          55.815
+        ],
+        [
+          17.294999999999998,
+          61.245
+        ]
+      ],
+      "length_mm": 5.9301353218944755,
+      "action": "clip to owner",
+      "perimeter_fraction": 0.013153393692049719,
+      "outside_mm": 0.015184460750176928,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 22
+    },
+    {
+      "id": 45,
+      "owner": 84,
+      "points": [
+        [
+          17.294999999999998,
+          61.245
+        ],
+        [
+          17.415,
+          61.425
+        ]
+      ],
+      "length_mm": 0.21633307652783967,
+      "action": "suppress",
+      "perimeter_fraction": 1.0,
+      "outside_mm": 0.08051514658244358,
+      "cause": "duplicate perimeter",
+      "evidence": "At least 90% within two source pixels of the measured closed edge"
+    },
+    {
+      "id": 46,
+      "owner": 84,
+      "points": [
+        [
+          17.294999999999998,
+          61.245
+        ],
+        [
+          16.724999999999998,
+          61.574999999999996
+        ],
+        [
+          16.185,
+          61.995
+        ],
+        [
+          15.915,
+          62.055
+        ]
+      ],
+      "length_mm": 1.6193265407812736,
+      "action": "suppress",
+      "perimeter_fraction": 1.0,
+      "outside_mm": 1.3902547485721926,
+      "cause": "duplicate perimeter",
+      "evidence": "At least 90% within two source pixels of the measured closed edge"
+    },
+    {
+      "id": 47,
+      "owner": 84,
+      "points": [
+        [
+          17.145,
+          54.585
+        ],
+        [
+          18.255,
+          55.394999999999996
+        ]
+      ],
+      "length_mm": 1.374117898871851,
+      "action": "retain",
+      "perimeter_fraction": 0.04326251646162126,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 23
+    },
+    {
+      "id": 48,
+      "owner": 84,
+      "points": [
+        [
+          18.945,
+          54.705
+        ],
+        [
+          21.134999999999998,
+          54.705
+        ]
+      ],
+      "length_mm": 2.1899999999999977,
+      "action": "retain",
+      "perimeter_fraction": 0.0,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 24
+    },
+    {
+      "id": 49,
+      "owner": 84,
+      "points": [
+        [
+          21.134999999999998,
+          54.705
+        ],
+        [
+          21.134999999999998,
+          54.765
+        ],
+        [
+          21.585,
+          55.214999999999996
+        ],
+        [
+          21.615,
+          55.305
+        ],
+        [
+          21.765,
+          55.394999999999996
+        ]
+      ],
+      "length_mm": 0.9661929897183068,
+      "action": "retain",
+      "perimeter_fraction": 0.0,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 25
+    },
+    {
+      "id": 50,
+      "owner": 84,
+      "points": [
+        [
+          21.765,
+          55.394999999999996
+        ],
+        [
+          21.765,
+          55.635
+        ],
+        [
+          22.724999999999998,
+          61.245
+        ]
+      ],
+      "length_mm": 5.931546362808618,
+      "action": "clip to owner",
+      "perimeter_fraction": 0.011828457263751025,
+      "outside_mm": 0.008070205226384138,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 26
+    },
+    {
+      "id": 51,
+      "owner": 84,
+      "points": [
+        [
+          22.724999999999998,
+          61.245
+        ],
+        [
+          22.965,
+          61.335
+        ],
+        [
+          23.835,
+          61.995
+        ],
+        [
+          24.075,
+          62.055
+        ]
+      ],
+      "length_mm": 1.5957229332886642,
+      "action": "suppress",
+      "perimeter_fraction": 1.0,
+      "outside_mm": 1.4253078314406005,
+      "cause": "duplicate perimeter",
+      "evidence": "At least 90% within two source pixels of the measured closed edge"
+    },
+    {
+      "id": 52,
+      "owner": 84,
+      "points": [
+        [
+          22.724999999999998,
+          61.245
+        ],
+        [
+          22.395,
+          61.635
+        ]
+      ],
+      "length_mm": 0.5108815909777914,
+      "action": "suppress",
+      "perimeter_fraction": 1.0,
+      "outside_mm": 0.31660504107807697,
+      "cause": "duplicate perimeter",
+      "evidence": "At least 90% within two source pixels of the measured closed edge"
+    },
+    {
+      "id": 53,
+      "owner": 84,
+      "points": [
+        [
+          22.875,
+          54.614999999999995
+        ],
+        [
+          21.765,
+          55.394999999999996
+        ]
+      ],
+      "length_mm": 1.3566502865514019,
+      "action": "retain",
+      "perimeter_fraction": 0.03356283774839134,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 27
+    },
+    {
+      "id": 54,
+      "owner": 84,
+      "points": [
+        [
+          21.675,
+          53.775
+        ],
+        [
+          21.615,
+          54.015
+        ],
+        [
+          21.165,
+          54.585
+        ],
+        [
+          21.134999999999998,
+          54.705
+        ]
+      ],
+      "length_mm": 1.0973026125202017,
+      "action": "retain",
+      "perimeter_fraction": 0.04523017621886689,
+      "outside_mm": 0.0,
+      "cause": "facet candidate",
+      "review": false,
+      "evidence": "Fine medial branch in a connected stone network",
+      "output": 28
+    }
+  ],
+  "outputs": [
+    {
+      "points": [
+        [
+          19.365,
+          27.165
+        ],
+        [
+          19.125,
+          27.794999999999998
+        ],
+        [
+          19.125,
+          27.915
+        ],
+        [
+          19.005,
+          28.125
+        ],
+        [
+          18.555,
+          29.294999999999998
+        ],
+        [
+          18.435,
+          29.564999999999998
+        ],
+        [
+          18.375,
+          29.564999999999998
+        ]
+      ],
+      "part_id": 168,
+      "closed": false,
+      "layer": "facets",
+      "sources": [
+        2,
+        3,
+        23
+      ],
+      "joins_mm": [
+        0.0,
+        0.0
+      ],
+      "segments": [
+        {
+          "type": "line",
+          "points": [
+            [
+              19.365,
+              27.165
+            ],
+            [
+              19.125,
+              27.794999999999998
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              19.125,
+              27.794999999999998
+            ],
+            [
+              19.125,
+              27.915
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              19.125,
+              27.915
+            ],
+            [
+              19.005,
+              28.125
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              19.005,
+              28.125
+            ],
+            [
+              18.555,
+              29.294999999999998
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              18.555,
+              29.294999999999998
+            ],
+            [
+              18.435,
+              29.564999999999998
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              18.435,
+              29.564999999999998
+            ],
+            [
+              18.375,
+              29.564999999999998
+            ]
+          ]
+        }
+      ],
+      "review": true
+    },
+    {
+      "points": [
+        [
+          18.134999999999998,
+          28.724999999999998
+        ],
+        [
+          18.195,
+          28.755
+        ],
+        [
+          18.314999999999998,
+          29.474999999999998
+        ],
+        [
+          18.375,
+          29.564999999999998
+        ],
+        [
+          18.375,
+          29.805
+        ],
+        [
+          18.675,
+          30.945
+        ],
+        [
+          18.765,
+          31.064999999999998
+        ],
+        [
+          18.765,
+          31.185
+        ],
+        [
+          19.035,
+          31.665
+        ],
+        [
+          19.064999999999998,
+          31.814999999999998
+        ]
+      ],
+      "part_id": 168,
+      "closed": false,
+      "layer": "facets",
+      "sources": [
+        4,
+        19,
+        20,
+        5
+      ],
+      "joins_mm": [
+        0.0,
+        0.0,
+        0.14999999999999786
+      ],
+      "segments": [
+        {
+          "type": "line",
+          "points": [
+            [
+              18.134999999999998,
+              28.724999999999998
+            ],
+            [
+              18.195,
+              28.755
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              18.195,
+              28.755
+            ],
+            [
+              18.314999999999998,
+              29.474999999999998
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              18.314999999999998,
+              29.474999999999998
+            ],
+            [
+              18.375,
+              29.564999999999998
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              18.375,
+              29.564999999999998
+            ],
+            [
+              18.375,
+              29.805
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              18.375,
+              29.805
+            ],
+            [
+              18.675,
+              30.945
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              18.675,
+              30.945
+            ],
+            [
+              18.765,
+              31.064999999999998
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              18.765,
+              31.064999999999998
+            ],
+            [
+              18.765,
+              31.185
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              18.765,
+              31.185
+            ],
+            [
+              19.035,
+              31.665
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              19.035,
+              31.665
+            ],
+            [
+              19.064999999999998,
+              31.814999999999998
+            ]
+          ]
+        }
+      ],
+      "review": true
+    },
+    {
+      "points": [
+        [
+          19.095,
+          31.845
+        ],
+        [
+          19.095,
+          31.935
+        ],
+        [
+          18.974999999999998,
+          32.115
+        ]
+      ],
+      "part_id": 168,
+      "closed": false,
+      "layer": "facets",
+      "sources": [
+        6
+      ],
+      "joins_mm": [],
+      "segments": [
+        {
+          "type": "line",
+          "points": [
+            [
+              19.095,
+              31.845
+            ],
+            [
+              19.095,
+              31.935
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              19.095,
+              31.935
+            ],
+            [
+              18.974999999999998,
+              32.115
+            ]
+          ]
+        }
+      ],
+      "review": true
+    },
+    {
+      "points": [
+        [
+          19.245,
+          31.845
+        ],
+        [
+          19.275,
+          31.785
+        ],
+        [
+          19.904999999999998,
+          31.575
+        ],
+        [
+          20.115,
+          31.575
+        ],
+        [
+          20.145,
+          31.485
+        ],
+        [
+          20.835,
+          31.215
+        ],
+        [
+          21.075,
+          31.064999999999998
+        ],
+        [
+          21.255,
+          31.064999999999998
+        ],
+        [
+          21.345,
+          30.915
+        ],
+        [
+          21.585,
+          30.855
+        ],
+        [
+          21.915,
+          30.645
+        ],
+        [
+          22.064999999999998,
+          30.645
+        ]
+      ],
+      "part_id": 168,
+      "closed": false,
+      "layer": "facets",
+      "sources": [
+        7,
+        12,
+        28
+      ],
+      "joins_mm": [
+        0.1749285568453577,
+        0.21000000000000085
+      ],
+      "segments": [
+        {
+          "type": "line",
+          "points": [
+            [
+              19.245,
+              31.845
+            ],
+            [
+              19.275,
+              31.785
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              19.275,
+              31.785
+            ],
+            [
+              19.904999999999998,
+              31.575
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              19.904999999999998,
+              31.575
+            ],
+            [
+              20.115,
+              31.575
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              20.115,
+              31.575
+            ],
+            [
+              20.145,
+              31.485
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              20.145,
+              31.485
+            ],
+            [
+              20.835,
+              31.215
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              20.835,
+              31.215
+            ],
+            [
+              21.075,
+              31.064999999999998
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              21.075,
+              31.064999999999998
+            ],
+            [
+              21.255,
+              31.064999999999998
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              21.255,
+              31.064999999999998
+            ],
+            [
+              21.345,
+              30.915
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              21.345,
+              30.915
+            ],
+            [
+              21.585,
+              30.855
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              21.585,
+              30.855
+            ],
+            [
+              21.915,
+              30.645
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              21.915,
+              30.645
+            ],
+            [
+              22.064999999999998,
+              30.645
+            ]
+          ]
+        }
+      ],
+      "review": false
+    },
+    {
+      "points": [
+        [
+          20.805,
+          31.845
+        ],
+        [
+          20.115,
+          31.575
+        ],
+        [
+          19.904999999999998,
+          31.575
+        ],
+        [
+          19.814999999999998,
+          31.455
+        ],
+        [
+          19.005,
+          31.095
+        ],
+        [
+          18.765,
+          31.064999999999998
+        ],
+        [
+          18.675,
+          30.945
+        ],
+        [
+          18.525,
+          30.915
+        ],
+        [
+          18.075,
+          30.645
+        ],
+        [
+          17.955,
+          30.645
+        ]
+      ],
+      "part_id": 168,
+      "closed": false,
+      "layer": "facets",
+      "sources": [
+        8,
+        13,
+        14,
+        15
+      ],
+      "joins_mm": [
+        0.0,
+        0.0,
+        0.14999999999999786
+      ],
+      "segments": [
+        {
+          "type": "line",
+          "points": [
+            [
+              20.805,
+              31.845
+            ],
+            [
+              20.115,
+              31.575
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              20.115,
+              31.575
+            ],
+            [
+              19.904999999999998,
+              31.575
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              19.904999999999998,
+              31.575
+            ],
+            [
+              19.814999999999998,
+              31.455
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              19.814999999999998,
+              31.455
+            ],
+            [
+              19.005,
+              31.095
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              19.005,
+              31.095
+            ],
+            [
+              18.765,
+              31.064999999999998
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              18.765,
+              31.064999999999998
+            ],
+            [
+              18.675,
+              30.945
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              18.675,
+              30.945
+            ],
+            [
+              18.525,
+              30.915
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              18.525,
+              30.915
+            ],
+            [
+              18.075,
+              30.645
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              18.075,
+              30.645
+            ],
+            [
+              17.955,
+              30.645
+            ]
+          ]
+        }
+      ],
+      "review": true
+    },
+    {
+      "points": [
+        [
+          20.925,
+          31.845
+        ],
+        [
+          21.075,
+          32.115
+        ]
+      ],
+      "part_id": 168,
+      "closed": false,
+      "layer": "facets",
+      "sources": [
+        9
+      ],
+      "joins_mm": [],
+      "segments": [
+        {
+          "type": "line",
+          "points": [
+            [
+              20.925,
+              31.845
+            ],
+            [
+              21.075,
+              32.115
+            ]
+          ]
+        }
+      ],
+      "review": true
+    },
+    {
+      "points": [
+        [
+          20.805,
+          31.845
+        ],
+        [
+          20.715,
+          31.965
+        ],
+        [
+          20.355,
+          32.144999999999996
+        ],
+        [
+          20.355,
+          32.205
+        ]
+      ],
+      "part_id": 168,
+      "closed": false,
+      "layer": "facets",
+      "sources": [
+        10
+      ],
+      "joins_mm": [],
+      "segments": [
+        {
+          "type": "line",
+          "points": [
+            [
+              20.805,
+              31.845
+            ],
+            [
+              20.715,
+              31.965
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              20.715,
+              31.965
+            ],
+            [
+              20.355,
+              32.144999999999996
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              20.355,
+              32.144999999999996
+            ],
+            [
+              20.355,
+              32.205
+            ]
+          ]
+        }
+      ],
+      "review": false
+    },
+    {
+      "points": [
+        [
+          20.955,
+          31.814999999999998
+        ],
+        [
+          20.955,
+          31.695
+        ],
+        [
+          21.224999999999998,
+          31.215
+        ],
+        [
+          21.255,
+          31.064999999999998
+        ],
+        [
+          21.345,
+          30.915
+        ],
+        [
+          21.585,
+          29.805
+        ],
+        [
+          21.645,
+          29.775
+        ],
+        [
+          21.615,
+          29.564999999999998
+        ],
+        [
+          21.675,
+          29.535
+        ],
+        [
+          21.825,
+          28.695
+        ],
+        [
+          21.794999999999998,
+          28.575
+        ],
+        [
+          21.675,
+          27.945
+        ]
+      ],
+      "part_id": 168,
+      "closed": false,
+      "layer": "facets",
+      "sources": [
+        11,
+        30,
+        32,
+        36
+      ],
+      "joins_mm": [
+        0.1749285568453577,
+        0.12369316876853105,
+        0.21213203435596525
+      ],
+      "segments": [
+        {
+          "type": "line",
+          "points": [
+            [
+              20.955,
+              31.814999999999998
+            ],
+            [
+              20.955,
+              31.695
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              20.955,
+              31.695
+            ],
+            [
+              21.224999999999998,
+              31.215
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              21.224999999999998,
+              31.215
+            ],
+            [
+              21.255,
+              31.064999999999998
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              21.255,
+              31.064999999999998
+            ],
+            [
+              21.345,
+              30.915
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              21.345,
+              30.915
+            ],
+            [
+              21.585,
+              29.805
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              21.585,
+              29.805
+            ],
+            [
+              21.645,
+              29.775
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              21.645,
+              29.775
+            ],
+            [
+              21.615,
+              29.564999999999998
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              21.615,
+              29.564999999999998
+            ],
+            [
+              21.675,
+              29.535
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              21.675,
+              29.535
+            ],
+            [
+              21.825,
+              28.695
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              21.825,
+              28.695
+            ],
+            [
+              21.794999999999998,
+              28.575
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              21.794999999999998,
+              28.575
+            ],
+            [
+              21.675,
+              27.945
+            ]
+          ]
+        }
+      ],
+      "review": false
+    },
+    {
+      "points": [
+        [
+          17.955,
+          30.645
+        ],
+        [
+          18.075,
+          31.305
+        ],
+        [
+          18.015,
+          31.424999999999997
+        ]
+      ],
+      "part_id": 168,
+      "closed": false,
+      "layer": "facets",
+      "sources": [
+        16
+      ],
+      "joins_mm": [],
+      "segments": [
+        {
+          "type": "line",
+          "points": [
+            [
+              17.955,
+              30.645
+            ],
+            [
+              18.075,
+              31.305
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              18.075,
+              31.305
+            ],
+            [
+              18.015,
+              31.424999999999997
+            ]
+          ]
+        }
+      ],
+      "review": false
+    },
+    {
+      "points": [
+        [
+          17.925,
+          30.584999999999997
+        ],
+        [
+          17.595,
+          30.615
+        ],
+        [
+          17.535,
+          30.674999999999997
+        ]
+      ],
+      "part_id": 168,
+      "closed": false,
+      "layer": "facets",
+      "sources": [
+        17
+      ],
+      "joins_mm": [],
+      "segments": [
+        {
+          "type": "line",
+          "points": [
+            [
+              17.925,
+              30.584999999999997
+            ],
+            [
+              17.595,
+              30.615
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              17.595,
+              30.615
+            ],
+            [
+              17.535,
+              30.674999999999997
+            ]
+          ]
+        }
+      ],
+      "review": false
+    },
+    {
+      "points": [
+        [
+          18.375,
+          29.805
+        ],
+        [
+          18.285,
+          29.834999999999997
+        ],
+        [
+          18.015,
+          30.435
+        ],
+        [
+          17.925,
+          30.494999999999997
+        ]
+      ],
+      "part_id": 168,
+      "closed": false,
+      "layer": "facets",
+      "sources": [
+        18
+      ],
+      "joins_mm": [],
+      "segments": [
+        {
+          "type": "line",
+          "points": [
+            [
+              18.375,
+              29.805
+            ],
+            [
+              18.285,
+              29.834999999999997
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              18.285,
+              29.834999999999997
+            ],
+            [
+              18.015,
+              30.435
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              18.015,
+              30.435
+            ],
+            [
+              17.925,
+              30.494999999999997
+            ]
+          ]
+        }
+      ],
+      "review": false
+    },
+    {
+      "points": [
+        [
+          17.835,
+          28.455
+        ],
+        [
+          18.134999999999998,
+          28.605
+        ]
+      ],
+      "part_id": 168,
+      "closed": false,
+      "layer": "facets",
+      "sources": [
+        21
+      ],
+      "joins_mm": [],
+      "segments": [
+        {
+          "type": "line",
+          "points": [
+            [
+              17.835,
+              28.455
+            ],
+            [
+              18.134999999999998,
+              28.605
+            ]
+          ]
+        }
+      ],
+      "review": true
+    },
+    {
+      "points": [
+        [
+          19.005,
+          28.125
+        ],
+        [
+          18.884999999999998,
+          28.125
+        ],
+        [
+          18.404999999999998,
+          28.485
+        ],
+        [
+          18.224999999999998,
+          28.544999999999998
+        ]
+      ],
+      "part_id": 168,
+      "closed": false,
+      "layer": "facets",
+      "sources": [
+        22
+      ],
+      "joins_mm": [],
+      "segments": [
+        {
+          "type": "line",
+          "points": [
+            [
+              19.005,
+              28.125
+            ],
+            [
+              18.884999999999998,
+              28.125
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              18.884999999999998,
+              28.125
+            ],
+            [
+              18.404999999999998,
+              28.485
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              18.404999999999998,
+              28.485
+            ],
+            [
+              18.224999999999998,
+              28.544999999999998
+            ]
+          ]
+        }
+      ],
+      "review": false
+    },
+    {
+      "points": [
+        [
+          19.125,
+          27.915
+        ],
+        [
+          19.365,
+          27.794999999999998
+        ],
+        [
+          19.965,
+          27.255
+        ],
+        [
+          20.085,
+          27.255
+        ],
+        [
+          20.175,
+          27.165
+        ],
+        [
+          20.564999999999998,
+          27.075
+        ]
+      ],
+      "part_id": 168,
+      "closed": false,
+      "layer": "facets",
+      "sources": [
+        24,
+        39
+      ],
+      "joins_mm": [
+        0.120000000000001
+      ],
+      "segments": [
+        {
+          "type": "line",
+          "points": [
+            [
+              19.125,
+              27.915
+            ],
+            [
+              19.365,
+              27.794999999999998
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              19.365,
+              27.794999999999998
+            ],
+            [
+              19.965,
+              27.255
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              19.965,
+              27.255
+            ],
+            [
+              20.085,
+              27.255
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              20.085,
+              27.255
+            ],
+            [
+              20.175,
+              27.165
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              20.175,
+              27.165
+            ],
+            [
+              20.564999999999998,
+              27.075
+            ]
+          ]
+        }
+      ],
+      "review": false
+    },
+    {
+      "points": [
+        [
+          20.895,
+          27.915
+        ],
+        [
+          20.685,
+          27.825
+        ],
+        [
+          20.265,
+          27.435
+        ],
+        [
+          20.085,
+          27.345
+        ],
+        [
+          20.085,
+          27.255
+        ],
+        [
+          19.965,
+          27.255
+        ],
+        [
+          19.935,
+          27.195
+        ],
+        [
+          19.455,
+          27.075
+        ]
+      ],
+      "part_id": 168,
+      "closed": false,
+      "layer": "facets",
+      "sources": [
+        25,
+        40
+      ],
+      "joins_mm": [
+        0.120000000000001
+      ],
+      "segments": [
+        {
+          "type": "line",
+          "points": [
+            [
+              20.895,
+              27.915
+            ],
+            [
+              20.685,
+              27.825
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              20.685,
+              27.825
+            ],
+            [
+              20.265,
+              27.435
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              20.265,
+              27.435
+            ],
+            [
+              20.085,
+              27.345
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              20.085,
+              27.345
+            ],
+            [
+              20.085,
+              27.255
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              20.085,
+              27.255
+            ],
+            [
+              19.965,
+              27.255
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              19.965,
+              27.255
+            ],
+            [
+              19.935,
+              27.195
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              19.935,
+              27.195
+            ],
+            [
+              19.455,
+              27.075
+            ]
+          ]
+        }
+      ],
+      "review": false
+    },
+    {
+      "points": [
+        [
+          20.654999999999998,
+          27.224999999999998
+        ],
+        [
+          20.895,
+          27.915
+        ],
+        [
+          21.015,
+          28.125
+        ],
+        [
+          21.255,
+          28.845
+        ],
+        [
+          21.525,
+          29.474999999999998
+        ],
+        [
+          21.615,
+          29.564999999999998
+        ],
+        [
+          21.645,
+          29.775
+        ],
+        [
+          22.005,
+          30.465
+        ],
+        [
+          22.095,
+          30.494999999999997
+        ]
+      ],
+      "part_id": 168,
+      "closed": false,
+      "layer": "facets",
+      "sources": [
+        26,
+        37,
+        38,
+        31,
+        27
+      ],
+      "joins_mm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "segments": [
+        {
+          "type": "line",
+          "points": [
+            [
+              20.654999999999998,
+              27.224999999999998
+            ],
+            [
+              20.895,
+              27.915
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              20.895,
+              27.915
+            ],
+            [
+              21.015,
+              28.125
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              21.015,
+              28.125
+            ],
+            [
+              21.255,
+              28.845
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              21.255,
+              28.845
+            ],
+            [
+              21.525,
+              29.474999999999998
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              21.525,
+              29.474999999999998
+            ],
+            [
+              21.615,
+              29.564999999999998
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              21.615,
+              29.564999999999998
+            ],
+            [
+              21.645,
+              29.775
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              21.645,
+              29.775
+            ],
+            [
+              22.005,
+              30.465
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              22.005,
+              30.465
+            ],
+            [
+              22.095,
+              30.494999999999997
+            ]
+          ]
+        }
+      ],
+      "review": true
+    },
+    {
+      "points": [
+        [
+          22.095,
+          30.555
+        ],
+        [
+          22.476124677616397,
+          30.642951848680706
+        ]
+      ],
+      "part_id": 168,
+      "closed": false,
+      "layer": "facets",
+      "sources": [
+        29
+      ],
+      "joins_mm": [],
+      "segments": [
+        {
+          "type": "line",
+          "points": [
+            [
+              22.095,
+              30.555
+            ],
+            [
+              22.476124677616397,
+              30.642951848680706
+            ]
+          ]
+        }
+      ],
+      "review": false
+    },
+    {
+      "points": [
+        [
+          22.515,
+          29.325
+        ],
+        [
+          22.395,
+          29.325
+        ],
+        [
+          22.005,
+          28.814999999999998
+        ],
+        [
+          21.825,
+          28.695
+        ],
+        [
+          21.794999999999998,
+          28.575
+        ],
+        [
+          21.285,
+          28.275
+        ],
+        [
+          21.134999999999998,
+          28.125
+        ],
+        [
+          21.015,
+          28.125
+        ]
+      ],
+      "part_id": 168,
+      "closed": false,
+      "layer": "facets",
+      "sources": [
+        33,
+        35
+      ],
+      "joins_mm": [
+        0.12369316876853105
+      ],
+      "segments": [
+        {
+          "type": "line",
+          "points": [
+            [
+              22.515,
+              29.325
+            ],
+            [
+              22.395,
+              29.325
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              22.395,
+              29.325
+            ],
+            [
+              22.005,
+              28.814999999999998
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              22.005,
+              28.814999999999998
+            ],
+            [
+              21.825,
+              28.695
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              21.825,
+              28.695
+            ],
+            [
+              21.794999999999998,
+              28.575
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              21.794999999999998,
+              28.575
+            ],
+            [
+              21.285,
+              28.275
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              21.285,
+              28.275
+            ],
+            [
+              21.134999999999998,
+              28.125
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              21.134999999999998,
+              28.125
+            ],
+            [
+              21.015,
+              28.125
+            ]
+          ]
+        }
+      ],
+      "review": false
+    },
+    {
+      "points": [
+        [
+          22.185,
+          28.455
+        ],
+        [
+          21.825,
+          28.605
+        ]
+      ],
+      "part_id": 168,
+      "closed": false,
+      "layer": "facets",
+      "sources": [
+        34
+      ],
+      "joins_mm": [],
+      "segments": [
+        {
+          "type": "line",
+          "points": [
+            [
+              22.185,
+              28.455
+            ],
+            [
+              21.825,
+              28.605
+            ]
+          ]
+        }
+      ],
+      "review": false
+    },
+    {
+      "points": [
+        [
+          18.345,
+          53.775
+        ],
+        [
+          18.375,
+          53.955
+        ],
+        [
+          18.945,
+          54.705
+        ]
+      ],
+      "part_id": 84,
+      "closed": false,
+      "layer": "facets",
+      "sources": [
+        42
+      ],
+      "joins_mm": [],
+      "segments": [
+        {
+          "type": "line",
+          "points": [
+            [
+              18.345,
+              53.775
+            ],
+            [
+              18.375,
+              53.955
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              18.375,
+              53.955
+            ],
+            [
+              18.945,
+              54.705
+            ]
+          ]
+        }
+      ],
+      "review": false
+    },
+    {
+      "points": [
+        [
+          18.945,
+          54.705
+        ],
+        [
+          18.884999999999998,
+          54.824999999999996
+        ],
+        [
+          18.375,
+          55.335
+        ],
+        [
+          18.255,
+          55.394999999999996
+        ]
+      ],
+      "part_id": 84,
+      "closed": false,
+      "layer": "facets",
+      "sources": [
+        43
+      ],
+      "joins_mm": [],
+      "segments": [
+        {
+          "type": "line",
+          "points": [
+            [
+              18.945,
+              54.705
+            ],
+            [
+              18.884999999999998,
+              54.824999999999996
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              18.884999999999998,
+              54.824999999999996
+            ],
+            [
+              18.375,
+              55.335
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              18.375,
+              55.335
+            ],
+            [
+              18.255,
+              55.394999999999996
+            ]
+          ]
+        }
+      ],
+      "review": false
+    },
+    {
+      "points": [
+        [
+          18.255,
+          55.394999999999996
+        ],
+        [
+          18.224999999999998,
+          55.815
+        ],
+        [
+          17.297563329319992,
+          61.23003346429293
+        ]
+      ],
+      "part_id": 84,
+      "closed": false,
+      "layer": "facets",
+      "sources": [
+        44
+      ],
+      "joins_mm": [],
+      "segments": [
+        {
+          "type": "line",
+          "points": [
+            [
+              18.255,
+              55.394999999999996
+            ],
+            [
+              18.224999999999998,
+              55.815
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              18.224999999999998,
+              55.815
+            ],
+            [
+              17.297563329319992,
+              61.23003346429293
+            ]
+          ]
+        }
+      ],
+      "review": false
+    },
+    {
+      "points": [
+        [
+          17.145,
+          54.585
+        ],
+        [
+          18.255,
+          55.394999999999996
+        ]
+      ],
+      "part_id": 84,
+      "closed": false,
+      "layer": "facets",
+      "sources": [
+        47
+      ],
+      "joins_mm": [],
+      "segments": [
+        {
+          "type": "line",
+          "points": [
+            [
+              17.145,
+              54.585
+            ],
+            [
+              18.255,
+              55.394999999999996
+            ]
+          ]
+        }
+      ],
+      "review": false
+    },
+    {
+      "points": [
+        [
+          18.945,
+          54.705
+        ],
+        [
+          21.134999999999998,
+          54.705
+        ]
+      ],
+      "part_id": 84,
+      "closed": false,
+      "layer": "facets",
+      "sources": [
+        48
+      ],
+      "joins_mm": [],
+      "segments": [
+        {
+          "type": "line",
+          "points": [
+            [
+              18.945,
+              54.705
+            ],
+            [
+              21.134999999999998,
+              54.705
+            ]
+          ]
+        }
+      ],
+      "review": false
+    },
+    {
+      "points": [
+        [
+          21.134999999999998,
+          54.705
+        ],
+        [
+          21.134999999999998,
+          54.765
+        ],
+        [
+          21.585,
+          55.214999999999996
+        ],
+        [
+          21.615,
+          55.305
+        ],
+        [
+          21.765,
+          55.394999999999996
+        ]
+      ],
+      "part_id": 84,
+      "closed": false,
+      "layer": "facets",
+      "sources": [
+        49
+      ],
+      "joins_mm": [],
+      "segments": [
+        {
+          "type": "line",
+          "points": [
+            [
+              21.134999999999998,
+              54.705
+            ],
+            [
+              21.134999999999998,
+              54.765
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              21.134999999999998,
+              54.765
+            ],
+            [
+              21.585,
+              55.214999999999996
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              21.585,
+              55.214999999999996
+            ],
+            [
+              21.615,
+              55.305
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              21.615,
+              55.305
+            ],
+            [
+              21.765,
+              55.394999999999996
+            ]
+          ]
+        }
+      ],
+      "review": false
+    },
+    {
+      "points": [
+        [
+          21.765,
+          55.394999999999996
+        ],
+        [
+          21.765,
+          55.635
+        ],
+        [
+          22.723638788736228,
+          61.23704542167734
+        ]
+      ],
+      "part_id": 84,
+      "closed": false,
+      "layer": "facets",
+      "sources": [
+        50
+      ],
+      "joins_mm": [],
+      "segments": [
+        {
+          "type": "line",
+          "points": [
+            [
+              21.765,
+              55.394999999999996
+            ],
+            [
+              21.765,
+              55.635
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              21.765,
+              55.635
+            ],
+            [
+              22.723638788736228,
+              61.23704542167734
+            ]
+          ]
+        }
+      ],
+      "review": false
+    },
+    {
+      "points": [
+        [
+          22.875,
+          54.614999999999995
+        ],
+        [
+          21.765,
+          55.394999999999996
+        ]
+      ],
+      "part_id": 84,
+      "closed": false,
+      "layer": "facets",
+      "sources": [
+        53
+      ],
+      "joins_mm": [],
+      "segments": [
+        {
+          "type": "line",
+          "points": [
+            [
+              22.875,
+              54.614999999999995
+            ],
+            [
+              21.765,
+              55.394999999999996
+            ]
+          ]
+        }
+      ],
+      "review": false
+    },
+    {
+      "points": [
+        [
+          21.675,
+          53.775
+        ],
+        [
+          21.615,
+          54.015
+        ],
+        [
+          21.165,
+          54.585
+        ],
+        [
+          21.134999999999998,
+          54.705
+        ]
+      ],
+      "part_id": 84,
+      "closed": false,
+      "layer": "facets",
+      "sources": [
+        54
+      ],
+      "joins_mm": [],
+      "segments": [
+        {
+          "type": "line",
+          "points": [
+            [
+              21.675,
+              53.775
+            ],
+            [
+              21.615,
+              54.015
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              21.615,
+              54.015
+            ],
+            [
+              21.165,
+              54.585
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              21.165,
+              54.585
+            ],
+            [
+              21.134999999999998,
+              54.705
+            ]
+          ]
+        }
+      ],
+      "review": false
+    }
+  ]
+}
