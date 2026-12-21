@@ -1,0 +1,293 @@
+{
+  "k": 1.8821480011896647,
+  "quantile": 0.95,
+  "groups": {
+    "measurement": {
+      "count": 108,
+      "p95_px": 6.680879637090165
+    },
+    "calibration": {
+      "count": 80,
+      "p95_px": 0.12783792509788422
+    },
+    "fitting": {
+      "count": 13,
+      "p95_px": 1.864658257237109
+    },
+    "resolved_tips": {
+      "count": 424,
+      "p95_px": 0.28133224973909166
+    }
+  },
+  "physical_error_mm": null,
+  "end_to_end_reference": "Fitted D versus unwarped synthetic CAD",
+  "target_mm": 0.035,
+  "pitch_groups": [
+    {
+      "pitch": 0.04,
+      "floor_mm": 0.0752859200475866,
+      "no_target": 11,
+      "uncorrected": 3,
+      "corrected": 24
+    },
+    {
+      "pitch": 0.01,
+      "floor_mm": 0.01882148001189665,
+      "no_target": 12,
+      "uncorrected": 3,
+      "corrected": 35
+    }
+  ],
+  "worse_at_fine_pitch": [
+    {
+      "image": "ring_01-1.png",
+      "metrics": [
+        "max_mm",
+        "mean_mm",
+        "p95_mm"
+      ]
+    },
+    {
+      "image": "ring_01-2.png",
+      "metrics": [
+        "max_mm",
+        "mean_mm",
+        "p95_mm"
+      ]
+    },
+    {
+      "image": "ring_01-3.png",
+      "metrics": [
+        "max_mm",
+        "mean_mm",
+        "p95_mm"
+      ]
+    },
+    {
+      "image": "ring_01-4.png",
+      "metrics": [
+        "max_mm",
+        "mean_mm",
+        "p95_mm"
+      ]
+    },
+    {
+      "image": "oval_seat-1.png",
+      "metrics": [
+        "max_mm",
+        "mean_mm",
+        "p95_mm"
+      ]
+    },
+    {
+      "image": "oval_seat-2.png",
+      "metrics": [
+        "max_mm",
+        "mean_mm",
+        "p95_mm"
+      ]
+    },
+    {
+      "image": "oval_seat-3.png",
+      "metrics": [
+        "max_mm",
+        "mean_mm",
+        "p95_mm"
+      ]
+    },
+    {
+      "image": "oval_seat-4.png",
+      "metrics": [
+        "max_mm",
+        "mean_mm",
+        "p95_mm"
+      ]
+    },
+    {
+      "image": "oval_seat-5.png",
+      "metrics": [
+        "max_mm",
+        "mean_mm",
+        "p95_mm"
+      ]
+    },
+    {
+      "image": "thin_wire-1.png",
+      "metrics": [
+        "max_mm",
+        "mean_mm",
+        "p95_mm"
+      ]
+    },
+    {
+      "image": "thin_wire-2.png",
+      "metrics": [
+        "max_mm",
+        "mean_mm",
+        "p95_mm"
+      ]
+    },
+    {
+      "image": "thin_wire-3.png",
+      "metrics": [
+        "max_mm",
+        "mean_mm",
+        "p95_mm"
+      ]
+    },
+    {
+      "image": "thin_wire-4.png",
+      "metrics": [
+        "max_mm",
+        "mean_mm",
+        "p95_mm"
+      ]
+    },
+    {
+      "image": "pendant-1.png",
+      "metrics": [
+        "max_mm",
+        "p95_mm"
+      ]
+    },
+    {
+      "image": "pendant-2.png",
+      "metrics": [
+        "max_mm",
+        "mean_mm",
+        "p95_mm"
+      ]
+    },
+    {
+      "image": "pendant-3.png",
+      "metrics": [
+        "mean_mm"
+      ]
+    },
+    {
+      "image": "earring-0.png",
+      "metrics": [
+        "p95_mm"
+      ]
+    },
+    {
+      "image": "earring-1.png",
+      "metrics": [
+        "mean_mm"
+      ]
+    },
+    {
+      "image": "earring-2.png",
+      "metrics": [
+        "mean_mm",
+        "p95_mm"
+      ]
+    },
+    {
+      "image": "earring-3.png",
+      "metrics": [
+        "p95_mm"
+      ]
+    },
+    {
+      "image": "earring-4.png",
+      "metrics": [
+        "p95_mm"
+      ]
+    },
+    {
+      "image": "earring-5.png",
+      "metrics": [
+        "p95_mm"
+      ]
+    },
+    {
+      "image": "floral-1.png",
+      "metrics": [
+        "mean_mm"
+      ]
+    },
+    {
+      "image": "floral-2.png",
+      "metrics": [
+        "mean_mm"
+      ]
+    },
+    {
+      "image": "heart-0.png",
+      "metrics": [
+        "max_mm",
+        "mean_mm",
+        "p95_mm"
+      ]
+    },
+    {
+      "image": "heart-1.png",
+      "metrics": [
+        "max_mm",
+        "mean_mm",
+        "p95_mm"
+      ]
+    },
+    {
+      "image": "heart-2.png",
+      "metrics": [
+        "mean_mm",
+        "p95_mm"
+      ]
+    },
+    {
+      "image": "heart-3.png",
+      "metrics": [
+        "mean_mm"
+      ]
+    },
+    {
+      "image": "heart-4.png",
+      "metrics": [
+        "mean_mm"
+      ]
+    },
+    {
+      "image": "filigree-0.png",
+      "metrics": [
+        "mean_mm",
+        "p95_mm"
+      ]
+    },
+    {
+      "image": "filigree-1.png",
+      "metrics": [
+        "max_mm",
+        "mean_mm",
+        "p95_mm"
+      ]
+    },
+    {
+      "image": "filigree-2.png",
+      "metrics": [
+        "mean_mm",
+        "p95_mm"
+      ]
+    },
+    {
+      "image": "filigree-3.png",
+      "metrics": [
+        "mean_mm"
+      ]
+    },
+    {
+      "image": "filigree-4.png",
+      "metrics": [
+        "mean_mm",
+        "p95_mm"
+      ]
+    },
+    {
+      "image": "filigree-5.png",
+      "metrics": [
+        "mean_mm"
+      ]
+    }
+  ]
+}
