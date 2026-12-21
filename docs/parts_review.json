@@ -1,0 +1,306 @@
+{
+  "closed": 152,
+  "open": 28,
+  "types": {
+    "bead": 18,
+    "other": 57,
+    "teardrop": 15,
+    "petal": 13,
+    "band": 11,
+    "pearl": 5,
+    "cap": 21,
+    "scroll": 7,
+    "stone_seat": 2,
+    "wire": 1,
+    "stone": 2
+  },
+  "inferred": 32,
+  "low": 94,
+  "reference": {
+    "start_depths": {
+      "0": 91,
+      "1": 40,
+      "2": 8,
+      "3": 5
+    },
+    "closed": 144,
+    "open": 17,
+    "depths": {
+      "0": 136,
+      "1": 4,
+      "2": 1,
+      "3": 3
+    },
+    "size_mm": [
+      31.65838819150764,
+      85.94548016278934
+    ],
+    "median_area_mm2": 2.9932770155424198,
+    "layers": {
+      "Layer 01": 142,
+      "LAYER_01": 19
+    }
+  },
+  "reference_rules": {
+    "bead": 52,
+    "pearl": 6,
+    "petal": 12,
+    "teardrop": 13,
+    "other": 43,
+    "scroll": 8,
+    "band": 9,
+    "wire": 1
+  },
+  "png_rules": {
+    "bead": 21,
+    "other": 71,
+    "teardrop": 16,
+    "petal": 17,
+    "band": 11,
+    "pearl": 5,
+    "scroll": 10,
+    "wire": 1
+  },
+  "rule_difference": {
+    "bead": -31,
+    "teardrop": 3,
+    "petal": 5,
+    "scroll": 2,
+    "band": 2,
+    "stone_seat": 0,
+    "stone": 0,
+    "cap": 0,
+    "pearl": -1,
+    "wire": 0,
+    "other": 28
+  },
+  "review": [
+    {
+      "id": 79,
+      "name": "other_38",
+      "score": 0.00014773252485855703,
+      "flags": [
+        "BOUNDARY",
+        "TYPE",
+        "ambiguous junction",
+        "unresolved behind 87",
+        "unresolved behind 102"
+      ]
+    },
+    {
+      "id": 78,
+      "name": "other_37",
+      "score": 0.00017612175624526216,
+      "flags": [
+        "BOUNDARY",
+        "TYPE",
+        "ambiguous junction",
+        "unresolved behind 90",
+        "unresolved behind 110"
+      ]
+    },
+    {
+      "id": 116,
+      "name": "other_57",
+      "score": 0.0002842940555634055,
+      "flags": [
+        "TYPE",
+        "TOPOLOGY",
+        "ambiguous junction",
+        "unresolved behind 115",
+        "unresolved behind 119",
+        "unresolved behind 118"
+      ]
+    },
+    {
+      "id": 51,
+      "name": "other_18",
+      "score": 0.00030698139561680104,
+      "flags": [
+        "TYPE",
+        "TOPOLOGY",
+        "ambiguous junction"
+      ]
+    },
+    {
+      "id": 103,
+      "name": "other_50",
+      "score": 0.0004293712793976834,
+      "flags": [
+        "BOUNDARY",
+        "TYPE",
+        "ambiguous junction"
+      ]
+    },
+    {
+      "id": 140,
+      "name": "other_72",
+      "score": 0.0004952226581760311,
+      "flags": [
+        "BOUNDARY",
+        "TYPE",
+        "ambiguous junction",
+        "unresolved behind 134"
+      ]
+    },
+    {
+      "id": 119,
+      "name": "other_59",
+      "score": 0.0005080166626302285,
+      "flags": [
+        "BOUNDARY",
+        "TYPE",
+        "ambiguous junction",
+        "unresolved behind 113",
+        "unresolved behind 123"
+      ]
+    },
+    {
+      "id": 55,
+      "name": "other_21",
+      "score": 0.000565764254319201,
+      "flags": [
+        "BOUNDARY",
+        "TYPE",
+        "ambiguous junction",
+        "unresolved behind 64"
+      ]
+    },
+    {
+      "id": 106,
+      "name": "other_52",
+      "score": 0.0006174051455654084,
+      "flags": [
+        "BOUNDARY",
+        "TYPE",
+        "ambiguous junction",
+        "unresolved behind 119",
+        "unresolved behind 123"
+      ]
+    },
+    {
+      "id": 120,
+      "name": "other_60",
+      "score": 0.0006270660490919067,
+      "flags": [
+        "BOUNDARY",
+        "TYPE",
+        "ambiguous junction",
+        "unresolved behind 109",
+        "unresolved behind 123"
+      ]
+    },
+    {
+      "id": 64,
+      "name": "other_27",
+      "score": 0.0006565480990753381,
+      "flags": [
+        "BOUNDARY",
+        "TYPE",
+        "ambiguous junction",
+        "unresolved behind 53",
+        "unresolved behind 61"
+      ]
+    },
+    {
+      "id": 53,
+      "name": "other_19",
+      "score": 0.0006657570680324021,
+      "flags": [
+        "BOUNDARY",
+        "TYPE",
+        "ambiguous junction"
+      ]
+    },
+    {
+      "id": 75,
+      "name": "other_34",
+      "score": 0.0008899903641738094,
+      "flags": [
+        "BOUNDARY",
+        "TYPE",
+        "ambiguous junction"
+      ]
+    },
+    {
+      "id": 130,
+      "name": "other_66",
+      "score": 0.0009578823948351856,
+      "flags": [
+        "BOUNDARY",
+        "TYPE",
+        "ambiguous junction",
+        "unresolved behind 123"
+      ]
+    },
+    {
+      "id": 129,
+      "name": "other_65",
+      "score": 0.0010227483893686662,
+      "flags": [
+        "BOUNDARY",
+        "TYPE",
+        "ambiguous junction"
+      ]
+    },
+    {
+      "id": 118,
+      "name": "other_58",
+      "score": 0.0010551438069941188,
+      "flags": [
+        "TOPOLOGY",
+        "unresolved behind 126",
+        "unresolved behind 124",
+        "unresolved behind 115"
+      ]
+    },
+    {
+      "id": 128,
+      "name": "other_64",
+      "score": 0.0011029076800023185,
+      "flags": [
+        "COMPLETED",
+        "BOUNDARY",
+        "TYPE",
+        "ambiguous junction",
+        "inferred",
+        "unresolved behind 120",
+        "DO NOT TRUST \u00b7 hidden range"
+      ]
+    },
+    {
+      "id": 76,
+      "name": "other_35",
+      "score": 0.0011070281365077594,
+      "flags": [
+        "BOUNDARY",
+        "TYPE",
+        "ambiguous junction"
+      ]
+    },
+    {
+      "id": 139,
+      "name": "other_71",
+      "score": 0.0011175491650007308,
+      "flags": [
+        "BOUNDARY",
+        "TYPE",
+        "ambiguous junction",
+        "unresolved behind 134"
+      ]
+    },
+    {
+      "id": 105,
+      "name": "other_51",
+      "score": 0.0011292293945729392,
+      "flags": [
+        "TYPE",
+        "ambiguous junction",
+        "unresolved behind 110"
+      ]
+    }
+  ],
+  "scale": "Nominal .03 mm/px",
+  "physical": null,
+  "pixel_truth": null
+}
