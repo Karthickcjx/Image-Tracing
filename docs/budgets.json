@@ -1,0 +1,1039 @@
+{
+  "reference": "fit_max_mm D vs C, other errors D vs CAD",
+  "rows": [
+    {
+      "name": "oval_seat",
+      "fit_mm": 0.035,
+      "pitch": 0.04,
+      "nodes": 6,
+      "primitives": {
+        "ellipse": 2
+      },
+      "g1": 0,
+      "joins": 0,
+      "symmetry_eligible": 2,
+      "max_mm": 0.010206047405251353,
+      "mean_mm": 0.004340048124976914,
+      "p95_mm": 0.009507887280137954,
+      "fit_max_mm": 0.009540190672049366,
+      "growth_pct": 0.0,
+      "over_25_percent": false
+    },
+    {
+      "name": "oval_seat",
+      "fit_mm": 0.02,
+      "pitch": 0.04,
+      "nodes": 6,
+      "primitives": {
+        "ellipse": 2
+      },
+      "g1": 0,
+      "joins": 0,
+      "symmetry_eligible": 2,
+      "max_mm": 0.010206047405251353,
+      "mean_mm": 0.004340048124976914,
+      "p95_mm": 0.009507887280137954,
+      "fit_max_mm": 0.00868931749961974,
+      "growth_pct": 0.0,
+      "over_25_percent": false
+    },
+    {
+      "name": "oval_seat",
+      "fit_mm": 0.015,
+      "pitch": 0.04,
+      "nodes": 6,
+      "primitives": {
+        "ellipse": 2
+      },
+      "g1": 0,
+      "joins": 0,
+      "symmetry_eligible": 2,
+      "max_mm": 0.010206047405251353,
+      "mean_mm": 0.004340048124976914,
+      "p95_mm": 0.009507887280137954,
+      "fit_max_mm": 0.00816667517979924,
+      "growth_pct": 0.0,
+      "over_25_percent": false
+    },
+    {
+      "name": "oval_seat",
+      "fit_mm": 0.01,
+      "pitch": 0.04,
+      "nodes": 6,
+      "primitives": {
+        "ellipse": 2
+      },
+      "g1": 0,
+      "joins": 0,
+      "symmetry_eligible": 0,
+      "max_mm": 0.010206047405251353,
+      "mean_mm": 0.004340048124976914,
+      "p95_mm": 0.009507887280137954,
+      "fit_max_mm": 0.008285531475885542,
+      "growth_pct": 0.0,
+      "over_25_percent": false
+    },
+    {
+      "name": "thin_wire",
+      "fit_mm": 0.035,
+      "pitch": 0.04,
+      "nodes": 2,
+      "primitives": {
+        "circle": 2
+      },
+      "g1": 0,
+      "joins": 0,
+      "symmetry_eligible": 2,
+      "max_mm": 0.007666731761284158,
+      "mean_mm": 0.003694782411104292,
+      "p95_mm": 0.007428442994675277,
+      "fit_max_mm": 0.009039480960905344,
+      "growth_pct": 0.0,
+      "over_25_percent": false
+    },
+    {
+      "name": "thin_wire",
+      "fit_mm": 0.02,
+      "pitch": 0.04,
+      "nodes": 2,
+      "primitives": {
+        "circle": 2
+      },
+      "g1": 0,
+      "joins": 0,
+      "symmetry_eligible": 1,
+      "max_mm": 0.007666731761284158,
+      "mean_mm": 0.003694782411104292,
+      "p95_mm": 0.007428442994675277,
+      "fit_max_mm": 0.009039480960905344,
+      "growth_pct": 0.0,
+      "over_25_percent": false
+    },
+    {
+      "name": "thin_wire",
+      "fit_mm": 0.015,
+      "pitch": 0.04,
+      "nodes": 2,
+      "primitives": {
+        "circle": 2
+      },
+      "g1": 0,
+      "joins": 0,
+      "symmetry_eligible": 0,
+      "max_mm": 0.007666731761284158,
+      "mean_mm": 0.003694782411104292,
+      "p95_mm": 0.007428442994675277,
+      "fit_max_mm": 0.009039480960905344,
+      "growth_pct": 0.0,
+      "over_25_percent": false
+    },
+    {
+      "name": "thin_wire",
+      "fit_mm": 0.01,
+      "pitch": 0.04,
+      "nodes": 2,
+      "primitives": {
+        "circle": 2
+      },
+      "g1": 0,
+      "joins": 0,
+      "symmetry_eligible": 0,
+      "max_mm": 0.007666731761284158,
+      "mean_mm": 0.003694782411104292,
+      "p95_mm": 0.007428442994675277,
+      "fit_max_mm": 0.009039480960905344,
+      "growth_pct": 0.0,
+      "over_25_percent": false
+    },
+    {
+      "name": "pendant",
+      "fit_mm": 0.035,
+      "pitch": 0.04,
+      "nodes": 5,
+      "primitives": {
+        "circle": 1,
+        "line": 4
+      },
+      "g1": 0,
+      "joins": 4,
+      "symmetry_eligible": 1,
+      "max_mm": 0.012544981882200105,
+      "mean_mm": 0.00442129134225285,
+      "p95_mm": 0.010177620971498666,
+      "fit_max_mm": 0.004928511060881879,
+      "growth_pct": 0.0,
+      "over_25_percent": false
+    },
+    {
+      "name": "pendant",
+      "fit_mm": 0.02,
+      "pitch": 0.04,
+      "nodes": 5,
+      "primitives": {
+        "circle": 1,
+        "line": 4
+      },
+      "g1": 0,
+      "joins": 4,
+      "symmetry_eligible": 1,
+      "max_mm": 0.012544981882200105,
+      "mean_mm": 0.00442129134225285,
+      "p95_mm": 0.010177620971498666,
+      "fit_max_mm": 0.004928511060881879,
+      "growth_pct": 0.0,
+      "over_25_percent": false
+    },
+    {
+      "name": "pendant",
+      "fit_mm": 0.015,
+      "pitch": 0.04,
+      "nodes": 5,
+      "primitives": {
+        "circle": 1,
+        "line": 4
+      },
+      "g1": 0,
+      "joins": 4,
+      "symmetry_eligible": 1,
+      "max_mm": 0.012544981882200105,
+      "mean_mm": 0.00442129134225285,
+      "p95_mm": 0.010177620971498666,
+      "fit_max_mm": 0.004928511060881879,
+      "growth_pct": 0.0,
+      "over_25_percent": false
+    },
+    {
+      "name": "pendant",
+      "fit_mm": 0.01,
+      "pitch": 0.04,
+      "nodes": 5,
+      "primitives": {
+        "circle": 1,
+        "line": 4
+      },
+      "g1": 0,
+      "joins": 4,
+      "symmetry_eligible": 0,
+      "max_mm": 0.012544981882200105,
+      "mean_mm": 0.00442129134225285,
+      "p95_mm": 0.010177620971498666,
+      "fit_max_mm": 0.004928511060881879,
+      "growth_pct": 0.0,
+      "over_25_percent": false
+    },
+    {
+      "name": "earring",
+      "fit_mm": 0.035,
+      "pitch": 0.04,
+      "nodes": 14,
+      "primitives": {
+        "circle": 1,
+        "line": 3,
+        "spline": 2,
+        "arc": 2
+      },
+      "g1": 5,
+      "joins": 7,
+      "symmetry_eligible": 1,
+      "max_mm": 0.03325464961497637,
+      "mean_mm": 0.005615533096718641,
+      "p95_mm": 0.01804439988324802,
+      "fit_max_mm": 0.030155928391937405,
+      "growth_pct": 0.0,
+      "over_25_percent": false
+    },
+    {
+      "name": "earring",
+      "fit_mm": 0.02,
+      "pitch": 0.04,
+      "nodes": 14,
+      "primitives": {
+        "circle": 1,
+        "line": 5,
+        "arc": 4
+      },
+      "g1": 5,
+      "joins": 9,
+      "symmetry_eligible": 0,
+      "max_mm": 0.013836072500853724,
+      "mean_mm": 0.0042243014100902245,
+      "p95_mm": 0.009399041616707427,
+      "fit_max_mm": 0.012318180828931073,
+      "growth_pct": 0.0,
+      "over_25_percent": false
+    },
+    {
+      "name": "earring",
+      "fit_mm": 0.015,
+      "pitch": 0.04,
+      "nodes": 14,
+      "primitives": {
+        "circle": 1,
+        "line": 5,
+        "arc": 4
+      },
+      "g1": 5,
+      "joins": 9,
+      "symmetry_eligible": 0,
+      "max_mm": 0.013836072500853724,
+      "mean_mm": 0.0042243014100902245,
+      "p95_mm": 0.009399041616707427,
+      "fit_max_mm": 0.012236563219706086,
+      "growth_pct": 0.0,
+      "over_25_percent": false
+    },
+    {
+      "name": "earring",
+      "fit_mm": 0.01,
+      "pitch": 0.04,
+      "nodes": 17,
+      "primitives": {
+        "circle": 1,
+        "line": 6,
+        "arc": 5
+      },
+      "g1": 7,
+      "joins": 11,
+      "symmetry_eligible": 0,
+      "max_mm": 0.010913254482651914,
+      "mean_mm": 0.00445160761694153,
+      "p95_mm": 0.009398110022986357,
+      "fit_max_mm": 0.008506595864410597,
+      "growth_pct": 21.42857142857142,
+      "over_25_percent": false
+    },
+    {
+      "name": "floral",
+      "fit_mm": 0.035,
+      "pitch": 0.04,
+      "nodes": 109,
+      "primitives": {
+        "circle": 9,
+        "spline": 24,
+        "line": 14,
+        "arc": 7
+      },
+      "g1": 33,
+      "joins": 45,
+      "symmetry_eligible": 2,
+      "max_mm": 0.04096474638089191,
+      "mean_mm": 0.010565861592331948,
+      "p95_mm": 0.02927422283805627,
+      "fit_max_mm": 0.03302879043086942,
+      "growth_pct": 0.0,
+      "over_25_percent": false
+    },
+    {
+      "name": "floral",
+      "fit_mm": 0.02,
+      "pitch": 0.04,
+      "nodes": 127,
+      "primitives": {
+        "circle": 9,
+        "spline": 17,
+        "line": 19,
+        "arc": 24
+      },
+      "g1": 12,
+      "joins": 60,
+      "symmetry_eligible": 2,
+      "max_mm": 0.027226081175713644,
+      "mean_mm": 0.0067612138312044484,
+      "p95_mm": 0.016091401588398974,
+      "fit_max_mm": 0.018211980624479252,
+      "growth_pct": 16.5137614678899,
+      "over_25_percent": false
+    },
+    {
+      "name": "floral",
+      "fit_mm": 0.015,
+      "pitch": 0.04,
+      "nodes": 142,
+      "primitives": {
+        "circle": 9,
+        "spline": 18,
+        "line": 19,
+        "arc": 30
+      },
+      "g1": 20,
+      "joins": 67,
+      "symmetry_eligible": 2,
+      "max_mm": 0.027226081175713644,
+      "mean_mm": 0.006037223403179782,
+      "p95_mm": 0.013992573791321029,
+      "fit_max_mm": 0.014542965554729444,
+      "growth_pct": 30.27522935779816,
+      "over_25_percent": true
+    },
+    {
+      "name": "floral",
+      "fit_mm": 0.01,
+      "pitch": 0.04,
+      "nodes": 169,
+      "primitives": {
+        "circle": 9,
+        "arc": 43,
+        "line": 17,
+        "spline": 19
+      },
+      "g1": 33,
+      "joins": 79,
+      "symmetry_eligible": 1,
+      "max_mm": 0.027226081175713644,
+      "mean_mm": 0.005440046572962677,
+      "p95_mm": 0.011885190379100007,
+      "fit_max_mm": 0.009763754041538581,
+      "growth_pct": 55.04587155963303,
+      "over_25_percent": true
+    },
+    {
+      "name": "heart",
+      "fit_mm": 0.035,
+      "pitch": 0.04,
+      "nodes": 30,
+      "primitives": {
+        "arc": 15
+      },
+      "g1": 8,
+      "joins": 15,
+      "symmetry_eligible": 0,
+      "max_mm": 0.024339027578980942,
+      "mean_mm": 0.006131562001859082,
+      "p95_mm": 0.013874521699145204,
+      "fit_max_mm": 0.01644413086666572,
+      "growth_pct": 0.0,
+      "over_25_percent": false
+    },
+    {
+      "name": "heart",
+      "fit_mm": 0.02,
+      "pitch": 0.04,
+      "nodes": 48,
+      "primitives": {
+        "arc": 15,
+        "spline": 6
+      },
+      "g1": 16,
+      "joins": 21,
+      "symmetry_eligible": 0,
+      "max_mm": 0.024339027578980942,
+      "mean_mm": 0.003904629947443597,
+      "p95_mm": 0.009629678513949412,
+      "fit_max_mm": 0.00939992670992192,
+      "growth_pct": 60.00000000000001,
+      "over_25_percent": true
+    },
+    {
+      "name": "heart",
+      "fit_mm": 0.015,
+      "pitch": 0.04,
+      "nodes": 54,
+      "primitives": {
+        "arc": 19,
+        "spline": 5,
+        "line": 1
+      },
+      "g1": 20,
+      "joins": 25,
+      "symmetry_eligible": 0,
+      "max_mm": 0.024339027578980942,
+      "mean_mm": 0.00363318498165772,
+      "p95_mm": 0.008769516733241677,
+      "fit_max_mm": 0.006895546482793296,
+      "growth_pct": 80.0,
+      "over_25_percent": true
+    },
+    {
+      "name": "heart",
+      "fit_mm": 0.01,
+      "pitch": 0.04,
+      "nodes": 96,
+      "primitives": {
+        "arc": 41,
+        "line": 5,
+        "spline": 3
+      },
+      "g1": 24,
+      "joins": 49,
+      "symmetry_eligible": 0,
+      "max_mm": 0.024339027578980942,
+      "mean_mm": 0.0035224605782663127,
+      "p95_mm": 0.008221631502243762,
+      "fit_max_mm": 0.004739020309247411,
+      "growth_pct": 220.00000000000003,
+      "over_25_percent": true
+    },
+    {
+      "name": "filigree",
+      "fit_mm": 0.035,
+      "pitch": 0.04,
+      "nodes": 138,
+      "primitives": {
+        "spline": 27,
+        "arc": 25,
+        "line": 7
+      },
+      "g1": 20,
+      "joins": 59,
+      "symmetry_eligible": 0,
+      "max_mm": 0.03917543946003857,
+      "mean_mm": 0.010501201790573893,
+      "p95_mm": 0.027204815216357058,
+      "fit_max_mm": 0.034557973101043214,
+      "growth_pct": 0.0,
+      "over_25_percent": false
+    },
+    {
+      "name": "filigree",
+      "fit_mm": 0.02,
+      "pitch": 0.04,
+      "nodes": 161,
+      "primitives": {
+        "spline": 27,
+        "arc": 34,
+        "line": 12
+      },
+      "g1": 19,
+      "joins": 73,
+      "symmetry_eligible": 0,
+      "max_mm": 0.02577972707311089,
+      "mean_mm": 0.006598475432212436,
+      "p95_mm": 0.017057801201759457,
+      "fit_max_mm": 0.01935566639519204,
+      "growth_pct": 16.666666666666675,
+      "over_25_percent": false
+    },
+    {
+      "name": "filigree",
+      "fit_mm": 0.015,
+      "pitch": 0.04,
+      "nodes": 190,
+      "primitives": {
+        "spline": 29,
+        "arc": 45,
+        "line": 13
+      },
+      "g1": 29,
+      "joins": 87,
+      "symmetry_eligible": 0,
+      "max_mm": 0.024010753278662023,
+      "mean_mm": 0.00562764743192501,
+      "p95_mm": 0.014817689629585412,
+      "fit_max_mm": 0.014636172229040803,
+      "growth_pct": 37.681159420289845,
+      "over_25_percent": true
+    },
+    {
+      "name": "filigree",
+      "fit_mm": 0.01,
+      "pitch": 0.04,
+      "nodes": 227,
+      "primitives": {
+        "arc": 60,
+        "spline": 30,
+        "line": 17
+      },
+      "g1": 39,
+      "joins": 107,
+      "symmetry_eligible": 0,
+      "max_mm": 0.020482993070177112,
+      "mean_mm": 0.004482384510334941,
+      "p95_mm": 0.011346209367393601,
+      "fit_max_mm": 0.009388590290386566,
+      "growth_pct": 64.4927536231884,
+      "over_25_percent": true
+    },
+    {
+      "name": "floral-137",
+      "fit_mm": 0.035,
+      "pitch": 0.005,
+      "nodes": 113,
+      "primitives": {
+        "circle": 9,
+        "spline": 24,
+        "line": 16,
+        "arc": 8
+      },
+      "g1": 32,
+      "joins": 48,
+      "symmetry_eligible": 10,
+      "max_mm": 0.0273427558828524,
+      "mean_mm": 0.008346805867475335,
+      "p95_mm": 0.024278105311792503,
+      "fit_max_mm": 0.027084084961840907,
+      "growth_pct": 0.0,
+      "over_25_percent": false
+    },
+    {
+      "name": "floral-137",
+      "fit_mm": 0.02,
+      "pitch": 0.005,
+      "nodes": 120,
+      "primitives": {
+        "circle": 9,
+        "spline": 25,
+        "line": 16,
+        "arc": 10
+      },
+      "g1": 16,
+      "joins": 51,
+      "symmetry_eligible": 10,
+      "max_mm": 0.018831975222407867,
+      "mean_mm": 0.005437654407086092,
+      "p95_mm": 0.015915070477256668,
+      "fit_max_mm": 0.018381068277463844,
+      "growth_pct": 6.194690265486735,
+      "over_25_percent": false
+    },
+    {
+      "name": "floral-137",
+      "fit_mm": 0.015,
+      "pitch": 0.005,
+      "nodes": 149,
+      "primitives": {
+        "circle": 9,
+        "spline": 16,
+        "arc": 32,
+        "line": 28
+      },
+      "g1": 20,
+      "joins": 76,
+      "symmetry_eligible": 10,
+      "max_mm": 0.013464479607719656,
+      "mean_mm": 0.002802690118948525,
+      "p95_mm": 0.01047722090424371,
+      "fit_max_mm": 0.014006983895108129,
+      "growth_pct": 31.85840707964602,
+      "over_25_percent": true
+    },
+    {
+      "name": "floral-137",
+      "fit_mm": 0.01,
+      "pitch": 0.005,
+      "nodes": 170,
+      "primitives": {
+        "circle": 9,
+        "spline": 24,
+        "arc": 33,
+        "line": 23
+      },
+      "g1": 36,
+      "joins": 80,
+      "symmetry_eligible": 10,
+      "max_mm": 0.009264992139677027,
+      "mean_mm": 0.001679084518085157,
+      "p95_mm": 0.006173970178253227,
+      "fit_max_mm": 0.009796420972203157,
+      "growth_pct": 50.44247787610618,
+      "over_25_percent": true
+    },
+    {
+      "name": "floral-211",
+      "fit_mm": 0.035,
+      "pitch": 0.005,
+      "nodes": 113,
+      "primitives": {
+        "circle": 9,
+        "spline": 24,
+        "line": 16,
+        "arc": 8
+      },
+      "g1": 31,
+      "joins": 48,
+      "symmetry_eligible": 10,
+      "max_mm": 0.033464139081494156,
+      "mean_mm": 0.008614013291845468,
+      "p95_mm": 0.02462509617882693,
+      "fit_max_mm": 0.0330610598148429,
+      "growth_pct": 0.0,
+      "over_25_percent": false
+    },
+    {
+      "name": "floral-211",
+      "fit_mm": 0.02,
+      "pitch": 0.005,
+      "nodes": 118,
+      "primitives": {
+        "circle": 9,
+        "spline": 26,
+        "line": 17,
+        "arc": 7
+      },
+      "g1": 15,
+      "joins": 50,
+      "symmetry_eligible": 10,
+      "max_mm": 0.019198810524094178,
+      "mean_mm": 0.005529003709529117,
+      "p95_mm": 0.016351630720342625,
+      "fit_max_mm": 0.018942062711722437,
+      "growth_pct": 4.424778761061954,
+      "over_25_percent": false
+    },
+    {
+      "name": "floral-211",
+      "fit_mm": 0.015,
+      "pitch": 0.005,
+      "nodes": 149,
+      "primitives": {
+        "circle": 9,
+        "spline": 16,
+        "arc": 32,
+        "line": 28
+      },
+      "g1": 18,
+      "joins": 76,
+      "symmetry_eligible": 10,
+      "max_mm": 0.01354493974401824,
+      "mean_mm": 0.002786316733441427,
+      "p95_mm": 0.010363053031555578,
+      "fit_max_mm": 0.013776487880613891,
+      "growth_pct": 31.85840707964602,
+      "over_25_percent": true
+    },
+    {
+      "name": "floral-211",
+      "fit_mm": 0.01,
+      "pitch": 0.005,
+      "nodes": 170,
+      "primitives": {
+        "circle": 9,
+        "spline": 24,
+        "arc": 33,
+        "line": 23
+      },
+      "g1": 39,
+      "joins": 80,
+      "symmetry_eligible": 10,
+      "max_mm": 0.009410740005948324,
+      "mean_mm": 0.001722463920998487,
+      "p95_mm": 0.006221470933230003,
+      "fit_max_mm": 0.009891277303092364,
+      "growth_pct": 50.44247787610618,
+      "over_25_percent": true
+    },
+    {
+      "name": "floral-307",
+      "fit_mm": 0.035,
+      "pitch": 0.005,
+      "nodes": 112,
+      "primitives": {
+        "circle": 9,
+        "spline": 23,
+        "line": 16,
+        "arc": 9
+      },
+      "g1": 34,
+      "joins": 48,
+      "symmetry_eligible": 10,
+      "max_mm": 0.03191734120857479,
+      "mean_mm": 0.009201849448521905,
+      "p95_mm": 0.02570715565385805,
+      "fit_max_mm": 0.03216769509129738,
+      "growth_pct": 0.0,
+      "over_25_percent": false
+    },
+    {
+      "name": "floral-307",
+      "fit_mm": 0.02,
+      "pitch": 0.005,
+      "nodes": 125,
+      "primitives": {
+        "circle": 9,
+        "spline": 28,
+        "line": 16,
+        "arc": 8
+      },
+      "g1": 28,
+      "joins": 52,
+      "symmetry_eligible": 10,
+      "max_mm": 0.018580535439711728,
+      "mean_mm": 0.005245673589236199,
+      "p95_mm": 0.01551695436660292,
+      "fit_max_mm": 0.01821809853748399,
+      "growth_pct": 11.607142857142861,
+      "over_25_percent": false
+    },
+    {
+      "name": "floral-307",
+      "fit_mm": 0.015,
+      "pitch": 0.005,
+      "nodes": 149,
+      "primitives": {
+        "circle": 9,
+        "spline": 15,
+        "arc": 33,
+        "line": 29
+      },
+      "g1": 25,
+      "joins": 77,
+      "symmetry_eligible": 10,
+      "max_mm": 0.01357237228335977,
+      "mean_mm": 0.0028710981837768803,
+      "p95_mm": 0.0106020526878512,
+      "fit_max_mm": 0.014241637641652998,
+      "growth_pct": 33.03571428571428,
+      "over_25_percent": true
+    },
+    {
+      "name": "floral-307",
+      "fit_mm": 0.01,
+      "pitch": 0.005,
+      "nodes": 169,
+      "primitives": {
+        "circle": 9,
+        "spline": 24,
+        "arc": 32,
+        "line": 24
+      },
+      "g1": 40,
+      "joins": 80,
+      "symmetry_eligible": 9,
+      "max_mm": 0.009206875716665203,
+      "mean_mm": 0.0018454533698429919,
+      "p95_mm": 0.0065869612972512155,
+      "fit_max_mm": 0.009734975490494553,
+      "growth_pct": 50.89285714285714,
+      "over_25_percent": true
+    },
+    {
+      "name": "filigree-137",
+      "fit_mm": 0.035,
+      "pitch": 0.005,
+      "nodes": 136,
+      "primitives": {
+        "spline": 26,
+        "arc": 26,
+        "line": 6
+      },
+      "g1": 16,
+      "joins": 58,
+      "symmetry_eligible": 1,
+      "max_mm": 0.03170257330079928,
+      "mean_mm": 0.010884920358777875,
+      "p95_mm": 0.02599116960953779,
+      "fit_max_mm": 0.03211436821378535,
+      "growth_pct": 0.0,
+      "over_25_percent": false
+    },
+    {
+      "name": "filigree-137",
+      "fit_mm": 0.02,
+      "pitch": 0.005,
+      "nodes": 171,
+      "primitives": {
+        "spline": 24,
+        "line": 11,
+        "arc": 44
+      },
+      "g1": 30,
+      "joins": 79,
+      "symmetry_eligible": 1,
+      "max_mm": 0.01828435930233969,
+      "mean_mm": 0.005663293713545122,
+      "p95_mm": 0.015193212929284603,
+      "fit_max_mm": 0.01881229201466481,
+      "growth_pct": 25.735294117647058,
+      "over_25_percent": true
+    },
+    {
+      "name": "filigree-137",
+      "fit_mm": 0.015,
+      "pitch": 0.005,
+      "nodes": 189,
+      "primitives": {
+        "spline": 33,
+        "arc": 39,
+        "line": 12
+      },
+      "g1": 36,
+      "joins": 84,
+      "symmetry_eligible": 0,
+      "max_mm": 0.0145804931260333,
+      "mean_mm": 0.004489200271960557,
+      "p95_mm": 0.011877909601063658,
+      "fit_max_mm": 0.01444493574025211,
+      "growth_pct": 38.970588235294116,
+      "over_25_percent": true
+    },
+    {
+      "name": "filigree-137",
+      "fit_mm": 0.01,
+      "pitch": 0.005,
+      "nodes": 210,
+      "primitives": {
+        "spline": 34,
+        "arc": 50,
+        "line": 8
+      },
+      "g1": 35,
+      "joins": 92,
+      "symmetry_eligible": 0,
+      "max_mm": 0.00901496930721338,
+      "mean_mm": 0.003076725909922402,
+      "p95_mm": 0.007383677042382228,
+      "fit_max_mm": 0.009082342664561923,
+      "growth_pct": 54.41176470588236,
+      "over_25_percent": true
+    },
+    {
+      "name": "filigree-211",
+      "fit_mm": 0.035,
+      "pitch": 0.005,
+      "nodes": 136,
+      "primitives": {
+        "spline": 26,
+        "arc": 26,
+        "line": 6
+      },
+      "g1": 16,
+      "joins": 58,
+      "symmetry_eligible": 0,
+      "max_mm": 0.03189806437419927,
+      "mean_mm": 0.011067652239656053,
+      "p95_mm": 0.02653127844373919,
+      "fit_max_mm": 0.03248750498421587,
+      "growth_pct": 0.0,
+      "over_25_percent": false
+    },
+    {
+      "name": "filigree-211",
+      "fit_mm": 0.02,
+      "pitch": 0.005,
+      "nodes": 173,
+      "primitives": {
+        "spline": 24,
+        "line": 11,
+        "arc": 45
+      },
+      "g1": 28,
+      "joins": 80,
+      "symmetry_eligible": 0,
+      "max_mm": 0.018108726061856872,
+      "mean_mm": 0.005806519933507129,
+      "p95_mm": 0.015094034166071418,
+      "fit_max_mm": 0.01892653956591588,
+      "growth_pct": 27.205882352941167,
+      "over_25_percent": true
+    },
+    {
+      "name": "filigree-211",
+      "fit_mm": 0.015,
+      "pitch": 0.005,
+      "nodes": 188,
+      "primitives": {
+        "spline": 34,
+        "arc": 37,
+        "line": 12
+      },
+      "g1": 36,
+      "joins": 83,
+      "symmetry_eligible": 0,
+      "max_mm": 0.014105976755804555,
+      "mean_mm": 0.004360854195951872,
+      "p95_mm": 0.011375677490451664,
+      "fit_max_mm": 0.014179380479949917,
+      "growth_pct": 38.23529411764706,
+      "over_25_percent": true
+    },
+    {
+      "name": "filigree-211",
+      "fit_mm": 0.01,
+      "pitch": 0.005,
+      "nodes": 210,
+      "primitives": {
+        "spline": 34,
+        "arc": 50,
+        "line": 8
+      },
+      "g1": 35,
+      "joins": 92,
+      "symmetry_eligible": 0,
+      "max_mm": 0.009230850573481079,
+      "mean_mm": 0.0030745062243546606,
+      "p95_mm": 0.007460291696186484,
+      "fit_max_mm": 0.009227707641888948,
+      "growth_pct": 54.41176470588236,
+      "over_25_percent": true
+    },
+    {
+      "name": "filigree-307",
+      "fit_mm": 0.035,
+      "pitch": 0.005,
+      "nodes": 136,
+      "primitives": {
+        "spline": 25,
+        "arc": 27,
+        "line": 7
+      },
+      "g1": 16,
+      "joins": 59,
+      "symmetry_eligible": 2,
+      "max_mm": 0.0322196169335695,
+      "mean_mm": 0.011239120519472196,
+      "p95_mm": 0.02625239197127646,
+      "fit_max_mm": 0.032569966239137556,
+      "growth_pct": 0.0,
+      "over_25_percent": false
+    },
+    {
+      "name": "filigree-307",
+      "fit_mm": 0.02,
+      "pitch": 0.005,
+      "nodes": 174,
+      "primitives": {
+        "spline": 26,
+        "arc": 43,
+        "line": 10
+      },
+      "g1": 31,
+      "joins": 79,
+      "symmetry_eligible": 2,
+      "max_mm": 0.019122406776105407,
+      "mean_mm": 0.005991237906309579,
+      "p95_mm": 0.01523887663041793,
+      "fit_max_mm": 0.01898204803296534,
+      "growth_pct": 27.941176470588225,
+      "over_25_percent": true
+    },
+    {
+      "name": "filigree-307",
+      "fit_mm": 0.015,
+      "pitch": 0.005,
+      "nodes": 196,
+      "primitives": {
+        "spline": 36,
+        "arc": 40,
+        "line": 8
+      },
+      "g1": 35,
+      "joins": 84,
+      "symmetry_eligible": 2,
+      "max_mm": 0.01432522619266352,
+      "mean_mm": 0.004237092449744216,
+      "p95_mm": 0.010933501799000274,
+      "fit_max_mm": 0.014693502532546697,
+      "growth_pct": 44.11764705882353,
+      "over_25_percent": true
+    },
+    {
+      "name": "filigree-307",
+      "fit_mm": 0.01,
+      "pitch": 0.005,
+      "nodes": 209,
+      "primitives": {
+        "spline": 35,
+        "arc": 48,
+        "line": 8
+      },
+      "g1": 33,
+      "joins": 91,
+      "symmetry_eligible": 2,
+      "max_mm": 0.009253992632769228,
+      "mean_mm": 0.003171618111797157,
+      "p95_mm": 0.007464425572243783,
+      "fit_max_mm": 0.009014819630709032,
+      "growth_pct": 53.676470588235304,
+      "over_25_percent": true
+    }
+  ]
+}

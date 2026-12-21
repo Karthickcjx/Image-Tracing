@@ -1,0 +1,2649 @@
+{
+  "head": "d073e9b4db8daf307b2582e962c5d078bac80f23",
+  "git_status": [
+    " M README.md",
+    "?? .github/",
+    "?? .gitignore",
+    "?? app.py",
+    "?? build.ps1",
+    "?? canvas.py",
+    "?? docs/",
+    "?? engine/",
+    "?? requirements.txt",
+    "?? tests/",
+    "?? tools/"
+  ],
+  "working_sha256": {
+    "engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "engine/capture.py": "77efd341e39d410cfa4ac8653b1beb0b2dd095aaf3c0a5f755b08f37bd79ac11",
+    "engine/export.py": "707d88acabdc6d02bb7735c57e0822d271e11dece97633458043f0d58af71152",
+    "engine/geometry.py": "401db2a0d7b2f7295b56b2d6103003b394c7a0459045358adf7cdcbb63a55f4e",
+    "engine/project.py": "6d1e9f3eecd9686006e89b5f11b3fa8556e719876fdda978cf1d5e047a8bcbe2",
+    "engine/sample.py": "1a583c393709df024de61a3d7f8911f633b49bf085c545c67d4b74836751b1fb",
+    "engine/topology.py": "a34dcaa8dd8cf4b0166b314f25ed02f85e012a93a0bd851689ee315de73c21db",
+    "engine/trace.py": "2a7a256139445822abea3ba07f15d5af6a21a90b61bc30df9fe2939828e54b68",
+    "tools/bench.py": "e989b5f2186f628449364c179ab6de77786db2f1a34175de87d68df0b82fb3ce",
+    "tools/calibrate.py": "7b4f7d542cb2ad41f77a4e32b616539ea751dcc4ee70b2457e48ab8e9669df54",
+    "tools/cusp_diagnosis.py": "1bd5aebac3d376b2ea97d7eb9bfec675c6efb69baf9813a687cc3979acaacc27",
+    "tools/design_charts.py": "e59e40c116d38bd566a9d1c31b11f2a08d331acbab8ae7af041a20b81a129674",
+    "tools/design_report.py": "ba8f1bd1296074c94b0e866ee5cb715d2486f8f3d253e5ba34747d405adb27e4",
+    "tools/designs.py": "791644358c0fc5a8f0c03802880b0fa57e28f8c0ea6772fa4cb1357a0368b624",
+    "tools/heldout.py": "11a6675e64d83597b3eb6bb021fc9bbd11f67aa6820878f0b2ff9fa73acc187a",
+    "tools/jewellery.py": "588c4e9947595d91dd03f8b45ea618c500a6379c03947e70371b79ec9b8124b8",
+    "tools/pendant_diagnosis.py": "9fb185b513146bf176ee7c692fa056165f9384f6a42ea8dd30f582391d0acb5e",
+    "tools/validation.py": "b65785b3f6285e857d14a44feb7d6d697c6b199156c76846ea0b66cc83c2716d"
+  },
+  "python": "3.12.10",
+  "packages": {
+    "altgraph": "0.17.5",
+    "colorama": "0.4.6",
+    "ezdxf": "1.4.5",
+    "fonttools": "4.69.1",
+    "iniconfig": "2.3.1",
+    "numpy": "2.5.5",
+    "opencv-contrib-python-headless": "5.1.0.95",
+    "packaging": "26.4",
+    "pefile": "2024.8.26",
+    "pillow": "13.0.0",
+    "pluggy": "1.7.0",
+    "pygments": "2.21.0",
+    "pyinstaller": "6.22.3",
+    "pyinstaller-hooks-contrib": "2026.11",
+    "pyparsing": "3.3.4",
+    "pyside6-essentials": "6.12.1",
+    "pytest": "9.2.0",
+    "pywin32-ctypes": "0.2.3",
+    "rhino3dm": "9.2.0",
+    "scipy": "1.18.1",
+    "setuptools": "84.2.1",
+    "shapely": "2.2.0",
+    "shiboken6": "6.12.1",
+    "typing-extensions": "4.16.0"
+  },
+  "settings": {
+    "rings": {
+      "seed": 7,
+      "mm_per_px": 0.05,
+      "tolerance_mm": 0.02
+    },
+    "jewellery": {
+      "seed": 43,
+      "mm_per_px": 0.04,
+      "tolerance_mm": 0.035
+    },
+    "trace": {
+      "smoothing": 0.5,
+      "sensitivity": 0.5,
+      "polarity": "auto",
+      "threshold": "otsu",
+      "min_area_mm2": 0.05,
+      "symmetry": "off",
+      "g2": false
+    },
+    "designs": {
+      "min_area_px2": 4,
+      "tolerance_px": 0.5,
+      "pad": 10,
+      "enlarge": 3,
+      "pendant_threshold": 160,
+      "silhouette_threshold": 190
+    }
+  },
+  "synthetic": {
+    "classic": {
+      "rings": {
+        "valid_loops": 48,
+        "expected_loops": 48,
+        "circles": 48,
+        "nodes": 48,
+        "max_mm": 0.0019719082588605893,
+        "mean_loop_max_mm": 0.0010091260781775128,
+        "p95_loop_max_mm": 0.0017507345943895503,
+        "max_px": 0.039438165177211784,
+        "max_diameter_error_percent": 0.03334687718556939
+      },
+      "jewellery": {
+        "summary": {
+          "valid_designs": 7,
+          "designs": 7,
+          "valid_loops": 21,
+          "expected_loops": 21,
+          "nodes": 441,
+          "max_mm": 0.23046645996808257,
+          "mean_mm": 0.009239079093040007,
+          "p95_mm": 0.02576902122694711,
+          "max_diameter_error_mm": 0.08743476867675959,
+          "max_symmetry_mm": 0.04425506089391027
+        },
+        "cases": {
+          "oval_seat": {
+            "loops": 2,
+            "nodes": 74,
+            "max_mm": 0.03770607533024788,
+            "mean_mm": 0.013145511505692582,
+            "p95_mm": 0.028734733961459754,
+            "horizontal_diameter_error_mm": 0.008339881896974433,
+            "symmetry_mm": 0.035319437726279865,
+            "expected_loops": 2
+          },
+          "thin_wire": {
+            "loops": 2,
+            "nodes": 2,
+            "max_mm": 0.007666731761284158,
+            "mean_mm": 0.003694782411104292,
+            "p95_mm": 0.007428442994675277,
+            "horizontal_diameter_error_mm": 0.005252972683216228,
+            "symmetry_mm": 0.002738064490038994,
+            "expected_loops": 2
+          },
+          "pendant": {
+            "loops": 2,
+            "nodes": 9,
+            "max_mm": 0.050577640653884225,
+            "mean_mm": 0.006870137452929848,
+            "p95_mm": 0.0197660750034025,
+            "horizontal_diameter_error_mm": 0.08743476867675959,
+            "symmetry_mm": 0.03489030551382827,
+            "expected_loops": 2
+          },
+          "earring": {
+            "loops": 2,
+            "nodes": 22,
+            "max_mm": 0.03782866235720616,
+            "mean_mm": 0.010972961762470607,
+            "p95_mm": 0.029201160776557666,
+            "horizontal_diameter_error_mm": 0.0008716583251935361,
+            "symmetry_mm": 0.026311515813514857,
+            "expected_loops": 2
+          },
+          "floral": {
+            "loops": 10,
+            "nodes": 123,
+            "max_mm": 0.04607652393068664,
+            "mean_mm": 0.00908033983812734,
+            "p95_mm": 0.025118921319212964,
+            "horizontal_diameter_error_mm": 0.0013051033020037295,
+            "symmetry_mm": 0.04385434615077741,
+            "expected_loops": 10
+          },
+          "heart": {
+            "loops": 1,
+            "nodes": 49,
+            "max_mm": 0.23046645996808257,
+            "mean_mm": 0.012463502659202288,
+            "p95_mm": 0.028612775333919677,
+            "horizontal_diameter_error_mm": 0.004058027267458186,
+            "symmetry_mm": 0.03083997500506414,
+            "expected_loops": 1
+          },
+          "filigree": {
+            "loops": 2,
+            "nodes": 162,
+            "max_mm": 0.049919042279155265,
+            "mean_mm": 0.010752533619473814,
+            "p95_mm": 0.02659653015127524,
+            "horizontal_diameter_error_mm": 0.009804544089146106,
+            "symmetry_mm": 0.04425506089391027,
+            "expected_loops": 2
+          }
+        }
+      }
+    },
+    "advanced": {
+      "rings": {
+        "valid_loops": 48,
+        "expected_loops": 48,
+        "circles": 48,
+        "nodes": 48,
+        "max_mm": 0.0019719082588605893,
+        "mean_loop_max_mm": 0.0010091260781775128,
+        "p95_loop_max_mm": 0.0017507345943895503,
+        "max_px": 0.039438165177211784,
+        "max_diameter_error_percent": 0.03334687718556939
+      },
+      "jewellery": {
+        "summary": {
+          "valid_designs": 7,
+          "designs": 7,
+          "valid_loops": 21,
+          "expected_loops": 21,
+          "nodes": 321,
+          "max_mm": 0.2317539786454295,
+          "mean_mm": 0.007860182770731515,
+          "p95_mm": 0.024073359650049093,
+          "max_diameter_error_mm": 0.09121929359113601,
+          "max_symmetry_mm": 0.04521220043936751
+        },
+        "cases": {
+          "oval_seat": {
+            "loops": 2,
+            "nodes": 6,
+            "max_mm": 0.010206047405251353,
+            "mean_mm": 0.004340048124976914,
+            "p95_mm": 0.009507887280137954,
+            "horizontal_diameter_error_mm": 0.005309650725541459,
+            "symmetry_mm": 0.004066582601613531,
+            "expected_loops": 2
+          },
+          "thin_wire": {
+            "loops": 2,
+            "nodes": 2,
+            "max_mm": 0.007666731761284158,
+            "mean_mm": 0.003694782411104292,
+            "p95_mm": 0.007428442994675277,
+            "horizontal_diameter_error_mm": 0.005252972683216228,
+            "symmetry_mm": 0.002738064490038994,
+            "expected_loops": 2
+          },
+          "pendant": {
+            "loops": 2,
+            "nodes": 22,
+            "max_mm": 0.05245100945602618,
+            "mean_mm": 0.008247823162615287,
+            "p95_mm": 0.020702033086744363,
+            "horizontal_diameter_error_mm": 0.09121929359113601,
+            "symmetry_mm": 0.03855372889506415,
+            "expected_loops": 2
+          },
+          "earring": {
+            "loops": 2,
+            "nodes": 14,
+            "max_mm": 0.03474443397782956,
+            "mean_mm": 0.0076766014960350645,
+            "p95_mm": 0.019327851931794177,
+            "horizontal_diameter_error_mm": 0.059133690912711145,
+            "symmetry_mm": 0.01581620623155037,
+            "expected_loops": 2
+          },
+          "floral": {
+            "loops": 10,
+            "nodes": 109,
+            "max_mm": 0.04096474638089191,
+            "mean_mm": 0.010565861592331948,
+            "p95_mm": 0.02927422283805627,
+            "horizontal_diameter_error_mm": 0.0037493569766127166,
+            "symmetry_mm": 0.04521220043936751,
+            "expected_loops": 10
+          },
+          "heart": {
+            "loops": 1,
+            "nodes": 30,
+            "max_mm": 0.2317539786454295,
+            "mean_mm": 0.012038722816816724,
+            "p95_mm": 0.028296887407804613,
+            "horizontal_diameter_error_mm": 0.0005705458083866688,
+            "symmetry_mm": 0.021771638719541967,
+            "expected_loops": 1
+          },
+          "filigree": {
+            "loops": 2,
+            "nodes": 138,
+            "max_mm": 0.03917543946003857,
+            "mean_mm": 0.010501201790573893,
+            "p95_mm": 0.027204815216357058,
+            "horizontal_diameter_error_mm": 0.003451545632755071,
+            "symmetry_mm": 0.039018254093903824,
+            "expected_loops": 2
+          }
+        }
+      }
+    },
+    "gaps": {
+      "small_gap": {
+        "closed": true,
+        "gap_mm": 0.023009691514257254
+      },
+      "missing_section": {
+        "closed": false,
+        "gap_mm": 3.8339192646080886,
+        "reason": "Gap of 3.83392 mm exceeds tolerance."
+      }
+    }
+  },
+  "designs": {
+    "source_sha256": {
+      "Shapes.png": "9cce4af9c14dfce252353aaca0cc90cd02f47029eeb811d66e29725d4ddda706",
+      "Screenshot 2026-12-18 111730.png": "714391071e0734f01c3f48c4ce926ca840f6ba9db8fd8124a1939b6ee80020e9",
+      "team shared .png": "b55d035bf31246d474a0efe7a4ce9132b467f462e61490967b4c269b34c85ce7",
+      "gateway_c03609a31b2049efa3c0c1e9e0dc4c77.thumb.jpg": "f3a9296c0f314d71fd17fc12ddef9073ea6ace28cdb056e9d86ec055f557d051"
+    },
+    "tolerance_px": 0.5,
+    "min_area_px2": 4,
+    "summary": {
+      "native": {
+        "cases": 26,
+        "paired": 23,
+        "classic": {
+          "valid": 23,
+          "paired_nodes": 2420,
+          "paired_mean_iou": 0.8086268581059038
+        },
+        "advanced": {
+          "valid": 24,
+          "paired_nodes": 2700,
+          "paired_mean_iou": 0.81418718727697
+        }
+      },
+      "silhouette": {
+        "cases": 24,
+        "paired": 24,
+        "classic": {
+          "valid": 24,
+          "paired_nodes": 493,
+          "paired_mean_iou": 0.996545838826651
+        },
+        "advanced": {
+          "valid": 24,
+          "paired_nodes": 434,
+          "paired_mean_iou": 0.9954344730546819
+        }
+      },
+      "padded 3x": {
+        "cases": 2,
+        "paired": 2,
+        "classic": {
+          "valid": 2,
+          "paired_nodes": 9944,
+          "paired_mean_iou": 0.8537228817730016
+        },
+        "advanced": {
+          "valid": 2,
+          "paired_nodes": 9991,
+          "paired_mean_iou": 0.8652288626693663
+        }
+      }
+    },
+    "cases": [
+      {
+        "file": "Shapes.png",
+        "name": "Trillion",
+        "variant": "native",
+        "reference_threshold": 127.0,
+        "classic": {
+          "loops": 2,
+          "holes": 1,
+          "nodes": 48,
+          "area_px2": 658,
+          "signed_area_error_px2": 206,
+          "iou": 0.676737160120846,
+          "precision": 0.6808510638297872,
+          "recall": 0.9911504424778761,
+          "fit_max_px": 0.4892884642305897,
+          "threshold": 207.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ]
+        },
+        "advanced": {
+          "loops": 2,
+          "holes": 1,
+          "nodes": 46,
+          "area_px2": 667,
+          "signed_area_error_px2": 215,
+          "iou": 0.6651785714285714,
+          "precision": 0.6701649175412294,
+          "recall": 0.9889380530973452,
+          "fit_max_px": 0.48144694071953786,
+          "threshold": 207.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ],
+          "primitives": {
+            "arc": 15,
+            "line": 13,
+            "spline": 1
+          },
+          "bound_px": 0.4993013857652878
+        },
+        "advanced_minus_classic_px2": 9,
+        "changed_pixels": 115
+      },
+      {
+        "file": "Shapes.png",
+        "name": "Trillion",
+        "variant": "silhouette",
+        "reference_threshold": 0.0,
+        "classic": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 25,
+          "area_px2": 7082,
+          "signed_area_error_px2": -12,
+          "iou": 0.997463717063548,
+          "precision": 0.9995763908500424,
+          "recall": 0.9978855370735833,
+          "fit_max_px": 0.36794484705350083,
+          "threshold": 110.0,
+          "warnings": []
+        },
+        "advanced": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 20,
+          "area_px2": 7077,
+          "signed_area_error_px2": -17,
+          "iou": 0.9947916666666666,
+          "precision": 0.9985869718807404,
+          "recall": 0.99619396673245,
+          "fit_max_px": 0.449180709106138,
+          "threshold": 110.0,
+          "warnings": [],
+          "primitives": {
+            "spline": 2,
+            "line": 2,
+            "arc": 6
+          },
+          "bound_px": 0.49884275952067675
+        },
+        "advanced_minus_classic_px2": -5,
+        "changed_pixels": 33
+      },
+      {
+        "file": "Shapes.png",
+        "name": "Heart",
+        "variant": "native",
+        "reference_threshold": 127.0,
+        "classic": {
+          "loops": 2,
+          "holes": 1,
+          "nodes": 65,
+          "area_px2": 587,
+          "signed_area_error_px2": 184,
+          "iou": 0.6779661016949152,
+          "precision": 0.6814310051107325,
+          "recall": 0.9925558312655087,
+          "fit_max_px": 0.4499792009529995,
+          "threshold": 207.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ]
+        },
+        "advanced": {
+          "loops": 2,
+          "holes": 1,
+          "nodes": 45,
+          "area_px2": 603,
+          "signed_area_error_px2": 200,
+          "iou": 0.6546052631578947,
+          "precision": 0.6600331674958541,
+          "recall": 0.9875930521091811,
+          "fit_max_px": 0.4749540935765123,
+          "threshold": 207.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ],
+          "primitives": {
+            "arc": 20,
+            "line": 2,
+            "spline": 1
+          },
+          "bound_px": 0.499966186066579
+        },
+        "advanced_minus_classic_px2": 16,
+        "changed_pixels": 116
+      },
+      {
+        "file": "Shapes.png",
+        "name": "Heart",
+        "variant": "silhouette",
+        "reference_threshold": 0.0,
+        "classic": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 33,
+          "area_px2": 5744,
+          "signed_area_error_px2": -29,
+          "iou": 0.9946311049532387,
+          "precision": 0.9998259052924791,
+          "recall": 0.9948033951151914,
+          "fit_max_px": 0.4940971901214219,
+          "threshold": 98.0,
+          "warnings": []
+        },
+        "advanced": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 23,
+          "area_px2": 5770,
+          "signed_area_error_px2": -3,
+          "iou": 0.9946431657162605,
+          "precision": 0.9975736568457539,
+          "recall": 0.9970552572319418,
+          "fit_max_px": 0.468184397445447,
+          "threshold": 98.0,
+          "warnings": [],
+          "primitives": {
+            "arc": 9,
+            "line": 2,
+            "spline": 1
+          },
+          "bound_px": 0.4998507496391761
+        },
+        "advanced_minus_classic_px2": 26,
+        "changed_pixels": 50
+      },
+      {
+        "file": "Shapes.png",
+        "name": "Emerald",
+        "variant": "native",
+        "reference_threshold": 127.0,
+        "classic": {
+          "loops": 2,
+          "holes": 1,
+          "nodes": 29,
+          "area_px2": 429,
+          "signed_area_error_px2": 93,
+          "iou": 0.7790697674418605,
+          "precision": 0.7808857808857809,
+          "recall": 0.9970238095238095,
+          "fit_max_px": 0.4794716382481614,
+          "threshold": 212.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ]
+        },
+        "advanced": {
+          "loops": 2,
+          "holes": 1,
+          "nodes": 53,
+          "area_px2": 396,
+          "signed_area_error_px2": 60,
+          "iou": 0.8345864661654135,
+          "precision": 0.8409090909090909,
+          "recall": 0.9910714285714286,
+          "fit_max_px": 0.4753156422772541,
+          "threshold": 212.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ],
+          "primitives": {
+            "spline": 4,
+            "line": 23,
+            "arc": 9
+          },
+          "bound_px": 0.498530099481581
+        },
+        "advanced_minus_classic_px2": -33,
+        "changed_pixels": 77
+      },
+      {
+        "file": "Shapes.png",
+        "name": "Emerald",
+        "variant": "silhouette",
+        "reference_threshold": 0.0,
+        "classic": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 16,
+          "area_px2": 6461,
+          "signed_area_error_px2": -10,
+          "iou": 0.9984546437953948,
+          "precision": 1.0,
+          "recall": 0.9984546437953948,
+          "fit_max_px": 0.3028996764121987,
+          "threshold": 97.0,
+          "warnings": []
+        },
+        "advanced": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 26,
+          "area_px2": 6462,
+          "signed_area_error_px2": -9,
+          "iou": 0.9979916576548741,
+          "precision": 0.9996904982977406,
+          "recall": 0.9983001081749343,
+          "fit_max_px": 0.4508919676096851,
+          "threshold": 97.0,
+          "warnings": [],
+          "primitives": {
+            "line": 10,
+            "arc": 8
+          },
+          "bound_px": 0.4988957184502536
+        },
+        "advanced_minus_classic_px2": 1,
+        "changed_pixels": 7
+      },
+      {
+        "file": "Shapes.png",
+        "name": "Marquise",
+        "variant": "native",
+        "reference_threshold": 127.0,
+        "classic": {
+          "loops": 2,
+          "holes": 1,
+          "nodes": 51,
+          "area_px2": 567,
+          "signed_area_error_px2": 188,
+          "iou": 0.6625659050966608,
+          "precision": 0.6649029982363316,
+          "recall": 0.9947229551451188,
+          "fit_max_px": 0.48860313914627634,
+          "threshold": 208.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ]
+        },
+        "advanced": {
+          "loops": 2,
+          "holes": 1,
+          "nodes": 36,
+          "area_px2": 574,
+          "signed_area_error_px2": 195,
+          "iou": 0.6573913043478261,
+          "precision": 0.6585365853658537,
+          "recall": 0.9973614775725593,
+          "fit_max_px": 0.46823576312154885,
+          "threshold": 208.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ],
+          "primitives": {
+            "arc": 12,
+            "line": 3,
+            "spline": 3
+          },
+          "bound_px": 0.49995950447204796
+        },
+        "advanced_minus_classic_px2": 7,
+        "changed_pixels": 115
+      },
+      {
+        "file": "Shapes.png",
+        "name": "Marquise",
+        "variant": "silhouette",
+        "reference_threshold": 0.0,
+        "classic": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 26,
+          "area_px2": 5043,
+          "signed_area_error_px2": -20,
+          "iou": 0.9952615992102666,
+          "precision": 0.999603410668253,
+          "recall": 0.9956547501481335,
+          "fit_max_px": 0.49155729901225753,
+          "threshold": 100.0,
+          "warnings": []
+        },
+        "advanced": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 21,
+          "area_px2": 5054,
+          "signed_area_error_px2": -9,
+          "iou": 0.9970390840900119,
+          "precision": 0.9994064107637515,
+          "recall": 0.9976298637171638,
+          "fit_max_px": 0.4859849446314423,
+          "threshold": 100.0,
+          "warnings": [],
+          "primitives": {
+            "arc": 9,
+            "line": 3
+          },
+          "bound_px": 0.49948153706080484
+        },
+        "advanced_minus_classic_px2": 11,
+        "changed_pixels": 23
+      },
+      {
+        "file": "Shapes.png",
+        "name": "Paisley",
+        "variant": "native",
+        "reference_threshold": 127.0,
+        "classic": {
+          "loops": 2,
+          "holes": 1,
+          "nodes": 58,
+          "area_px2": 556,
+          "signed_area_error_px2": 172,
+          "iou": 0.6755793226381461,
+          "precision": 0.6816546762589928,
+          "recall": 0.9869791666666666,
+          "fit_max_px": 0.4927450501835884,
+          "threshold": 208.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ]
+        },
+        "advanced": {
+          "loops": 2,
+          "holes": 1,
+          "nodes": 33,
+          "area_px2": 566,
+          "signed_area_error_px2": 182,
+          "iou": 0.6608391608391608,
+          "precision": 0.6678445229681979,
+          "recall": 0.984375,
+          "fit_max_px": 0.4714178769235658,
+          "threshold": 208.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ],
+          "primitives": {
+            "arc": 12,
+            "spline": 2,
+            "line": 3
+          },
+          "bound_px": 0.4999553916622028
+        },
+        "advanced_minus_classic_px2": 10,
+        "changed_pixels": 98
+      },
+      {
+        "file": "Shapes.png",
+        "name": "Paisley",
+        "variant": "silhouette",
+        "reference_threshold": 0.0,
+        "classic": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 27,
+          "area_px2": 5049,
+          "signed_area_error_px2": -7,
+          "iou": 0.9970355731225297,
+          "precision": 0.9992077639136463,
+          "recall": 0.9978243670886076,
+          "fit_max_px": 0.3855586261184089,
+          "threshold": 98.0,
+          "warnings": []
+        },
+        "advanced": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 19,
+          "area_px2": 5052,
+          "signed_area_error_px2": -4,
+          "iou": 0.994475138121547,
+          "precision": 0.997624703087886,
+          "recall": 0.9968354430379747,
+          "fit_max_px": 0.4629589348064708,
+          "threshold": 98.0,
+          "warnings": [],
+          "primitives": {
+            "arc": 7,
+            "line": 2,
+            "spline": 1
+          },
+          "bound_px": 0.4997886895300055
+        },
+        "advanced_minus_classic_px2": 3,
+        "changed_pixels": 33
+      },
+      {
+        "file": "Shapes.png",
+        "name": "Pear",
+        "variant": "native",
+        "reference_threshold": 127.0,
+        "classic": {
+          "loops": 2,
+          "holes": 1,
+          "nodes": 60,
+          "area_px2": 564,
+          "signed_area_error_px2": 175,
+          "iou": 0.6837455830388692,
+          "precision": 0.6861702127659575,
+          "recall": 0.9948586118251928,
+          "fit_max_px": 0.4934961638089142,
+          "threshold": 207.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ]
+        },
+        "advanced": {
+          "loops": 2,
+          "holes": 1,
+          "nodes": 27,
+          "area_px2": 565,
+          "signed_area_error_px2": 176,
+          "iou": 0.6766256590509666,
+          "precision": 0.6814159292035398,
+          "recall": 0.9897172236503856,
+          "fit_max_px": 0.4891537322946288,
+          "threshold": 207.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ],
+          "primitives": {
+            "arc": 11,
+            "line": 2,
+            "spline": 1
+          },
+          "bound_px": 0.49943420425082635
+        },
+        "advanced_minus_classic_px2": 1,
+        "changed_pixels": 67
+      },
+      {
+        "file": "Shapes.png",
+        "name": "Pear",
+        "variant": "silhouette",
+        "reference_threshold": 0.0,
+        "classic": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 27,
+          "area_px2": 5543,
+          "signed_area_error_px2": -21,
+          "iou": 0.9955084441250449,
+          "precision": 0.999639184557099,
+          "recall": 0.9958662832494608,
+          "fit_max_px": 0.499752130914955,
+          "threshold": 100.0,
+          "warnings": []
+        },
+        "advanced": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 17,
+          "area_px2": 5561,
+          "signed_area_error_px2": -3,
+          "iou": 0.9962318320473712,
+          "precision": 0.9983815860456753,
+          "recall": 0.9978432782171099,
+          "fit_max_px": 0.474440264210907,
+          "threshold": 100.0,
+          "warnings": [],
+          "primitives": {
+            "arc": 5,
+            "spline": 2,
+            "line": 1
+          },
+          "bound_px": 0.4998027290365038
+        },
+        "advanced_minus_classic_px2": 18,
+        "changed_pixels": 36
+      },
+      {
+        "file": "Shapes.png",
+        "name": "Cushion",
+        "variant": "native",
+        "reference_threshold": 127.0,
+        "classic": {
+          "loops": 2,
+          "holes": 1,
+          "nodes": 54,
+          "area_px2": 463,
+          "signed_area_error_px2": 142,
+          "iou": 0.6824034334763949,
+          "precision": 0.6868250539956804,
+          "recall": 0.9906542056074766,
+          "fit_max_px": 0.491233963376603,
+          "threshold": 206.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ]
+        },
+        "advanced": {
+          "loops": 2,
+          "holes": 1,
+          "nodes": 40,
+          "area_px2": 458,
+          "signed_area_error_px2": 137,
+          "iou": 0.6861471861471862,
+          "precision": 0.6921397379912664,
+          "recall": 0.9875389408099688,
+          "fit_max_px": 0.4741918649418344,
+          "threshold": 206.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ],
+          "primitives": {
+            "arc": 15,
+            "spline": 1,
+            "line": 7
+          },
+          "bound_px": 0.49996868465343525
+        },
+        "advanced_minus_classic_px2": -5,
+        "changed_pixels": 77
+      },
+      {
+        "file": "Shapes.png",
+        "name": "Cushion",
+        "variant": "silhouette",
+        "reference_threshold": 0.0,
+        "classic": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 24,
+          "area_px2": 4056,
+          "signed_area_error_px2": -26,
+          "iou": 0.9936305732484076,
+          "precision": 1.0,
+          "recall": 0.9936305732484076,
+          "fit_max_px": 0.49603475504566946,
+          "threshold": 110.0,
+          "warnings": []
+        },
+        "advanced": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 21,
+          "area_px2": 4082,
+          "signed_area_error_px2": 0,
+          "iou": 0.9917052939741401,
+          "precision": 0.9958353748162665,
+          "recall": 0.9958353748162665,
+          "fit_max_px": 0.4515356763594777,
+          "threshold": 110.0,
+          "warnings": [],
+          "primitives": {
+            "line": 2,
+            "arc": 5,
+            "spline": 3
+          },
+          "bound_px": 0.49984282637105526
+        },
+        "advanced_minus_classic_px2": 26,
+        "changed_pixels": 44
+      },
+      {
+        "file": "Shapes.png",
+        "name": "Square (Princess)",
+        "variant": "native",
+        "reference_threshold": 64.0,
+        "classic": {
+          "loops": 2,
+          "holes": 1,
+          "nodes": 12,
+          "area_px2": 292,
+          "signed_area_error_px2": 4,
+          "iou": 0.9863013698630136,
+          "precision": 0.9863013698630136,
+          "recall": 1.0,
+          "fit_max_px": 0.4438959266990423,
+          "threshold": 201.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ]
+        },
+        "advanced": {
+          "loops": 2,
+          "holes": 1,
+          "nodes": 27,
+          "area_px2": 296,
+          "signed_area_error_px2": 8,
+          "iou": 0.972972972972973,
+          "precision": 0.972972972972973,
+          "recall": 1.0,
+          "fit_max_px": 0.4438928096689274,
+          "threshold": 201.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ],
+          "primitives": {
+            "line": 15,
+            "spline": 4
+          },
+          "bound_px": 0.4960304776714045
+        },
+        "advanced_minus_classic_px2": 4,
+        "changed_pixels": 4
+      },
+      {
+        "file": "Shapes.png",
+        "name": "Square (Princess)",
+        "variant": "silhouette",
+        "reference_threshold": 0.0,
+        "classic": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 4,
+          "area_px2": 5329,
+          "signed_area_error_px2": 0,
+          "iou": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fit_max_px": 0.2733657197059074,
+          "threshold": 112.0,
+          "warnings": []
+        },
+        "advanced": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 4,
+          "area_px2": 5329,
+          "signed_area_error_px2": 0,
+          "iou": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "fit_max_px": 0.2733652115444496,
+          "threshold": 112.0,
+          "warnings": [],
+          "primitives": {
+            "line": 4
+          },
+          "bound_px": 0.4584373229197607
+        },
+        "advanced_minus_classic_px2": 0,
+        "changed_pixels": 0
+      },
+      {
+        "file": "Shapes.png",
+        "name": "Oval",
+        "variant": "native",
+        "reference_threshold": 127.0,
+        "classic": {
+          "loops": 2,
+          "holes": 1,
+          "nodes": 64,
+          "area_px2": 612,
+          "signed_area_error_px2": 201,
+          "iou": 0.6634146341463415,
+          "precision": 0.6666666666666666,
+          "recall": 0.9927007299270073,
+          "fit_max_px": 0.48229340928881737,
+          "threshold": 207.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ]
+        },
+        "advanced": {
+          "loops": 2,
+          "holes": 1,
+          "nodes": 6,
+          "area_px2": 623,
+          "signed_area_error_px2": 212,
+          "iou": 0.6597110754414125,
+          "precision": 0.6597110754414125,
+          "recall": 1.0,
+          "fit_max_px": 0.2909491367069313,
+          "threshold": 207.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ],
+          "primitives": {
+            "ellipse": 2
+          },
+          "bound_px": 0.49958105761423616
+        },
+        "advanced_minus_classic_px2": 11,
+        "changed_pixels": 87
+      },
+      {
+        "file": "Shapes.png",
+        "name": "Oval",
+        "variant": "silhouette",
+        "reference_threshold": 0.0,
+        "classic": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 31,
+          "area_px2": 7132,
+          "signed_area_error_px2": -22,
+          "iou": 0.9969247973161868,
+          "precision": 1.0,
+          "recall": 0.9969247973161868,
+          "fit_max_px": 0.35571931886747954,
+          "threshold": 99.0,
+          "warnings": []
+        },
+        "advanced": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 3,
+          "area_px2": 7154,
+          "signed_area_error_px2": 0,
+          "iou": 0.9969295184926728,
+          "precision": 0.9984623986580934,
+          "recall": 0.9984623986580934,
+          "fit_max_px": 0.3825042775738118,
+          "threshold": 99.0,
+          "warnings": [],
+          "primitives": {
+            "ellipse": 1
+          },
+          "bound_px": 0.49913907970037347
+        },
+        "advanced_minus_classic_px2": 22,
+        "changed_pixels": 36
+      },
+      {
+        "file": "Shapes.png",
+        "name": "Round",
+        "variant": "native",
+        "reference_threshold": 127.0,
+        "classic": {
+          "loops": 2,
+          "holes": 1,
+          "nodes": 2,
+          "area_px2": 510,
+          "signed_area_error_px2": 168,
+          "iou": 0.6705882352941176,
+          "precision": 0.6705882352941176,
+          "recall": 1.0,
+          "fit_max_px": 0.2184667022678326,
+          "threshold": 207.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ]
+        },
+        "advanced": {
+          "loops": 2,
+          "holes": 1,
+          "nodes": 2,
+          "area_px2": 510,
+          "signed_area_error_px2": 168,
+          "iou": 0.6705882352941176,
+          "precision": 0.6705882352941176,
+          "recall": 1.0,
+          "fit_max_px": 0.2205094658792035,
+          "threshold": 207.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ],
+          "primitives": {
+            "circle": 2
+          },
+          "bound_px": 0.2205094658792035
+        },
+        "advanced_minus_classic_px2": 0,
+        "changed_pixels": 0
+      },
+      {
+        "file": "Shapes.png",
+        "name": "Round",
+        "variant": "silhouette",
+        "reference_threshold": 0.0,
+        "classic": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 1,
+          "area_px2": 4949,
+          "signed_area_error_px2": -4,
+          "iou": 0.9963709677419355,
+          "precision": 0.9985855728429985,
+          "recall": 0.9977791237633757,
+          "fit_max_px": 0.3604669829621372,
+          "threshold": 99.0,
+          "warnings": []
+        },
+        "advanced": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 1,
+          "area_px2": 4949,
+          "signed_area_error_px2": -4,
+          "iou": 0.9963709677419355,
+          "precision": 0.9985855728429985,
+          "recall": 0.9977791237633757,
+          "fit_max_px": 0.3604669829621372,
+          "threshold": 99.0,
+          "warnings": [],
+          "primitives": {
+            "circle": 1
+          },
+          "bound_px": 0.3604669829621372
+        },
+        "advanced_minus_classic_px2": 0,
+        "changed_pixels": 0
+      },
+      {
+        "file": "Shapes.png",
+        "name": "Octagon",
+        "variant": "native",
+        "reference_threshold": 127.0,
+        "classic": {
+          "loops": 2,
+          "holes": 1,
+          "nodes": 31,
+          "area_px2": 505,
+          "signed_area_error_px2": 153,
+          "iou": 0.697029702970297,
+          "precision": 0.697029702970297,
+          "recall": 1.0,
+          "fit_max_px": 0.4802606514625371,
+          "threshold": 210.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ]
+        },
+        "advanced": {
+          "loops": 2,
+          "holes": 1,
+          "nodes": 51,
+          "area_px2": 428,
+          "signed_area_error_px2": 76,
+          "iou": 0.8097447795823666,
+          "precision": 0.8154205607476636,
+          "recall": 0.9914772727272727,
+          "fit_max_px": 0.4702789648284598,
+          "threshold": 210.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ],
+          "primitives": {
+            "spline": 1,
+            "arc": 14,
+            "line": 20
+          },
+          "bound_px": 0.4994757289469007
+        },
+        "advanced_minus_classic_px2": -77,
+        "changed_pixels": 103
+      },
+      {
+        "file": "Shapes.png",
+        "name": "Octagon",
+        "variant": "silhouette",
+        "reference_threshold": 0.0,
+        "classic": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 16,
+          "area_px2": 5705,
+          "signed_area_error_px2": -8,
+          "iou": 0.998599684929109,
+          "precision": 1.0,
+          "recall": 0.998599684929109,
+          "fit_max_px": 0.3616922738478299,
+          "threshold": 97.0,
+          "warnings": []
+        },
+        "advanced": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 24,
+          "area_px2": 5701,
+          "signed_area_error_px2": -12,
+          "iou": 0.9978995273936636,
+          "precision": 1.0,
+          "recall": 0.9978995273936636,
+          "fit_max_px": 0.4420126714090397,
+          "threshold": 97.0,
+          "warnings": [],
+          "primitives": {
+            "line": 8,
+            "arc": 8
+          },
+          "bound_px": 0.4992406908359651
+        },
+        "advanced_minus_classic_px2": -4,
+        "changed_pixels": 4
+      },
+      {
+        "file": "Shapes.png",
+        "name": "Asscher",
+        "variant": "native",
+        "reference_threshold": 127.0,
+        "classic": {
+          "loops": 2,
+          "holes": 1,
+          "nodes": 32,
+          "area_px2": 353,
+          "signed_area_error_px2": 42,
+          "iou": 0.8393351800554016,
+          "precision": 0.8583569405099151,
+          "recall": 0.9742765273311897,
+          "fit_max_px": 0.4808596619566544,
+          "threshold": 211.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ]
+        },
+        "advanced": {
+          "loops": 2,
+          "holes": 1,
+          "nodes": 55,
+          "area_px2": 357,
+          "signed_area_error_px2": 46,
+          "iou": 0.8301369863013699,
+          "precision": 0.8487394957983193,
+          "recall": 0.9742765273311897,
+          "fit_max_px": 0.468464952947854,
+          "threshold": 211.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ],
+          "primitives": {
+            "spline": 5,
+            "line": 20,
+            "arc": 10
+          },
+          "bound_px": 0.49718045409244366
+        },
+        "advanced_minus_classic_px2": 4,
+        "changed_pixels": 14
+      },
+      {
+        "file": "Shapes.png",
+        "name": "Asscher",
+        "variant": "silhouette",
+        "reference_threshold": 0.0,
+        "classic": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 16,
+          "area_px2": 5522,
+          "signed_area_error_px2": -12,
+          "iou": 0.9978315865558366,
+          "precision": 1.0,
+          "recall": 0.9978315865558366,
+          "fit_max_px": 0.43403489772290516,
+          "threshold": 97.0,
+          "warnings": []
+        },
+        "advanced": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 24,
+          "area_px2": 5525,
+          "signed_area_error_px2": -9,
+          "iou": 0.9983736899168775,
+          "precision": 1.0,
+          "recall": 0.9983736899168775,
+          "fit_max_px": 0.44200960799154015,
+          "threshold": 97.0,
+          "warnings": [],
+          "primitives": {
+            "line": 8,
+            "arc": 8
+          },
+          "bound_px": 0.4980100639052299
+        },
+        "advanced_minus_classic_px2": 3,
+        "changed_pixels": 3
+      },
+      {
+        "file": "Screenshot 2026-12-18 111730.png",
+        "name": "Round",
+        "variant": "native",
+        "reference_threshold": 200.0,
+        "classic": {
+          "loops": 34,
+          "holes": 33,
+          "nodes": 214,
+          "area_px2": 2463,
+          "signed_area_error_px2": 8,
+          "iou": 0.8988416988416988,
+          "precision": 0.9451887941534713,
+          "recall": 0.9482688391038696,
+          "fit_max_px": 0.49820289906565585,
+          "threshold": 208.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ]
+        },
+        "advanced": {
+          "loops": 34,
+          "holes": 33,
+          "nodes": 230,
+          "area_px2": 2501,
+          "signed_area_error_px2": 46,
+          "iou": 0.9061538461538462,
+          "precision": 0.9420231907237105,
+          "recall": 0.959674134419552,
+          "fit_max_px": 0.4982048398014106,
+          "threshold": 208.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ],
+          "primitives": {
+            "line": 74,
+            "arc": 39,
+            "spline": 25,
+            "ellipse": 1
+          },
+          "bound_px": 0.4999724053601395
+        },
+        "advanced_minus_classic_px2": 38,
+        "changed_pixels": 160
+      },
+      {
+        "file": "Screenshot 2026-12-18 111730.png",
+        "name": "Round",
+        "variant": "silhouette",
+        "reference_threshold": 0.0,
+        "classic": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 30,
+          "area_px2": 5821,
+          "signed_area_error_px2": -16,
+          "iou": 0.9965747559513616,
+          "precision": 0.999656416423295,
+          "recall": 0.9969162240877163,
+          "fit_max_px": 0.44059624025548083,
+          "threshold": 125.0,
+          "warnings": []
+        },
+        "advanced": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 9,
+          "area_px2": 5830,
+          "signed_area_error_px2": -7,
+          "iou": 0.9936773752563226,
+          "precision": 0.9974271012006861,
+          "recall": 0.9962309405516533,
+          "fit_max_px": 0.47291466949195954,
+          "threshold": 125.0,
+          "warnings": [],
+          "primitives": {
+            "arc": 3,
+            "spline": 1
+          },
+          "bound_px": 0.499344586314526
+        },
+        "advanced_minus_classic_px2": 9,
+        "changed_pixels": 31
+      },
+      {
+        "file": "Screenshot 2026-12-18 111730.png",
+        "name": "Princess",
+        "variant": "native",
+        "reference_threshold": 200.0,
+        "classic": {
+          "loops": 22,
+          "holes": 21,
+          "nodes": 155,
+          "area_px2": 2580,
+          "signed_area_error_px2": 19,
+          "iou": 0.9189996267263905,
+          "precision": 0.9542635658914729,
+          "recall": 0.9613432253026162,
+          "fit_max_px": 0.452916002410489,
+          "threshold": 209.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ]
+        },
+        "advanced": {
+          "loops": 22,
+          "holes": 21,
+          "nodes": 222,
+          "area_px2": 2581,
+          "signed_area_error_px2": 20,
+          "iou": 0.909394727070182,
+          "precision": 0.9488570321580783,
+          "recall": 0.9562670831706365,
+          "fit_max_px": 0.4729707304226963,
+          "threshold": 209.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ],
+          "primitives": {
+            "arc": 35,
+            "line": 71,
+            "spline": 26,
+            "ellipse": 1
+          },
+          "bound_px": 0.49984243249600413
+        },
+        "advanced_minus_classic_px2": 1,
+        "changed_pixels": 111
+      },
+      {
+        "file": "Screenshot 2026-12-18 111730.png",
+        "name": "Princess",
+        "variant": "silhouette",
+        "reference_threshold": 0.0,
+        "classic": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 7,
+          "area_px2": 6884,
+          "signed_area_error_px2": -1,
+          "iou": 0.9995643334301482,
+          "precision": 0.9998547356188263,
+          "recall": 0.9997095134350036,
+          "fit_max_px": 0.27336190500864177,
+          "threshold": 112.0,
+          "warnings": []
+        },
+        "advanced": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 14,
+          "area_px2": 6886,
+          "signed_area_error_px2": 1,
+          "iou": 0.9998547778100494,
+          "precision": 0.9998547778100494,
+          "recall": 1.0,
+          "fit_max_px": 0.3514873884045489,
+          "threshold": 112.0,
+          "warnings": [],
+          "primitives": {
+            "arc": 1,
+            "line": 9,
+            "spline": 1
+          },
+          "bound_px": 0.4986202728795789
+        },
+        "advanced_minus_classic_px2": 2,
+        "changed_pixels": 2
+      },
+      {
+        "file": "Screenshot 2026-12-18 111730.png",
+        "name": "Emerald",
+        "variant": "native",
+        "reference_threshold": 203.0,
+        "classic": {
+          "failure": "Outlines overlap or touch. Change the threshold or tolerance."
+        },
+        "advanced": {
+          "loops": 20,
+          "holes": 19,
+          "nodes": 208,
+          "area_px2": 3116,
+          "signed_area_error_px2": 298,
+          "iou": 0.7900452488687782,
+          "precision": 0.8405006418485238,
+          "recall": 0.9293825408090844,
+          "fit_max_px": 0.4769955797615042,
+          "threshold": 213.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ],
+          "primitives": {
+            "arc": 48,
+            "line": 76,
+            "spline": 12
+          },
+          "bound_px": 0.49983421190967936
+        }
+      },
+      {
+        "file": "Screenshot 2026-12-18 111730.png",
+        "name": "Emerald",
+        "variant": "silhouette",
+        "reference_threshold": 0.0,
+        "classic": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 20,
+          "area_px2": 5653,
+          "signed_area_error_px2": -9,
+          "iou": 0.9980575666607805,
+          "precision": 0.9998231027772864,
+          "recall": 0.9982338396326387,
+          "fit_max_px": 0.4552535881250612,
+          "threshold": 97.0,
+          "warnings": []
+        },
+        "advanced": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 26,
+          "area_px2": 5656,
+          "signed_area_error_px2": -6,
+          "iou": 0.9961199294532628,
+          "precision": 0.9985855728429985,
+          "recall": 0.9975273754856941,
+          "fit_max_px": 0.44825766420061075,
+          "threshold": 97.0,
+          "warnings": [],
+          "primitives": {
+            "arc": 8,
+            "line": 7,
+            "spline": 1
+          },
+          "bound_px": 0.49940262587749995
+        },
+        "advanced_minus_classic_px2": 3,
+        "changed_pixels": 13
+      },
+      {
+        "file": "Screenshot 2026-12-18 111730.png",
+        "name": "Oval",
+        "variant": "native",
+        "reference_threshold": 198.0,
+        "classic": {
+          "loops": 34,
+          "holes": 33,
+          "nodes": 204,
+          "area_px2": 2012,
+          "signed_area_error_px2": 33,
+          "iou": 0.8816595945308816,
+          "precision": 0.9294234592445328,
+          "recall": 0.944921677614957,
+          "fit_max_px": 0.4944633891623439,
+          "threshold": 207.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ]
+        },
+        "advanced": {
+          "loops": 34,
+          "holes": 33,
+          "nodes": 224,
+          "area_px2": 2038,
+          "signed_area_error_px2": 59,
+          "iou": 0.9083135391923991,
+          "precision": 0.9381746810598626,
+          "recall": 0.966144517433047,
+          "fit_max_px": 0.4945354658372463,
+          "threshold": 207.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ],
+          "primitives": {
+            "spline": 23,
+            "line": 82,
+            "arc": 35,
+            "ellipse": 1
+          },
+          "bound_px": 0.49973433132223566
+        },
+        "advanced_minus_classic_px2": 26,
+        "changed_pixels": 146
+      },
+      {
+        "file": "Screenshot 2026-12-18 111730.png",
+        "name": "Oval",
+        "variant": "silhouette",
+        "reference_threshold": 0.0,
+        "classic": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 23,
+          "area_px2": 4165,
+          "signed_area_error_px2": -22,
+          "iou": 0.9937932680830747,
+          "precision": 0.9995198079231693,
+          "recall": 0.9942679722951995,
+          "fit_max_px": 0.4988653710229948,
+          "threshold": 109.0,
+          "warnings": []
+        },
+        "advanced": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 16,
+          "area_px2": 4189,
+          "signed_area_error_px2": 2,
+          "iou": 0.9909674352270026,
+          "precision": 0.9952255908331344,
+          "recall": 0.9957009792213996,
+          "fit_max_px": 0.462151239010925,
+          "threshold": 109.0,
+          "warnings": [],
+          "primitives": {
+            "arc": 6,
+            "spline": 1,
+            "line": 1
+          },
+          "bound_px": 0.4997589096962959
+        },
+        "advanced_minus_classic_px2": 24,
+        "changed_pixels": 46
+      },
+      {
+        "file": "Screenshot 2026-12-18 111730.png",
+        "name": "Marquise",
+        "variant": "native",
+        "reference_threshold": 198.0,
+        "classic": {
+          "loops": 27,
+          "holes": 26,
+          "nodes": 170,
+          "area_px2": 1753,
+          "signed_area_error_px2": 15,
+          "iou": 0.8860075634792004,
+          "precision": 0.9355390758699372,
+          "recall": 0.9436133486766398,
+          "fit_max_px": 0.4954838432429951,
+          "threshold": 207.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ]
+        },
+        "advanced": {
+          "loops": 27,
+          "holes": 26,
+          "nodes": 187,
+          "area_px2": 1786,
+          "signed_area_error_px2": 48,
+          "iou": 0.8875200856989823,
+          "precision": 0.9277715565509519,
+          "recall": 0.9533947065592635,
+          "fit_max_px": 0.49493262365560403,
+          "threshold": 207.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ],
+          "primitives": {
+            "arc": 51,
+            "spline": 9,
+            "line": 58
+          },
+          "bound_px": 0.4999860574098476
+        },
+        "advanced_minus_classic_px2": 33,
+        "changed_pixels": 123
+      },
+      {
+        "file": "Screenshot 2026-12-18 111730.png",
+        "name": "Marquise",
+        "variant": "silhouette",
+        "reference_threshold": 0.0,
+        "classic": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 24,
+          "area_px2": 3351,
+          "signed_area_error_px2": -11,
+          "iou": 0.9943553178847296,
+          "precision": 0.9988063264697106,
+          "recall": 0.9955383700178465,
+          "fit_max_px": 0.46118902403729745,
+          "threshold": 109.0,
+          "warnings": []
+        },
+        "advanced": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 19,
+          "area_px2": 3354,
+          "signed_area_error_px2": -8,
+          "iou": 0.9911058404980729,
+          "precision": 0.9967203339296362,
+          "recall": 0.9943486020226056,
+          "fit_max_px": 0.4630978392628481,
+          "threshold": 109.0,
+          "warnings": [],
+          "primitives": {
+            "arc": 7,
+            "line": 2,
+            "spline": 1
+          },
+          "bound_px": 0.49965883592178784
+        },
+        "advanced_minus_classic_px2": 3,
+        "changed_pixels": 35
+      },
+      {
+        "file": "Screenshot 2026-12-18 111730.png",
+        "name": "Pear",
+        "variant": "native",
+        "reference_threshold": 197.0,
+        "classic": {
+          "loops": 34,
+          "holes": 33,
+          "nodes": 204,
+          "area_px2": 1959,
+          "signed_area_error_px2": 38,
+          "iou": 0.8807561803199224,
+          "precision": 0.9275140377743747,
+          "recall": 0.9458615304528891,
+          "fit_max_px": 0.49772562815514604,
+          "threshold": 206.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ]
+        },
+        "advanced": {
+          "loops": 34,
+          "holes": 33,
+          "nodes": 229,
+          "area_px2": 1971,
+          "signed_area_error_px2": 50,
+          "iou": 0.8948393378773125,
+          "precision": 0.9325215626585489,
+          "recall": 0.956793336803748,
+          "fit_max_px": 0.4918511525476702,
+          "threshold": 206.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ],
+          "primitives": {
+            "line": 71,
+            "arc": 40,
+            "spline": 26
+          },
+          "bound_px": 0.4999184240717649
+        },
+        "advanced_minus_classic_px2": 12,
+        "changed_pixels": 152
+      },
+      {
+        "file": "Screenshot 2026-12-18 111730.png",
+        "name": "Pear",
+        "variant": "silhouette",
+        "reference_threshold": 0.0,
+        "classic": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 26,
+          "area_px2": 3964,
+          "signed_area_error_px2": -12,
+          "iou": 0.9954762503141493,
+          "precision": 0.9992431886982845,
+          "recall": 0.9962273641851107,
+          "fit_max_px": 0.4594108622195754,
+          "threshold": 109.0,
+          "warnings": []
+        },
+        "advanced": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 20,
+          "area_px2": 3979,
+          "signed_area_error_px2": 3,
+          "iou": 0.9912390488110138,
+          "precision": 0.9952249308871576,
+          "recall": 0.9959758551307847,
+          "fit_max_px": 0.4183489173765772,
+          "threshold": 109.0,
+          "warnings": [],
+          "primitives": {
+            "spline": 2,
+            "line": 2,
+            "arc": 6
+          },
+          "bound_px": 0.4973918042481578
+        },
+        "advanced_minus_classic_px2": 15,
+        "changed_pixels": 33
+      },
+      {
+        "file": "Screenshot 2026-12-18 111730.png",
+        "name": "Asscher",
+        "variant": "native",
+        "reference_threshold": 202.0,
+        "classic": {
+          "loops": 26,
+          "holes": 25,
+          "nodes": 180,
+          "area_px2": 2751,
+          "signed_area_error_px2": -54,
+          "iou": 0.921161825726141,
+          "precision": 0.9683751363140676,
+          "recall": 0.9497326203208556,
+          "fit_max_px": 0.49932900831476296,
+          "threshold": 209.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ]
+        },
+        "advanced": {
+          "loops": 26,
+          "holes": 25,
+          "nodes": 239,
+          "area_px2": 2808,
+          "signed_area_error_px2": 3,
+          "iou": 0.9442327675788015,
+          "precision": 0.9707977207977208,
+          "recall": 0.9718360071301247,
+          "fit_max_px": 0.4863034261454298,
+          "threshold": 209.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ],
+          "primitives": {
+            "line": 109,
+            "arc": 44,
+            "spline": 14
+          },
+          "bound_px": 0.499996757009152
+        },
+        "advanced_minus_classic_px2": 57,
+        "changed_pixels": 159
+      },
+      {
+        "file": "Screenshot 2026-12-18 111730.png",
+        "name": "Asscher",
+        "variant": "silhouette",
+        "reference_threshold": 0.0,
+        "classic": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 16,
+          "area_px2": 6542,
+          "signed_area_error_px2": -12,
+          "iou": 0.9972548421534239,
+          "precision": 0.9995414246407827,
+          "recall": 0.9977113213304852,
+          "fit_max_px": 0.47342416635223533,
+          "threshold": 110.0,
+          "warnings": []
+        },
+        "advanced": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 27,
+          "area_px2": 6544,
+          "signed_area_error_px2": -10,
+          "iou": 0.9963420210333791,
+          "precision": 0.9989303178484108,
+          "recall": 0.9974061641745499,
+          "fit_max_px": 0.4933457532623084,
+          "threshold": 110.0,
+          "warnings": [],
+          "primitives": {
+            "arc": 7,
+            "line": 10,
+            "spline": 1
+          },
+          "bound_px": 0.4995657353758636
+        },
+        "advanced_minus_classic_px2": 2,
+        "changed_pixels": 14
+      },
+      {
+        "file": "Screenshot 2026-12-18 111730.png",
+        "name": "Radiant",
+        "variant": "native",
+        "reference_threshold": 199.0,
+        "classic": {
+          "loops": 26,
+          "holes": 25,
+          "nodes": 178,
+          "area_px2": 2476,
+          "signed_area_error_px2": 48,
+          "iou": 0.9148770011714175,
+          "precision": 0.9462843295638126,
+          "recall": 0.96499176276771,
+          "fit_max_px": 0.48039229457001126,
+          "threshold": 208.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ]
+        },
+        "advanced": {
+          "loops": 26,
+          "holes": 25,
+          "nodes": 233,
+          "area_px2": 2578,
+          "signed_area_error_px2": 150,
+          "iou": 0.8869204673954014,
+          "precision": 0.9127230411171451,
+          "recall": 0.9691103789126854,
+          "fit_max_px": 0.48039233868272335,
+          "threshold": 208.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ],
+          "primitives": {
+            "spline": 26,
+            "line": 61,
+            "arc": 47
+          },
+          "bound_px": 0.49995414495115764
+        },
+        "advanced_minus_classic_px2": 102,
+        "changed_pixels": 212
+      },
+      {
+        "file": "Screenshot 2026-12-18 111730.png",
+        "name": "Radiant",
+        "variant": "silhouette",
+        "reference_threshold": 0.0,
+        "classic": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 16,
+          "area_px2": 6299,
+          "signed_area_error_px2": -15,
+          "iou": 0.9976243268926196,
+          "precision": 1.0,
+          "recall": 0.9976243268926196,
+          "fit_max_px": 0.4611386165430212,
+          "threshold": 97.0,
+          "warnings": []
+        },
+        "advanced": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 25,
+          "area_px2": 6308,
+          "signed_area_error_px2": -6,
+          "iou": 0.99778410889522,
+          "precision": 0.9993658845909955,
+          "recall": 0.9984162179284131,
+          "fit_max_px": 0.44818473000888226,
+          "threshold": 97.0,
+          "warnings": [],
+          "primitives": {
+            "line": 10,
+            "arc": 6,
+            "spline": 1
+          },
+          "bound_px": 0.49749274672895194
+        },
+        "advanced_minus_classic_px2": 9,
+        "changed_pixels": 13
+      },
+      {
+        "file": "Screenshot 2026-12-18 111730.png",
+        "name": "Heart",
+        "variant": "native",
+        "reference_threshold": 198.0,
+        "classic": {
+          "loops": 33,
+          "holes": 32,
+          "nodes": 201,
+          "area_px2": 2156,
+          "signed_area_error_px2": 22,
+          "iou": 0.8940397350993378,
+          "precision": 0.9392393320964749,
+          "recall": 0.9489222118088098,
+          "fit_max_px": 0.49924316336240193,
+          "threshold": 206.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ]
+        },
+        "advanced": {
+          "loops": 33,
+          "holes": 32,
+          "nodes": 205,
+          "area_px2": 2174,
+          "signed_area_error_px2": 40,
+          "iou": 0.8977973568281938,
+          "precision": 0.937442502299908,
+          "recall": 0.9550140581068416,
+          "fit_max_px": 0.48556945798341594,
+          "threshold": 206.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ],
+          "primitives": {
+            "line": 74,
+            "arc": 40,
+            "spline": 16,
+            "ellipse": 1
+          },
+          "bound_px": 0.4999071591582431
+        },
+        "advanced_minus_classic_px2": 18,
+        "changed_pixels": 130
+      },
+      {
+        "file": "Screenshot 2026-12-18 111730.png",
+        "name": "Heart",
+        "variant": "silhouette",
+        "reference_threshold": 0.0,
+        "classic": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 27,
+          "area_px2": 4367,
+          "signed_area_error_px2": -19,
+          "iou": 0.9938496583143508,
+          "precision": 0.9990840393863064,
+          "recall": 0.9947560419516643,
+          "fit_max_px": 0.4988364498099729,
+          "threshold": 109.0,
+          "warnings": []
+        },
+        "advanced": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 19,
+          "area_px2": 4388,
+          "signed_area_error_px2": 2,
+          "iou": 0.9900204127920164,
+          "precision": 0.9947584320875114,
+          "recall": 0.9952120383036935,
+          "fit_max_px": 0.4714051144006025,
+          "threshold": 109.0,
+          "warnings": [],
+          "primitives": {
+            "spline": 2,
+            "line": 1,
+            "arc": 6
+          },
+          "bound_px": 0.49872283745354234
+        },
+        "advanced_minus_classic_px2": 21,
+        "changed_pixels": 61
+      },
+      {
+        "file": "Screenshot 2026-12-18 111730.png",
+        "name": "Cushion",
+        "variant": "native",
+        "reference_threshold": 200.0,
+        "classic": {
+          "loops": 34,
+          "holes": 33,
+          "nodes": 209,
+          "area_px2": 2346,
+          "signed_area_error_px2": -43,
+          "iou": 0.8962755306367641,
+          "precision": 0.9539641943734015,
+          "recall": 0.9367936375052324,
+          "fit_max_px": 0.49777714480333096,
+          "threshold": 207.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ]
+        },
+        "advanced": {
+          "loops": 34,
+          "holes": 33,
+          "nodes": 242,
+          "area_px2": 2375,
+          "signed_area_error_px2": -14,
+          "iou": 0.9048380647740903,
+          "precision": 0.9528421052631579,
+          "recall": 0.9472582670573462,
+          "fit_max_px": 0.4978721916474938,
+          "threshold": 207.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ],
+          "primitives": {
+            "line": 77,
+            "arc": 48,
+            "spline": 23
+          },
+          "bound_px": 0.4999449588889206
+        },
+        "advanced_minus_classic_px2": 29,
+        "changed_pixels": 123
+      },
+      {
+        "file": "Screenshot 2026-12-18 111730.png",
+        "name": "Cushion",
+        "variant": "silhouette",
+        "reference_threshold": 0.0,
+        "classic": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 30,
+          "area_px2": 5515,
+          "signed_area_error_px2": -10,
+          "iou": 0.9956616052060737,
+          "precision": 0.998730734360834,
+          "recall": 0.9969230769230769,
+          "fit_max_px": 0.48749447933040047,
+          "threshold": 109.0,
+          "warnings": []
+        },
+        "advanced": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 23,
+          "area_px2": 5530,
+          "signed_area_error_px2": 5,
+          "iou": 0.9936880072137061,
+          "precision": 0.9963833634719711,
+          "recall": 0.9972850678733032,
+          "fit_max_px": 0.4801707529640702,
+          "threshold": 109.0,
+          "warnings": [],
+          "primitives": {
+            "arc": 9,
+            "line": 5
+          },
+          "bound_px": 0.4999053319520617
+        },
+        "advanced_minus_classic_px2": 15,
+        "changed_pixels": 41
+      },
+      {
+        "file": "Screenshot 2026-12-18 111730.png",
+        "name": "Baguette",
+        "variant": "native",
+        "reference_threshold": 203.0,
+        "classic": {
+          "loops": 6,
+          "holes": 5,
+          "nodes": 50,
+          "area_px2": 1400,
+          "signed_area_error_px2": 46,
+          "iou": 0.9312762973352033,
+          "precision": 0.9485714285714286,
+          "recall": 0.9807976366322009,
+          "fit_max_px": 0.4789759185468166,
+          "threshold": 215.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ]
+        },
+        "advanced": {
+          "loops": 6,
+          "holes": 5,
+          "nodes": 97,
+          "area_px2": 1390,
+          "signed_area_error_px2": 36,
+          "iou": 0.9242636746143057,
+          "precision": 0.9482014388489208,
+          "recall": 0.9734121122599705,
+          "fit_max_px": 0.4828042924070311,
+          "threshold": 215.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ],
+          "primitives": {
+            "line": 45,
+            "spline": 10,
+            "arc": 11
+          },
+          "bound_px": 0.49991226682409406
+        },
+        "advanced_minus_classic_px2": -10,
+        "changed_pixels": 38
+      },
+      {
+        "file": "Screenshot 2026-12-18 111730.png",
+        "name": "Baguette",
+        "variant": "silhouette",
+        "reference_threshold": 0.0,
+        "classic": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 6,
+          "area_px2": 5267,
+          "signed_area_error_px2": -2,
+          "iou": 0.9996204213323211,
+          "precision": 1.0,
+          "recall": 0.9996204213323211,
+          "fit_max_px": 0.273364766031591,
+          "threshold": 112.0,
+          "warnings": []
+        },
+        "advanced": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 8,
+          "area_px2": 5267,
+          "signed_area_error_px2": -2,
+          "iou": 0.9996204213323211,
+          "precision": 1.0,
+          "recall": 0.9996204213323211,
+          "fit_max_px": 0.43957811250662615,
+          "threshold": 112.0,
+          "warnings": [],
+          "primitives": {
+            "line": 6,
+            "arc": 1
+          },
+          "bound_px": 0.4989074751441847
+        },
+        "advanced_minus_classic_px2": 0,
+        "changed_pixels": 0
+      },
+      {
+        "file": "Screenshot 2026-12-18 111730.png",
+        "name": "Trillion",
+        "variant": "native",
+        "reference_threshold": 198.0,
+        "classic": {
+          "loops": 21,
+          "holes": 20,
+          "nodes": 149,
+          "area_px2": 2122,
+          "signed_area_error_px2": 22,
+          "iou": 0.8797862867319679,
+          "precision": 0.9311969839773798,
+          "recall": 0.940952380952381,
+          "fit_max_px": 0.49946956395332864,
+          "threshold": 206.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ]
+        },
+        "advanced": {
+          "loops": 21,
+          "holes": 20,
+          "nodes": 171,
+          "area_px2": 2136,
+          "signed_area_error_px2": 36,
+          "iou": 0.8835037794575367,
+          "precision": 0.9302434456928839,
+          "recall": 0.9461904761904761,
+          "fit_max_px": 0.4925697359800693,
+          "threshold": 206.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ],
+          "primitives": {
+            "spline": 16,
+            "arc": 44,
+            "line": 35
+          },
+          "bound_px": 0.499960737580068
+        },
+        "advanced_minus_classic_px2": 14,
+        "changed_pixels": 164
+      },
+      {
+        "file": "Screenshot 2026-12-18 111730.png",
+        "name": "Trillion",
+        "variant": "silhouette",
+        "reference_threshold": 0.0,
+        "classic": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 22,
+          "area_px2": 4792,
+          "signed_area_error_px2": -5,
+          "iou": 0.9935550935550935,
+          "precision": 0.9972871452420701,
+          "recall": 0.9962476547842402,
+          "fit_max_px": 0.497182790367627,
+          "threshold": 110.0,
+          "warnings": []
+        },
+        "advanced": {
+          "loops": 1,
+          "holes": 0,
+          "nodes": 25,
+          "area_px2": 4794,
+          "signed_area_error_px2": -3,
+          "iou": 0.9935564331739763,
+          "precision": 0.9970796829370046,
+          "recall": 0.9964561184073379,
+          "fit_max_px": 0.45357318529092616,
+          "threshold": 110.0,
+          "warnings": [],
+          "primitives": {
+            "spline": 3,
+            "arc": 5,
+            "line": 6
+          },
+          "bound_px": 0.49905222015096895
+        },
+        "advanced_minus_classic_px2": 2,
+        "changed_pixels": 44
+      },
+      {
+        "file": "team shared .png",
+        "name": "Fine pendant",
+        "variant": "native",
+        "reference_threshold": 136.0,
+        "classic": {
+          "failure": "Outlines overlap or touch. Change the threshold or tolerance."
+        },
+        "advanced": {
+          "failure": "Outlines overlap or touch. Change the threshold or tolerance."
+        }
+      },
+      {
+        "file": "team shared .png",
+        "name": "Fine pendant",
+        "variant": "padded 3x",
+        "reference_threshold": 136.0,
+        "classic": {
+          "loops": 307,
+          "holes": 14,
+          "nodes": 5656,
+          "area_px2": 9190,
+          "signed_area_error_px2": -1079,
+          "iou": 0.7868686868686868,
+          "precision": 0.9324265505984766,
+          "recall": 0.8344532086863375,
+          "fit_max_px": 0.49966336694790275,
+          "threshold": 143.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ]
+        },
+        "advanced": {
+          "loops": 307,
+          "holes": 14,
+          "nodes": 5846,
+          "area_px2": 9102,
+          "signed_area_error_px2": -1167,
+          "iou": 0.7922834937083642,
+          "precision": 0.9407822456602944,
+          "recall": 0.8338689258934657,
+          "fit_max_px": 0.4995598471664006,
+          "threshold": 143.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ],
+          "primitives": {
+            "spline": 615,
+            "line": 1254,
+            "arc": 1366,
+            "circle": 3,
+            "ellipse": 4
+          },
+          "bound_px": 0.4999989951614159
+        },
+        "advanced_minus_classic_px2": -88,
+        "changed_pixels": 908
+      },
+      {
+        "file": "gateway_c03609a31b2049efa3c0c1e9e0dc4c77.thumb.jpg",
+        "name": "Bold pendant",
+        "variant": "native",
+        "reference_threshold": 149.0,
+        "classic": {
+          "failure": "Foreground touches the frame. Add a clear margin or change polarity."
+        },
+        "advanced": {
+          "failure": "Foreground touches the frame. Add a clear margin or change polarity."
+        }
+      },
+      {
+        "file": "gateway_c03609a31b2049efa3c0c1e9e0dc4c77.thumb.jpg",
+        "name": "Bold pendant",
+        "variant": "padded 3x",
+        "reference_threshold": 149.0,
+        "classic": {
+          "loops": 195,
+          "holes": 177,
+          "nodes": 4288,
+          "area_px2": 20018,
+          "signed_area_error_px2": 1563,
+          "iou": 0.9205770766773163,
+          "precision": 0.92122090118893,
+          "recall": 0.9992413979951232,
+          "fit_max_px": 0.49936887502822636,
+          "threshold": 112.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ]
+        },
+        "advanced": {
+          "loops": 195,
+          "holes": 177,
+          "nodes": 4145,
+          "area_px2": 19634,
+          "signed_area_error_px2": 1179,
+          "iou": 0.9381742316303684,
+          "precision": 0.9390343282061729,
+          "recall": 0.9990246545651585,
+          "fit_max_px": 0.4994794963475472,
+          "threshold": 112.0,
+          "warnings": [
+            "Weak or ambiguous edges detected. Review before export."
+          ],
+          "primitives": {
+            "line": 758,
+            "spline": 224,
+            "arc": 1352,
+            "circle": 8,
+            "ellipse": 1
+          },
+          "bound_px": 0.49999869230206734
+        },
+        "advanced_minus_classic_px2": -384,
+        "changed_pixels": 1050
+      }
+    ]
+  },
+  "heldout": {
+    "weights_3_6_12": {
+      "classic": {
+        "valid": true,
+        "sha256": "24b88a3d03fc1bff619b111c493f245b6bf9ccd29e731a7aac7b3c1259647648",
+        "expected_outer": 3,
+        "expected_holes": 3,
+        "loops": 6,
+        "holes": 3,
+        "nodes": 6,
+        "fit_max_px": 0.15688641067927023,
+        "iou": 0.9957127545551983
+      },
+      "advanced": {
+        "valid": true,
+        "sha256": "24b88a3d03fc1bff619b111c493f245b6bf9ccd29e731a7aac7b3c1259647648",
+        "expected_outer": 3,
+        "expected_holes": 3,
+        "loops": 6,
+        "holes": 3,
+        "nodes": 6,
+        "fit_max_px": 0.15688641067927023,
+        "iou": 0.9957127545551983
+      }
+    },
+    "pierced": {
+      "classic": {
+        "valid": true,
+        "sha256": "922fcea252837db9ce169d45ad86100fb2110d022246235940acbb0d121c317f",
+        "expected_outer": 1,
+        "expected_holes": 7,
+        "loops": 8,
+        "holes": 7,
+        "nodes": 153,
+        "fit_max_px": 0.46564043341110084,
+        "iou": 0.986529826812059
+      },
+      "advanced": {
+        "valid": true,
+        "sha256": "922fcea252837db9ce169d45ad86100fb2110d022246235940acbb0d121c317f",
+        "expected_outer": 1,
+        "expected_holes": 7,
+        "loops": 8,
+        "holes": 7,
+        "nodes": 55,
+        "fit_max_px": 0.4557350230714888,
+        "iou": 0.9881124497991968
+      }
+    },
+    "touching": {
+      "classic": {
+        "valid": false,
+        "sha256": "448f6f8c67c3ed552ef0bb64dc8589f2f9959aceb011191362a60766c158055a",
+        "expected_outer": 1,
+        "expected_holes": 0,
+        "failure": "Foreground touches the frame. Add a clear margin or change polarity."
+      },
+      "advanced": {
+        "valid": false,
+        "sha256": "448f6f8c67c3ed552ef0bb64dc8589f2f9959aceb011191362a60766c158055a",
+        "expected_outer": 1,
+        "expected_holes": 0,
+        "failure": "Foreground touches the frame. Add a clear margin or change polarity."
+      }
+    },
+    "low_contrast": {
+      "classic": {
+        "valid": true,
+        "sha256": "0dab6a0b0058c12ba6d590ae788875e5ac47bca88f8e4bed17984805028c76bd",
+        "expected_outer": 1,
+        "expected_holes": 7,
+        "loops": 8,
+        "holes": 7,
+        "nodes": 147,
+        "fit_max_px": 0.499926517296553,
+        "iou": 0.9835279066048297
+      },
+      "advanced": {
+        "valid": true,
+        "sha256": "0dab6a0b0058c12ba6d590ae788875e5ac47bca88f8e4bed17984805028c76bd",
+        "expected_outer": 1,
+        "expected_holes": 7,
+        "loops": 8,
+        "holes": 7,
+        "nodes": 57,
+        "fit_max_px": 0.4454227521345886,
+        "iou": 0.9890622486729934
+      }
+    },
+    "inverted": {
+      "classic": {
+        "valid": true,
+        "sha256": "cd4a775b017c005b9f5c589df98684584eb0fa1629f623968c9fef19f6900cd5",
+        "expected_outer": 1,
+        "expected_holes": 7,
+        "loops": 8,
+        "holes": 7,
+        "nodes": 153,
+        "fit_max_px": 0.46569698155442596,
+        "iou": 0.986213529977557
+      },
+      "advanced": {
+        "valid": true,
+        "sha256": "cd4a775b017c005b9f5c589df98684584eb0fa1629f623968c9fef19f6900cd5",
+        "expected_outer": 1,
+        "expected_holes": 7,
+        "loops": 8,
+        "holes": 7,
+        "nodes": 55,
+        "fit_max_px": 0.45624096971033895,
+        "iou": 0.9881124497991968
+      }
+    },
+    "rotated": {
+      "classic": {
+        "valid": true,
+        "sha256": "f85340c891cad97082c700831c4030c4fb8b966a7edabe7fcb8a8d3a675170a8",
+        "expected_outer": 1,
+        "expected_holes": 7,
+        "loops": 8,
+        "holes": 7,
+        "nodes": 147,
+        "fit_max_px": 0.4973664333623445,
+        "iou": 0.9827227643577028
+      },
+      "advanced": {
+        "valid": true,
+        "sha256": "f85340c891cad97082c700831c4030c4fb8b966a7edabe7fcb8a8d3a675170a8",
+        "expected_outer": 1,
+        "expected_holes": 7,
+        "loops": 8,
+        "holes": 7,
+        "nodes": 64,
+        "fit_max_px": 0.2536149535482002,
+        "iou": 0.9907228138109068
+      }
+    },
+    "noisy": {
+      "classic": {
+        "valid": true,
+        "sha256": "50959d5f732e804671a514532be43849cb5a17536fafa65996b330615efda4ee",
+        "expected_outer": 1,
+        "expected_holes": 7,
+        "loops": 8,
+        "holes": 7,
+        "nodes": 147,
+        "fit_max_px": 0.49754599332840643,
+        "iou": 0.98510927868065
+      },
+      "advanced": {
+        "valid": true,
+        "sha256": "50959d5f732e804671a514532be43849cb5a17536fafa65996b330615efda4ee",
+        "expected_outer": 1,
+        "expected_holes": 7,
+        "loops": 8,
+        "holes": 7,
+        "nodes": 55,
+        "fit_max_px": 0.4643295158920749,
+        "iou": 0.9885888781742205
+      }
+    },
+    "thin_1": {
+      "classic": {
+        "valid": true,
+        "sha256": "ff03c68999b8a976516a6cd43ff9f0fc47603559dff3261ee43bc235ffd18854",
+        "expected_outer": 1,
+        "expected_holes": 1,
+        "loops": 2,
+        "holes": 1,
+        "nodes": 2,
+        "fit_max_px": 0.1759229305336092,
+        "iou": 0.5247524752475248
+      },
+      "advanced": {
+        "valid": true,
+        "sha256": "ff03c68999b8a976516a6cd43ff9f0fc47603559dff3261ee43bc235ffd18854",
+        "expected_outer": 1,
+        "expected_holes": 1,
+        "loops": 2,
+        "holes": 1,
+        "nodes": 2,
+        "fit_max_px": 0.1759229305336092,
+        "iou": 0.5247524752475248
+      }
+    }
+  }
+}
