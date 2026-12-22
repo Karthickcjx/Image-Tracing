@@ -50,18 +50,19 @@ def audit(result,prepared):
             fraction = line.intersection(poly.boundary.buffer(2*pitch)).length/line.length
             record.update(perimeter_fraction=fraction,outside_mm=line.difference(poly).length)
             if fraction>=.90:
-                record.update(cause="duplicate perimeter",action="suppress",
-                              evidence="At least 90% within two source pixels of the measured closed edge")
-                continue
-            if not poly.covers(line):
-                line = line.intersection(poly)
-                if line.geom_type!="LineString" or line.length<2*pitch:
-                    record.update(cause="other",action="review only",review=True,
-                                  evidence="Insufficient continuous interior support")
-                    continue
-                record["action"] = "clip to owner"
-            record.update(cause="facet candidate",review=line.length<=1.5*width,
-                          evidence="Fine medial branch in a connected stone network")
+                record.update(cause="possible duplicate perimeter",action="retain for review",
+                              evidence="Perimeter proximity cannot distinguish a separate facet from a shared edge",
+                              review=True)
+            else:
+                if not poly.covers(line):
+                    line = line.intersection(poly)
+                    if line.geom_type!="LineString" or line.length<2*pitch:
+                        record.update(cause="other",action="review only",review=True,
+                                      evidence="Insufficient continuous interior support")
+                        continue
+                    record["action"] = "clip to owner"
+                record.update(cause="facet candidate",review=line.length<=1.5*width,
+                              evidence="Fine medial branch in a connected stone network")
         chains.append(dict(points=list(map(list,line.coords)),part_id=owner,closed=False,
                            layer=e["layer"],sources=[i],joins_mm=[]))
     while True:

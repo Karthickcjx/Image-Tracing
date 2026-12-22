@@ -195,6 +195,7 @@ def segment(image,pitch,gap_mm=0.,min_area=.01,polarity="auto",threshold=None,st
     prepared = preprocess(image,pitch,min_area_mm2=min_area,polarity=polarity,threshold=threshold,
                           max_upscale=1)
     parts,report,skeleton = candidates(prepared,gap_mm,min_area)
+    report.update(min_area=min_area,threshold=threshold,polarity=polarity)
     if stage==1:
         parts = [p for p in parts if not p.descriptors["body"]]
     result = PartSet(parts,[],[],[],report)

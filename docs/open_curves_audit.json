@@ -4,22 +4,28 @@
   "closed_after": 152,
   "changed_closed": [],
   "open_before": 54,
-  "open_after": 28,
+  "open_after": 34,
   "original_causes": {
-    "duplicate perimeter": 6,
+    "possible duplicate perimeter": 6,
     "facet candidate": 48
   },
   "remaining_causes": {
-    "facet candidate": 28
+    "facet candidate": 34
   },
   "review_outputs": [
     1,
     2,
     3,
-    5,
+    4,
     6,
-    12,
-    16
+    7,
+    13,
+    17,
+    21,
+    25,
+    26,
+    31,
+    32
   ],
   "sources": [
     {
@@ -36,11 +42,13 @@
         ]
       ],
       "length_mm": 0.36124783736376986,
-      "action": "suppress",
+      "action": "retain for review",
       "perimeter_fraction": 1.0,
       "outside_mm": 0.0017527352744050565,
-      "cause": "duplicate perimeter",
-      "evidence": "At least 90% within two source pixels of the measured closed edge"
+      "cause": "possible duplicate perimeter",
+      "evidence": "Perimeter proximity cannot distinguish a separate facet from a shared edge",
+      "review": true,
+      "output": 1
     },
     {
       "id": 2,
@@ -66,7 +74,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 1,
+      "output": 2,
       "joined": "Aligned continuation on measured ink"
     },
     {
@@ -97,7 +105,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 1,
+      "output": 2,
       "joined": "Aligned continuation on measured ink"
     },
     {
@@ -120,7 +128,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 2,
+      "output": 3,
       "joined": "Aligned continuation on measured ink"
     },
     {
@@ -151,7 +159,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 2,
+      "output": 3,
       "joined": "Aligned continuation on measured ink"
     },
     {
@@ -178,7 +186,7 @@
       "cause": "facet candidate",
       "review": true,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 3
+      "output": 4
     },
     {
       "id": 7,
@@ -204,7 +212,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 4,
+      "output": 5,
       "joined": "Aligned continuation on measured ink"
     },
     {
@@ -227,7 +235,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 5,
+      "output": 6,
       "joined": "Aligned continuation on measured ink"
     },
     {
@@ -250,7 +258,7 @@
       "cause": "facet candidate",
       "review": true,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 6
+      "output": 7
     },
     {
       "id": 10,
@@ -280,7 +288,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 7
+      "output": 8
     },
     {
       "id": 11,
@@ -310,7 +318,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 8,
+      "output": 9,
       "joined": "Aligned continuation on measured ink"
     },
     {
@@ -345,7 +353,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 4,
+      "output": 5,
       "joined": "Aligned continuation on measured ink"
     },
     {
@@ -368,7 +376,7 @@
       "cause": "facet candidate",
       "review": true,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 5,
+      "output": 6,
       "joined": "Aligned continuation on measured ink"
     },
     {
@@ -399,7 +407,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 5,
+      "output": 6,
       "joined": "Aligned continuation on measured ink"
     },
     {
@@ -430,7 +438,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 5,
+      "output": 6,
       "joined": "Aligned continuation on measured ink"
     },
     {
@@ -457,7 +465,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 9
+      "output": 10
     },
     {
       "id": 17,
@@ -483,7 +491,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 10
+      "output": 11
     },
     {
       "id": 18,
@@ -513,7 +521,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 11
+      "output": 12
     },
     {
       "id": 19,
@@ -535,7 +543,7 @@
       "cause": "facet candidate",
       "review": true,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 2,
+      "output": 3,
       "joined": "Aligned continuation on measured ink"
     },
     {
@@ -566,7 +574,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 2,
+      "output": 3,
       "joined": "Aligned continuation on measured ink"
     },
     {
@@ -589,7 +597,7 @@
       "cause": "facet candidate",
       "review": true,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 12
+      "output": 13
     },
     {
       "id": 22,
@@ -619,7 +627,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 13
+      "output": 14
     },
     {
       "id": 23,
@@ -641,7 +649,7 @@
       "cause": "facet candidate",
       "review": true,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 1,
+      "output": 2,
       "joined": "Aligned continuation on measured ink"
     },
     {
@@ -668,7 +676,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 14,
+      "output": 15,
       "joined": "Aligned continuation on measured ink"
     },
     {
@@ -703,7 +711,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 15,
+      "output": 16,
       "joined": "Aligned continuation on measured ink"
     },
     {
@@ -734,7 +742,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 16,
+      "output": 17,
       "joined": "Aligned continuation on measured ink"
     },
     {
@@ -761,7 +769,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 16,
+      "output": 17,
       "joined": "Aligned continuation on measured ink"
     },
     {
@@ -792,7 +800,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 4,
+      "output": 5,
       "joined": "Aligned continuation on measured ink"
     },
     {
@@ -815,7 +823,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 17
+      "output": 18
     },
     {
       "id": 30,
@@ -841,7 +849,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 8,
+      "output": 9,
       "joined": "Aligned continuation on measured ink"
     },
     {
@@ -864,7 +872,7 @@
       "cause": "facet candidate",
       "review": true,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 16,
+      "output": 17,
       "joined": "Aligned continuation on measured ink"
     },
     {
@@ -891,7 +899,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 8,
+      "output": 9,
       "joined": "Aligned continuation on measured ink"
     },
     {
@@ -922,7 +930,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 18,
+      "output": 19,
       "joined": "Aligned continuation on measured ink"
     },
     {
@@ -945,7 +953,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 19
+      "output": 20
     },
     {
       "id": 35,
@@ -975,7 +983,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 18,
+      "output": 19,
       "joined": "Aligned continuation on measured ink"
     },
     {
@@ -998,7 +1006,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 8,
+      "output": 9,
       "joined": "Aligned continuation on measured ink"
     },
     {
@@ -1021,7 +1029,7 @@
       "cause": "facet candidate",
       "review": true,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 16,
+      "output": 17,
       "joined": "Aligned continuation on measured ink"
     },
     {
@@ -1044,7 +1052,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 16,
+      "output": 17,
       "joined": "Aligned continuation on measured ink"
     },
     {
@@ -1071,7 +1079,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 14,
+      "output": 15,
       "joined": "Aligned continuation on measured ink"
     },
     {
@@ -1098,7 +1106,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 15,
+      "output": 16,
       "joined": "Aligned continuation on measured ink"
     },
     {
@@ -1115,11 +1123,13 @@
         ]
       ],
       "length_mm": 0.31890437438204156,
-      "action": "suppress",
+      "action": "retain for review",
       "perimeter_fraction": 1.0,
       "outside_mm": 0.31890437438204156,
-      "cause": "duplicate perimeter",
-      "evidence": "At least 90% within two source pixels of the measured closed edge"
+      "cause": "possible duplicate perimeter",
+      "evidence": "Perimeter proximity cannot distinguish a separate facet from a shared edge",
+      "review": true,
+      "output": 21
     },
     {
       "id": 42,
@@ -1145,7 +1155,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 20
+      "output": 22
     },
     {
       "id": 43,
@@ -1175,7 +1185,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 21
+      "output": 23
     },
     {
       "id": 44,
@@ -1201,7 +1211,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 22
+      "output": 24
     },
     {
       "id": 45,
@@ -1217,11 +1227,13 @@
         ]
       ],
       "length_mm": 0.21633307652783967,
-      "action": "suppress",
+      "action": "retain for review",
       "perimeter_fraction": 1.0,
       "outside_mm": 0.08051514658244358,
-      "cause": "duplicate perimeter",
-      "evidence": "At least 90% within two source pixels of the measured closed edge"
+      "cause": "possible duplicate perimeter",
+      "evidence": "Perimeter proximity cannot distinguish a separate facet from a shared edge",
+      "review": true,
+      "output": 25
     },
     {
       "id": 46,
@@ -1245,11 +1257,13 @@
         ]
       ],
       "length_mm": 1.6193265407812736,
-      "action": "suppress",
+      "action": "retain for review",
       "perimeter_fraction": 1.0,
       "outside_mm": 1.3902547485721926,
-      "cause": "duplicate perimeter",
-      "evidence": "At least 90% within two source pixels of the measured closed edge"
+      "cause": "possible duplicate perimeter",
+      "evidence": "Perimeter proximity cannot distinguish a separate facet from a shared edge",
+      "review": true,
+      "output": 26
     },
     {
       "id": 47,
@@ -1271,7 +1285,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 23
+      "output": 27
     },
     {
       "id": 48,
@@ -1293,7 +1307,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 24
+      "output": 28
     },
     {
       "id": 49,
@@ -1327,7 +1341,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 25
+      "output": 29
     },
     {
       "id": 50,
@@ -1353,7 +1367,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 26
+      "output": 30
     },
     {
       "id": 51,
@@ -1377,11 +1391,13 @@
         ]
       ],
       "length_mm": 1.5957229332886642,
-      "action": "suppress",
+      "action": "retain for review",
       "perimeter_fraction": 1.0,
       "outside_mm": 1.4253078314406005,
-      "cause": "duplicate perimeter",
-      "evidence": "At least 90% within two source pixels of the measured closed edge"
+      "cause": "possible duplicate perimeter",
+      "evidence": "Perimeter proximity cannot distinguish a separate facet from a shared edge",
+      "review": true,
+      "output": 31
     },
     {
       "id": 52,
@@ -1397,11 +1413,13 @@
         ]
       ],
       "length_mm": 0.5108815909777914,
-      "action": "suppress",
+      "action": "retain for review",
       "perimeter_fraction": 1.0,
       "outside_mm": 0.31660504107807697,
-      "cause": "duplicate perimeter",
-      "evidence": "At least 90% within two source pixels of the measured closed edge"
+      "cause": "possible duplicate perimeter",
+      "evidence": "Perimeter proximity cannot distinguish a separate facet from a shared edge",
+      "review": true,
+      "output": 32
     },
     {
       "id": 53,
@@ -1423,7 +1441,7 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 27
+      "output": 33
     },
     {
       "id": 54,
@@ -1453,10 +1471,47 @@
       "cause": "facet candidate",
       "review": false,
       "evidence": "Fine medial branch in a connected stone network",
-      "output": 28
+      "output": 34
     }
   ],
   "outputs": [
+    {
+      "points": [
+        [
+          19.154999999999998,
+          26.805
+        ],
+        [
+          19.395,
+          27.075
+        ]
+      ],
+      "part_id": 168,
+      "closed": false,
+      "layer": "facets",
+      "sources": [
+        1
+      ],
+      "joins_mm": [],
+      "segments": [
+        {
+          "type": "line",
+          "points": [
+            [
+              19.154999999999998,
+              26.805
+            ],
+            [
+              19.395,
+              27.075
+            ]
+          ]
+        }
+      ],
+      "review": true,
+      "output_id": 1,
+      "cause": "other (ambiguous facet)"
+    },
     {
       "points": [
         [
@@ -1580,7 +1635,9 @@
           ]
         }
       ],
-      "review": true
+      "review": true,
+      "output_id": 2,
+      "cause": "other (ambiguous facet)"
     },
     {
       "points": [
@@ -1758,7 +1815,9 @@
           ]
         }
       ],
-      "review": true
+      "review": true,
+      "output_id": 3,
+      "cause": "other (ambiguous facet)"
     },
     {
       "points": [
@@ -1810,7 +1869,9 @@
           ]
         }
       ],
-      "review": true
+      "review": true,
+      "output_id": 4,
+      "cause": "other (ambiguous facet)"
     },
     {
       "points": [
@@ -2020,7 +2081,9 @@
           ]
         }
       ],
-      "review": false
+      "review": false,
+      "output_id": 5,
+      "cause": "gem facet candidate"
     },
     {
       "points": [
@@ -2198,7 +2261,9 @@
           ]
         }
       ],
-      "review": true
+      "review": true,
+      "output_id": 6,
+      "cause": "other (ambiguous facet)"
     },
     {
       "points": [
@@ -2233,7 +2298,9 @@
           ]
         }
       ],
-      "review": true
+      "review": true,
+      "output_id": 7,
+      "cause": "other (ambiguous facet)"
     },
     {
       "points": [
@@ -2302,7 +2369,9 @@
           ]
         }
       ],
-      "review": false
+      "review": false,
+      "output_id": 8,
+      "cause": "gem facet candidate"
     },
     {
       "points": [
@@ -2514,7 +2583,9 @@
           ]
         }
       ],
-      "review": false
+      "review": false,
+      "output_id": 9,
+      "cause": "gem facet candidate"
     },
     {
       "points": [
@@ -2566,7 +2637,9 @@
           ]
         }
       ],
-      "review": false
+      "review": false,
+      "output_id": 10,
+      "cause": "gem facet candidate"
     },
     {
       "points": [
@@ -2618,7 +2691,9 @@
           ]
         }
       ],
-      "review": false
+      "review": false,
+      "output_id": 11,
+      "cause": "gem facet candidate"
     },
     {
       "points": [
@@ -2687,7 +2762,9 @@
           ]
         }
       ],
-      "review": false
+      "review": false,
+      "output_id": 12,
+      "cause": "gem facet candidate"
     },
     {
       "points": [
@@ -2722,7 +2799,9 @@
           ]
         }
       ],
-      "review": true
+      "review": true,
+      "output_id": 13,
+      "cause": "other (ambiguous facet)"
     },
     {
       "points": [
@@ -2791,7 +2870,9 @@
           ]
         }
       ],
-      "review": false
+      "review": false,
+      "output_id": 14,
+      "cause": "gem facet candidate"
     },
     {
       "points": [
@@ -2897,7 +2978,9 @@
           ]
         }
       ],
-      "review": false
+      "review": false,
+      "output_id": 15,
+      "cause": "gem facet candidate"
     },
     {
       "points": [
@@ -3037,7 +3120,9 @@
           ]
         }
       ],
-      "review": false
+      "review": false,
+      "output_id": 16,
+      "cause": "gem facet candidate"
     },
     {
       "points": [
@@ -3200,7 +3285,9 @@
           ]
         }
       ],
-      "review": true
+      "review": true,
+      "output_id": 17,
+      "cause": "other (ambiguous facet)"
     },
     {
       "points": [
@@ -3235,7 +3322,9 @@
           ]
         }
       ],
-      "review": false
+      "review": false,
+      "output_id": 18,
+      "cause": "gem facet candidate"
     },
     {
       "points": [
@@ -3375,7 +3464,9 @@
           ]
         }
       ],
-      "review": false
+      "review": false,
+      "output_id": 19,
+      "cause": "gem facet candidate"
     },
     {
       "points": [
@@ -3410,7 +3501,46 @@
           ]
         }
       ],
-      "review": false
+      "review": false,
+      "output_id": 20,
+      "cause": "gem facet candidate"
+    },
+    {
+      "points": [
+        [
+          20.835,
+          26.834999999999997
+        ],
+        [
+          20.625,
+          27.075
+        ]
+      ],
+      "part_id": 168,
+      "closed": false,
+      "layer": "facets",
+      "sources": [
+        41
+      ],
+      "joins_mm": [],
+      "segments": [
+        {
+          "type": "line",
+          "points": [
+            [
+              20.835,
+              26.834999999999997
+            ],
+            [
+              20.625,
+              27.075
+            ]
+          ]
+        }
+      ],
+      "review": true,
+      "output_id": 21,
+      "cause": "other (ambiguous facet)"
     },
     {
       "points": [
@@ -3462,7 +3592,9 @@
           ]
         }
       ],
-      "review": false
+      "review": false,
+      "output_id": 22,
+      "cause": "gem facet candidate"
     },
     {
       "points": [
@@ -3531,7 +3663,9 @@
           ]
         }
       ],
-      "review": false
+      "review": false,
+      "output_id": 23,
+      "cause": "gem facet candidate"
     },
     {
       "points": [
@@ -3583,7 +3717,117 @@
           ]
         }
       ],
-      "review": false
+      "review": false,
+      "output_id": 24,
+      "cause": "gem facet candidate"
+    },
+    {
+      "points": [
+        [
+          17.294999999999998,
+          61.245
+        ],
+        [
+          17.415,
+          61.425
+        ]
+      ],
+      "part_id": 84,
+      "closed": false,
+      "layer": "facets",
+      "sources": [
+        45
+      ],
+      "joins_mm": [],
+      "segments": [
+        {
+          "type": "line",
+          "points": [
+            [
+              17.294999999999998,
+              61.245
+            ],
+            [
+              17.415,
+              61.425
+            ]
+          ]
+        }
+      ],
+      "review": true,
+      "output_id": 25,
+      "cause": "other (ambiguous facet)"
+    },
+    {
+      "points": [
+        [
+          17.294999999999998,
+          61.245
+        ],
+        [
+          16.724999999999998,
+          61.574999999999996
+        ],
+        [
+          16.185,
+          61.995
+        ],
+        [
+          15.915,
+          62.055
+        ]
+      ],
+      "part_id": 84,
+      "closed": false,
+      "layer": "facets",
+      "sources": [
+        46
+      ],
+      "joins_mm": [],
+      "segments": [
+        {
+          "type": "line",
+          "points": [
+            [
+              17.294999999999998,
+              61.245
+            ],
+            [
+              16.724999999999998,
+              61.574999999999996
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              16.724999999999998,
+              61.574999999999996
+            ],
+            [
+              16.185,
+              61.995
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              16.185,
+              61.995
+            ],
+            [
+              15.915,
+              62.055
+            ]
+          ]
+        }
+      ],
+      "review": true,
+      "output_id": 26,
+      "cause": "other (ambiguous facet)"
     },
     {
       "points": [
@@ -3618,7 +3862,9 @@
           ]
         }
       ],
-      "review": false
+      "review": false,
+      "output_id": 27,
+      "cause": "gem facet candidate"
     },
     {
       "points": [
@@ -3653,7 +3899,9 @@
           ]
         }
       ],
-      "review": false
+      "review": false,
+      "output_id": 28,
+      "cause": "gem facet candidate"
     },
     {
       "points": [
@@ -3739,7 +3987,9 @@
           ]
         }
       ],
-      "review": false
+      "review": false,
+      "output_id": 29,
+      "cause": "gem facet candidate"
     },
     {
       "points": [
@@ -3791,7 +4041,117 @@
           ]
         }
       ],
-      "review": false
+      "review": false,
+      "output_id": 30,
+      "cause": "gem facet candidate"
+    },
+    {
+      "points": [
+        [
+          22.724999999999998,
+          61.245
+        ],
+        [
+          22.965,
+          61.335
+        ],
+        [
+          23.835,
+          61.995
+        ],
+        [
+          24.075,
+          62.055
+        ]
+      ],
+      "part_id": 84,
+      "closed": false,
+      "layer": "facets",
+      "sources": [
+        51
+      ],
+      "joins_mm": [],
+      "segments": [
+        {
+          "type": "line",
+          "points": [
+            [
+              22.724999999999998,
+              61.245
+            ],
+            [
+              22.965,
+              61.335
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              22.965,
+              61.335
+            ],
+            [
+              23.835,
+              61.995
+            ]
+          ]
+        },
+        {
+          "type": "line",
+          "points": [
+            [
+              23.835,
+              61.995
+            ],
+            [
+              24.075,
+              62.055
+            ]
+          ]
+        }
+      ],
+      "review": true,
+      "output_id": 31,
+      "cause": "other (ambiguous facet)"
+    },
+    {
+      "points": [
+        [
+          22.724999999999998,
+          61.245
+        ],
+        [
+          22.395,
+          61.635
+        ]
+      ],
+      "part_id": 84,
+      "closed": false,
+      "layer": "facets",
+      "sources": [
+        52
+      ],
+      "joins_mm": [],
+      "segments": [
+        {
+          "type": "line",
+          "points": [
+            [
+              22.724999999999998,
+              61.245
+            ],
+            [
+              22.395,
+              61.635
+            ]
+          ]
+        }
+      ],
+      "review": true,
+      "output_id": 32,
+      "cause": "other (ambiguous facet)"
     },
     {
       "points": [
@@ -3826,7 +4186,9 @@
           ]
         }
       ],
-      "review": false
+      "review": false,
+      "output_id": 33,
+      "cause": "gem facet candidate"
     },
     {
       "points": [
@@ -3895,7 +4257,111 @@
           ]
         }
       ],
-      "review": false
+      "review": false,
+      "output_id": 34,
+      "cause": "gem facet candidate"
+    }
+  ],
+  "reductions": [
+    {
+      "source": 3,
+      "output": 2,
+      "reason": "Joined aligned branches on measured ink"
+    },
+    {
+      "source": 23,
+      "output": 2,
+      "reason": "Joined aligned branches on measured ink"
+    },
+    {
+      "source": 19,
+      "output": 3,
+      "reason": "Joined aligned branches on measured ink"
+    },
+    {
+      "source": 20,
+      "output": 3,
+      "reason": "Joined aligned branches on measured ink"
+    },
+    {
+      "source": 5,
+      "output": 3,
+      "reason": "Joined aligned branches on measured ink"
+    },
+    {
+      "source": 12,
+      "output": 5,
+      "reason": "Joined aligned branches on measured ink"
+    },
+    {
+      "source": 28,
+      "output": 5,
+      "reason": "Joined aligned branches on measured ink"
+    },
+    {
+      "source": 13,
+      "output": 6,
+      "reason": "Joined aligned branches on measured ink"
+    },
+    {
+      "source": 14,
+      "output": 6,
+      "reason": "Joined aligned branches on measured ink"
+    },
+    {
+      "source": 15,
+      "output": 6,
+      "reason": "Joined aligned branches on measured ink"
+    },
+    {
+      "source": 30,
+      "output": 9,
+      "reason": "Joined aligned branches on measured ink"
+    },
+    {
+      "source": 32,
+      "output": 9,
+      "reason": "Joined aligned branches on measured ink"
+    },
+    {
+      "source": 36,
+      "output": 9,
+      "reason": "Joined aligned branches on measured ink"
+    },
+    {
+      "source": 39,
+      "output": 15,
+      "reason": "Joined aligned branches on measured ink"
+    },
+    {
+      "source": 40,
+      "output": 16,
+      "reason": "Joined aligned branches on measured ink"
+    },
+    {
+      "source": 37,
+      "output": 17,
+      "reason": "Joined aligned branches on measured ink"
+    },
+    {
+      "source": 38,
+      "output": 17,
+      "reason": "Joined aligned branches on measured ink"
+    },
+    {
+      "source": 31,
+      "output": 17,
+      "reason": "Joined aligned branches on measured ink"
+    },
+    {
+      "source": 27,
+      "output": 17,
+      "reason": "Joined aligned branches on measured ink"
+    },
+    {
+      "source": 35,
+      "output": 19,
+      "reason": "Joined aligned branches on measured ink"
     }
   ]
 }

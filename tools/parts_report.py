@@ -48,6 +48,8 @@ def run(path,acknowledge_unscaled=False):
                          source=dict(method="Unscaled",acknowledged=True))
         links = "UNSCALED · arbitrary units · " + " · ".join(
             f'<a href="tikka_UNSCALED.{ext}">{ext}</a>' for ext in ("3dm","dxf","svg","svg.report.json"))
+    from tools.parts_checks import write_report
+    checks = write_report(image,result,PITCH,OUT)
     ref,types = reference()
     parts = result.parts
     counts = Counter(p.type for p in parts)
@@ -105,7 +107,10 @@ small{{display:block;margin:10px 0}}a{{color:#086860}}@media(max-width:850px){{m
 <aside><h2>Different designs</h2>The Rhino drawing has {ref['closed']} closed and {ref['open']} open curves.
 The PNG has {len(parts)-ref['closed']:+} closed and {info['open']-ref['open']:+} open candidates relative to it.
 No pixel-level ground truth exists for the PNG. Dimensions use a nominal 0.03 mm/px. Physical accuracy is unknown.
-<p>{links}</p>
+<p>{links}</p><h2>Measured geometry checks</h2>
+<p>{checks['unexplained_pct']:.2f}% unexplained ink ? {len(checks['uncovered'])} uncovered cells ?
+{len(checks['doubled'])} multiply covered cells ? {len(checks['review'])} parts to inspect.
+<a href="unexplained.png">Red ink overlay</a> ? <a href="checks.json">Ranked findings</a></p>
 <h2>Shape comparison</h2><table><tr><th>Type</th><th>Final</th><th>PNG</th><th>3DM</th><th>Δ</th></tr>{rows}</table>
 <p>Final includes context. PNG and 3DM use the same shape rules alone. The reference has no verified type labels.
 Largest differences are {biggest}. A clipped cell can lose its symmetry or taper. Separate facet runs can also split one designer curve into several branches.</p>

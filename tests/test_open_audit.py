@@ -31,3 +31,17 @@ def test_no_gap_across_blank_ink():
     assert join(*args) is None
     mask[10] = 255
     assert join(*args)[1]==2.
+
+def test_near_perimeter_facet_survives_audit():
+    from shapely import LineString, Point
+    image = np.full((160,160),255,np.uint8)
+    cv2.rectangle(image,(20,20),(140,140),0,2)
+    for x in (24,65,100):
+        cv2.line(image,(x,22),(x,138),0,1)
+    cv2.line(image,(22,80),(138,80),0,1)
+    def coverage(audit):
+        lines = [LineString(e["points"]) for e in segment(image,.03,audit_open=audit).open_curves]
+        return sum(any(line.distance(Point(24.5*.03,(y+.5)*.03)) <= .06 for line in lines)
+                   for y in range(30,131))
+    assert coverage(False)==101
+    assert coverage(True)==101

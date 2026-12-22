@@ -1,6 +1,6 @@
 # Parts design and validation
 
-The original validation ledger is retained for comparison. The current [interactive report](../build/parts/index.html) shows 152 closed parts, 28 open curves and 32 dashed completion suggestions. See the Task B–E sections for the current scoring, review and export rules.
+The original validation ledger is retained for comparison. The current [interactive report](../build/parts/index.html) shows 152 closed parts, 34 open curves and 32 dashed completion suggestions. See the Task B–E sections for the current scoring, review and export rules.
 
 Parts is a separate Advanced workspace. The existing outline, region and graph outputs stay unchanged. Use source millimetres with y down. The drawing has no verified scale. Its report uses an explicit nominal .03 mm/pixel. Never align this image with the different Rhino version.
 
@@ -197,3 +197,179 @@ Scale acceptance passed for software readback. The 0.5% check did not warn at th
 Task D added two tests (189 passing). Its synthetic comparison passed on mean error, with six losses to the straight chord and no shape qualifying for automatic trust. Task E added 16 tests (205 passing in 37.74 seconds). The previous studio tests now answer the scanner confirmation explicitly, including cancellation. The packaged Windows smoke test passed. Legacy ring, design, held-out, stress, 40-capture and Parts benchmark reports reproduced their baseline SHA-256 digests. Additional metrology probes retained 5/9 passes.
 
 The synthetic CAD studies measure algorithm behaviour. The Tikka counts are self-referenced. The [cross-version diagnostic](../build/groundtruth/index.html) cannot provide same-image hand-traced accuracy or real flag recall. No physical measurements were made.
+
+## Parts completion milestone, Task 1 design
+
+Recount matched labels from the original low-occlusion synthetic CAD rows. Publish the full confusion matrix, class precision and recall and ordered errors. Audit the 54 source IDs against their 28 output IDs and draw the latter over the original image crops. Challenge perimeter suppression with known interior facets near the stone edge and retain an explicit audit failure if genuine lines disappear. Quarantine old nominal exports and their reports. Reuse the previous hidden-range study with its original denominators. Stop at the first unmet acceptance gate.
+
+### Task 1 results
+
+Synthetic CAD truth, original 24 designs with 0?30% hidden. Rows are true types and columns are assigned types. Precision uses matched predictions only. Four unmatched predictions are excluded. Correct labels remain 142/192 (73.96%).
+
+|True type|band|bead|other|petal|scroll|teardrop|Precision|Recall|
+|---|---|---|---|---|---|---|---|---|
+|band|24|0|0|0|0|0|100.0%|100.0%|
+|bead|0|70|2|0|0|0|98.6%|97.2%|
+|other|0|0|0|0|0|0|0.0%|n/a|
+|petal|0|1|25|22|0|0|100.0%|45.8%|
+|scroll|0|0|0|0|24|0|100.0%|100.0%|
+|teardrop|0|0|22|0|0|2|100.0%|8.3%|
+
+|True type|Assigned type|Errors|
+|---|---|---:|
+|petal|other|25|
+|teardrop|other|22|
+|bead|other|2|
+|petal|bead|1|
+
+|Check|Before|After|Reference|
+|---|---|---|---|
+|Open curves|54|28 (6 suppressed, 20 net reductions through joining)|Tikka source ink|
+|Closed parts|152|152|Tikka source ink|
+|Near-edge facet coverage within 2 px|101/101 samples|3/101|Known synthetic facet at x=24 px|
+|Obsolete nominal CAD files with sendable extensions|3|0 (renamed along with their three sidecars)|Local filesystem|
+
+Visual inspection of [stone 84](../build/parts/open_outputs_stone_84.png) shows uncovered diagonal ink at both lower corners. The [stone 168 overlay](../build/parts/open_outputs_stone_168.png) shows coverage of the inner facet network with ambiguous junctions near the rim. The overlays alone cannot attribute missing ink to a particular processing stage. Each output and all 26 reductions are indexed in [the audit](open_curves_audit.json).
+
+Facet preservation failed on the synthetic control. Proximity to a measured perimeter alone is insufficient evidence for deleting a branch. The isolated open-stroke control passes. The existing Task D study above covers all six occlusion levels and the hidden-range comparisons. Tasks 2?6 are pending the preservation gate.
+The full suite returned 205 passes and one new failing regression. The control ledger suppresses both halves of the x=24 facet (source IDs 1 and 2) as duplicate perimeter. Its remaining three covered samples come from the crossing stroke.
+
+### Facet preservation correction
+
+The audit now retains branches close to the estimated perimeter for review. Their geometry is preserved because proximity alone cannot identify duplicate ink. Five distinct width/offset combinations that previously lost most of a facet now retain 101/101 synthetic CAD samples in each case. With a 5 px pen and 4 px inset, only 3/101 samples were recovered even before the audit: the rasterized strokes touch. On the PNG, both lower corner diagonals of stone 84 are visible in the corrected overlay. Six additional branches increase the review workload. The Tikka has 34 open curves and 152 closed parts.
+
+## Task 2 design
+
+Compare observed loops with the image in pixel coordinates. Rasterize boundaries and fill band bodies, estimate the pen radius from the image, measure residual ink and attribute enclosed cells by interior samples to the smallest enclosing part. Use part-level geometry for topology, containment, overlap and symmetry checks. Display inferred counts separately. Exercise deleted, split, merged and open geometry on fixed synthetic controls. Count a fault only when the expected check identifies the affected region or part.
+
+### Task 2 measurements
+
+The PNG results use source ink at its native resolution. Ink support uses a four-pixel radius. Area thresholds use the provisional segmentation grid. The verification command is `python -m tools.parts_checks image.png --pitch 0.03`. The Parts editor recomputes findings for the current geometry with **Verify measured parts**.
+
+| Self-referenced check | Tikka result |
+|---|---:|
+| Unexplained foreground ink | 4.914% |
+| Uncovered enclosed cell probes | 7 |
+| Cell probes with multiple non-nested owners | 0 |
+| Observed boundaries exceeding 4 px from an ink edge or centreline | 0 |
+| Separate inferred suggestions | 32 |
+| Open part loops / self-intersections / duplicate parts / undersized parts | 0 / 0 / 0 / 0 |
+| Outer loops with opposite winding / inconsistent parents | 2 / 0 |
+| Mirror axis / reflected ink IoU | x = 666.5 px / .6793 |
+| Potential missing mirror partners | 22 |
+| Possible merged / split parts | 2 / 47 |
+| Unique ranked part IDs | 57 |
+
+The [ranked list](../build/parts/checks.json) includes per-part maximum distance to the nearer ink edge or centreline and the [red overlay](../build/parts/unexplained.png) shows unexplained pixels. Distance samples are taken along observed polygon outlines on the source pixel grid. Each enclosed cell uses a maximally interior probe with nested ownership resolved to the smallest enclosing part. A cell partially covered away from its probe can escape this check. The symmetry test evaluates a vertical axis only. Merge, split and symmetry flags require inspection.
+
+| Fault in synthetic controls | Detected / injected |
+|---|---:|
+| Delete one panel | 6 / 6 |
+| Merge two panels | 6 / 6 |
+| Split one panel | 3 / 6 |
+| Open a previously closed loop | 6 / 6 |
+| Total | 21 / 24 (87.5%) |
+
+Three pen widths and two divider conditions produced 24 faults. All clean controls had zero ranked warnings. Each missed split coincided with drawn detail. The two resulting loops have valid topology and full ink support. Detecting intended ownership in these ambiguous controls requires additional context. Detection is **below the 90% gate**. Per-case evidence is in [parts_check_faults.json](parts_check_faults.json). Work stopped before Task 3 as requested.
+
+#### Historical open-curve dispositions
+
+Original 54-to-28 audit. Output IDs in this table refer to the earlier run. The current ledger assigns fresh IDs to all 34 outputs.
+
+|Source branch|Disposition in earlier run|
+|---|---|
+|1|Suppressed as a perimeter duplicate; restored for review by the correction.|
+|3|Joined output 1 along measured ink.|
+|5|Joined output 2 along measured ink.|
+|12|Joined output 4 along measured ink.|
+|13|Joined output 5 along measured ink.|
+|14|Joined output 5 along measured ink.|
+|15|Joined output 5 along measured ink.|
+|19|Joined output 2 along measured ink.|
+|20|Joined output 2 along measured ink.|
+|23|Joined output 1 along measured ink.|
+|27|Joined output 16 along measured ink.|
+|28|Joined output 4 along measured ink.|
+|30|Joined output 8 along measured ink.|
+|31|Joined output 16 along measured ink.|
+|32|Joined output 8 along measured ink.|
+|35|Joined output 18 along measured ink.|
+|36|Joined output 8 along measured ink.|
+|37|Joined output 16 along measured ink.|
+|38|Joined output 16 along measured ink.|
+|39|Joined output 14 along measured ink.|
+|40|Joined output 15 along measured ink.|
+|41|Suppressed as a perimeter duplicate; restored for review by the correction.|
+|45|Suppressed as a perimeter duplicate; restored for review by the correction.|
+|46|Suppressed as a perimeter duplicate; restored for review by the correction.|
+|51|Suppressed as a perimeter duplicate; restored for review by the correction.|
+|52|Suppressed as a perimeter duplicate; restored for review by the correction.|
+
+The full suite passed all 207 tests. Legacy ring, four-design, held-out, synthetic capture and Parts measurements reproduced their baseline reports. The worst observed Tikka boundary distance to the nearer stroke edge or centreline was 1.40 px. The Windows executable in dist/FacetFix passed its export smoke test. The default Advanced executable was open during packaging.
+## Designer tracing v2
+
+First freeze the region output on the lower half. Assign one ID per visible closed loop, independent detail line and inferred suggestion. Measure near-parallel noncoincident boundaries with foreground between samples. Count unsupported straight spans separately from logged endpoint joins. Labels are visual triage hypotheses. Next polygonize the subpixel skeleton, preserving a shared edge registry and nested shells. Compare with legacy components and use explicit reasons for fallback and review. Validate endpoint joins on local widths, directions and intersections. Use a reflected profile only where a symmetric stone has sufficient exposed shoulders and matching occlusion evidence. Keep unsupported proposals out of automatic export. Audit residual ink and inspect ranked crops.
+
+### Designer graph results
+
+Use **Parts mode → Designer graph**, choose **Outline position → Centreline**, then click **Parts** above the drawing. The gap prompt uses multiples of local stroke width, default 2. The angle setting defaults to 30 degrees at each endpoint. Zero disables joining. **Legacy regions** retains the previous millimetre gap setting. The diagnostic Tikka runs used a provisional 0.03 mm/px and minimum area 0.01 mm². Neither value establishes physical scale.
+
+**Task 1.** Rebuild with `python -m tools.designer_review` from the project root with the supplied PNG in Downloads. The [original numbered plate](../build/parts/region_numbered.png) and [frozen region audit](double_contour_audit.json) use a separate sequence from editor part IDs. Any path touching the lower half counts once, including suggestions. The audit examines the full path for each such object. It uses dark pixels below 160 and an 8 px pen estimate. For closed outlines, a pair requires 65% of samples on the shorter boundary to be 4 to 12 px away from the other with dark midpoint support. Coincident shared strokes and short local contacts are excluded by this test. A straight gap candidate requires eight consecutive blank samples in a single closed polygon segment. There were also zero 4–7 px runs under that rule. These checks can miss several short segments forming a detour. Type “other” is a proxy for a possible negative space, so neither this class nor the part class establishes designer intent.
+
+| Lower-half source-image check | Legacy regions | Designer graph |
+|---|---:|---:|
+| Part candidates | 74 | 73 |
+| Possible negative spaces | 49 | 49 |
+| Curves in possible duplicate pairs | 0 | 2 |
+| Facet candidates | 13 | 13 |
+| Gap-bridge candidates | 0 | 0 |
+| Dashed proposals | 24 | 1 |
+| Total paths | 160 | 138 |
+| Paired paths / all paths | 0% | 1.45% |
+
+**Task 2.** The full graph stores 544 subpixel edge chains with widths, incident node IDs and fits. The existing corner-aware fitter operates on shared chains before polygonization. Independent rings can use circles, ellipses, arcs, lines and splines. Regions sharing fitted edges reference coincident vertices and Qt draws each shared interval once. Separate closed CAD polylines still include their common span in each object's boundary. Inner and outer modes shift local normals by the distance to background. Topology fallback is logged. Grouping uses the existing stone network detector. The full drawing returned 154 closed candidates and 34 open facet candidates, compared with 152/34 in Legacy and 144/17 in the different Rhino design. Every prior visible region found a distinct match above 0.85 IoU. Genuine component retention still requires human review. Pair detection worsened by one pair, IDs 2 and 14. Inspect the small cell near the junction before merging.
+
+**Task 3.** Endpoints must have graph degree one. Both tangents must agree with the chord. The shorter local width sets the limit. Crossings and reused endpoints are refused. In the full Tikka report 434 pairs exceeded the distance limit and one failed the angle test. Zero joins were inserted. The magenta overlay shows accepted joins. A 4 px cut across a 5 px synthetic rectangle stroke closed. Disabling the option and widening the cut both left the loop open. Tests also cover orthogonal and crossing refusals.
+
+**Task 4.** The graph omits generic region arcs. The tall stone, part 70, uses symmetric upper shoulder insets, measured side tangents and a horizontal base at the deepest observed extent. Cubic shoulders meet the extrapolated sides and base tangentially. This estimates a symmetric profile, not the true hidden silhouette. The dashed proposal spans 350.07 source px. Sampled peak curvature is 0.0249 per px. The adjacent-face support test allows a three-pixel margin. About 0.017% of added area fell outside this support. Eleven foreground boundary crossings prevent automatic acceptance. The proposed curve requires explicit review and confirmation. Before acceptance the CAD object uses the original measured closed cell, including the detour. The UI shows only the measured sides and dashed proposal for the stone. The crossing-free completion target remains unmet.
+
+**Task 5.** The review overlay marks 14 wide-stroke candidates in blue and 229 possible noise fragments in red. No residual met the solid rule here. Width profiles remain in the graph. Residual classifications use area, local ink thickness and compactness. They require inspection, especially on junctions. A synthetic filled disc produced one closed solid. Use **Show unexplained ink** for boxes and **Verify measured parts** for pixel coverage.
+
+**Task 6.** [Review the comparisons](../build/parts/review_v2.html) with the original crop on the left, the legacy rendering in the middle and graph output on the right. The 20 sites use the longest original lower-half suggestions because there were no legacy pairs or long blank spans. Additional close-ups cover the stone and suspected pair. Check rim facets, scroll interiors, small enclosed spaces, wide ink and the base behind the rose. Inspect all unresolved endpoints in the [graph report](../build/parts/designer.json). Visual approval is pending.
+
+| Synthetic CAD comparison | Legacy | Designer |
+|---|---:|---:|
+| Matched through 30% hidden | 192/192 | 192/192 |
+| Visible maximum within .035 mm | 187/192 | 187/192 |
+| Worst visible distance | .68071 mm | .67875 mm |
+| Correct type | 142/192 | 142/192 |
+| Correct overlap order | 15/18 | 15/18 |
+| Inferred ranges through 30% hidden | 8 | 0 |
+| Visible pass at 45–60% hidden | 85/96 | 85/96 |
+| Inferred ranges at 45–60% hidden | 2 | 0 |
+| Six-bead holdout matches | 6/6 | 6/6 |
+
+The new conservative policy loses generic completion coverage on these synthetic designs. No inferred-distance comparison is available for those zero proposals. The [Designer results](designer_synthetic.json) use the existing synthetic scene generator and matcher. Existing ring, four-design, held-out and Parts reports retained baseline data. The synthetic capture digest also matched. Nine new tests bring the suite to 216 passing. The packaged Windows export smoke test exited 0. Temporary unitless round trips reopened all 188 Tikka objects in each of DXF, SVG and 3DM. No matching hand trace or physical reference was available.
+
+### Local AI design
+
+Use the supplied manual screenshot as a style reference for the shallow curved stone base and overlapping rose. Only graph geometry and explicit user edits determine coordinates. Preserve projected crossings as review warnings until manual approval. Phase 0 stores local append-only actions and immutable candidate snapshots. Phase 1 evaluates deterministic OpenCV RTrees on separated drawings with validation-only temperature scaling. Keep the classifier experimental and off by default until real labelled drawings support a paired evaluation.
+
+### Local AI preview results
+
+The later manual screenshot shows an overlapping stone and rose with a shallow curved base. The revised geometry uses symmetric cubic halves, a horizontal centre tangent and a radius limited by the remaining side length. The Tikka proposed hidden length changed from 349.85 to 336.03 px, and projected foreground crossings changed from 11 to 9. The centre dips 10.60 px. This self-referenced proposal remains dashed and requires explicit confirmation. The lower-half counts stayed at 138 displayed paths and two pair candidates. [Inspect the revised stone](../build/parts/stone_Designer.png).
+
+Phase 0 added local edit logging, registered Rhino import, deterministic crop and mask records, and drawing-level partitions. Two independent synthetic builds yielded identical SHA-256 hashes for the dataset, model and evaluation. Phase 1 added a hash-verified, optional OpenCV classifier. The raw synthetic top-one score rose from 44 to 78 correct categories out of 80 on eight held-out drawings. Real evidence remains at zero matched hand-traced faces, zero real correction labels and zero physical measurements. No model was promoted. [Dataset, results and usage](ai_data.md).
+
+Six additional tests brought the suite to 222 passes. The Windows executable in dist/LocalAI passed its export smoke test without the optional model. A separate offscreen Qt check loaded the forest, preserved coordinate buffers, reopened all three export formats and logged an override while Python connection and DNS entry points were blocked. Zero attempts were observed through those entry points. This was a process-level test. The optional XML stays in build/ai.
+
+
+### Local assistance phases 2–5 design
+
+Keep grouping as optional metadata with explicit accept and reject events. Evaluate candidate pairs on entire held-out synthetic compositions. Snap prompts by mask overlap to immutable graph face IDs. Cache source features per image. Retrain in a separate process with a pinned descriptor-only synthetic baseline, replayed corrections, disjoint validation and test drawings, signed-off-by-user model selection and conservative adoption. Preserve the rule fallback. Check every format by geometry ID and verify runtime behaviour with networking blocked.
+
+### StudioAI release checks
+
+The [local assistance guide](ai_data.md) records grouping, CPU MobileSAM, project retraining, rollback, review filters and the export policy. Four additional tests brought the suite to 226 passes. The packaged launch, MobileSAM click, three CAD format checks, and a packaged training process exited successfully. A second packaged launch and export test with all ONNX files absent also exited successfully. The StudioAI directory measured 488,156,625 bytes, an increase of 79,960,202 bytes over the Designer build. This includes runtime libraries, licence notices, both ONNX files and compressed synthetic descriptors. Cached embeddings and locally generated versions take additional space.
+
+The [selection and grouping results](assist_study.json) cover ten held-out synthetic pair layouts, twelve synthetic circle prompts and twenty Tikka graph probes. There is no independent manual selection truth. The synthetic correction trial produced an inactive candidate as required. The user-facing model controls are opt-in. The remaining checks requiring real data are grouping precision on a registered manual region, prompt hit rate against intended real parts, and comparative evaluation across labelled project drawings.

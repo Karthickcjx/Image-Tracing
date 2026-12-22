@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 import cv2
+import numpy as np
 from shapely import LineString, Polygon
 
 from engine.parts import segment
@@ -25,7 +26,12 @@ def run():
         remaining_causes=Counter("facet candidate" if e["part_id"] else "open stroke" for e in result.open_curves),
         review_outputs=[i for i,e in enumerate(result.open_curves,1) if e["review"]],
         sources=rows,outputs=result.open_curves)
-    print({k:v for k,v in data.items() if k not in ("sources","outputs")})
+    data["reductions"] = [dict(source=r["id"],reason=r["evidence"]) for r in rows if r["action"]=="suppress"]
+    for i,e in enumerate(result.open_curves,1):
+        e.update(output_id=i,cause="other (ambiguous facet)" if e["review"] else "gem facet candidate")
+        data["reductions"].extend(dict(source=k,output=i,reason="Joined aligned branches on measured ink")
+                                  for k in e["sources"][1:])
+    print({k:v for k,v in data.items() if k not in ("sources","outputs","reductions")})
     Path("docs/open_curves_audit.json").write_text(json.dumps(data,indent=2,allow_nan=False),encoding="utf8")
     out = Path("build/parts")
     out.mkdir(parents=True,exist_ok=True)
@@ -42,6 +48,18 @@ def run():
         left,top = 385+770*k-w*scale/2,490-h*scale/2
         b64 = base64.b64encode(cv2.imencode(".png",crop)[1]).decode()
         svg.append(f'<image href="data:image/png;base64,{b64}" x="{left}" y="{top}" width="{w*scale}" height="{h*scale}" opacity=".22"/>')
+        overlay = cv2.cvtColor(crop,cv2.COLOR_GRAY2BGR)
+        overlay = cv2.resize(overlay,None,fx=3,fy=3,interpolation=cv2.INTER_NEAREST)
+        for item in result.open_curves:
+            if item["part_id"] != owner:
+                continue
+            coords = np.rint((np.array(item["points"])/pitch-[x,y])*3).astype(np.int32)
+            color = (0,125,230) if item["review"] else (105,125,0)
+            cv2.polylines(overlay,[coords],False,color,2)
+            pos = tuple(coords[len(coords)//2])
+            cv2.putText(overlay,str(item["output_id"]),pos,cv2.FONT_HERSHEY_SIMPLEX,.58,(255,255,255),4)
+            cv2.putText(overlay,str(item["output_id"]),pos,cv2.FONT_HERSHEY_SIMPLEX,.58,color,1)
+        cv2.imwrite(str(out/f"open_outputs_stone_{owner}.png"),overlay)
         labels = []
         for r in rows:
             if r["owner"]!=owner:
