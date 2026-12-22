@@ -4,7 +4,13 @@ A local Windows desktop application for tracing flat jewellery into 2D CAD outli
 
 ## Start
 
-Open **dist/Advanced/Filigree/Filigree.exe** in this workspace. Keep the adjacent _internal folder with the executable. A source checkout requires the build steps below. The app opens a generated rosette with a known scale. Choose **Curve fitting → Advanced** and **Trace outlines** to fit CAD primitives. Classic remains the default for existing workflows.
+Open **dist/Guided/Filigree/Filigree.exe**. Keep the adjacent _internal folder with it. Drop an image onto the window and choose Next. Click two endpoints, enter their distance in mm and choose Next. Choose a preset and trace. Check the list with Enter, F and S, then select a format and export. The destination defaults to a new filename beside your drawing. Skipping scale creates an UNSCALED preview only. Use Ctrl+S to save a guided .filigree project. The menu opens Settings, History and Advanced. Press ? for shortcuts.
+
+See [the design and measured results](docs/ui_design_system.md) and [the designer session guide](docs/usability_test.md).
+
+## Advanced workspace
+
+Choose **Menu → Advanced → Outline workspace** or start with `--advanced`. Keep the adjacent _internal folder with the executable. A source checkout requires the build steps below. The app opens a generated rosette with a known scale. Choose **Curve fitting → Advanced** and **Trace outlines** to fit CAD primitives. Classic remains the default for existing workflows.
 
 1. **Open** a scan, photo, sketch or saved .jewel project. Use a plain background with a clear margin around every object.
 2. **Calibrate** before tracing. Apply the scanner DPI only if you know it is correct. The field uses 600 as a fallback when metadata is absent. For a known length, choose **Scale**, click its ends and enter millimetres. Save an optional note and use a second dimension to check for disagreement over 0.5%. The verification panel and status bar show the active scale source. **Rectify** instead uses the corners of a known rectangle clockwise from top left, then crops to it. Keep your original image separately. See the [camera guide](docs/capture.md) for lens correction.
@@ -20,7 +26,9 @@ Use **Rectify with camera profile** for images that include the matching coplana
 
 ## Designer parts
 
-Open a drawing, confirm the scale and choose **Parts** in the canvas toolbar. Leave the gap limit at zero to preserve open ends. The separate editor lists closed components, keeps stone detail open and marks inferred ranges in amber. Review those ranges and export from **inside Parts** before closing. Parts edits are separate from the outline project.
+Open a drawing, confirm the scale and choose **Parts** in the canvas toolbar. Set the gap limit to zero to preserve open ends. The separate editor lists closed components, keeps stone detail open and marks inferred ranges in amber. Review those ranges and export from **inside Parts** before closing. Parts edits are separate from the outline project.
+
+In **AI and selection**, use **Smart pick** to pick graph faces, **Suggestions** to review component sets and **Model versions** to choose the base synthetic forest or roll back to rules. **Learn from my corrections** uses correction logs from the project folder. See [setup, local storage and evaluation](docs/ai_data.md) and [Designer comparisons](build/parts/review_v2.html).
 
 See the [Tikka review and 20 lowest-confidence candidates](build/parts/index.html), [validation results and editor controls](docs/parts.md), and [per-part synthetic measurements](docs/parts_synthetic.json). The drawing has no independent scale. The review page uses a nominal 0.03 mm/px for segmentation only. Earlier exports named tikka.3dm, tikka.dxf and tikka.svg used a guessed scale and are obsolete. Only accepted hidden curves are exported. Dashed suggestions remain excluded. See the [confidence plots](build/parts/confidence.html), [numbered open-curve audit](build/parts/open_curves.svg) and [hidden CAD study](build/parts/completion.html). Five of 192 synthetic parts at 0–30% hidden exceeded the 0.035 mm visible-boundary limit against CAD.
 
@@ -64,12 +72,12 @@ Use Python 3.12 and PowerShell. Installing the pinned dependencies requires a pa
 
 ~~~powershell
 python -m venv .venv
-.\.venv\Scripts\python -m pip install -r requirements.txt
+.\.venv\Scripts\python -m pip install -r requirements-dev.txt
 .\.venv\Scripts\python app.py
 .\.venv\Scripts\python -m pytest -q
 .\.venv\Scripts\python -m tools.bench
 .\.venv\Scripts\python -m tools.jewellery
-.\build.ps1
+.\build.ps1 -Edition Guided
 (Start-Process .\dist\Advanced\Filigree\Filigree.exe -ArgumentList '--smoke-test' -WindowStyle Hidden -Wait -PassThru).ExitCode
 ~~~
 
