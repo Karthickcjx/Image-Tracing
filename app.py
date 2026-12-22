@@ -181,7 +181,7 @@ class Studio(QMainWindow):
         self.fit_mode.addItems(["Classic", "Advanced"])
         form.addRow("Curve fitting", self.fit_mode)
         self.parts_mode = QComboBox()
-        self.parts_mode.addItems(["Designer graph", "Legacy regions", "Inner border", "Shared centreline"])
+        self.parts_mode.addItems(["Designer graph", "Legacy regions", "Inner border", "Shared centreline", "Components + overlaps"])
         form.addRow("Parts mode",self.parts_mode)
         self.border_smooth = QComboBox()
         self.border_smooth.addItems(["Balanced","Smooth","Exact"])
@@ -208,7 +208,7 @@ class Studio(QMainWindow):
         form.addRow("Gap angle (degrees)",self.parts_angle)
         self.parts_mode.currentIndexChanged.connect(
             lambda i: (self.outline_position.setEnabled(i in (0,2)),self.parts_angle.setEnabled(i!=1),
-                       self.border_smooth.setEnabled(i in (2,3)),self.shared_adjust.setEnabled(i==3)))
+                       self.border_smooth.setEnabled(i>=2),self.shared_adjust.setEnabled(i>=3)))
         self.input_mode = QComboBox()
         self.input_mode.addItems(["Standard", "Centreline", "Region outline", "Auto"])
         form.addRow("Interpretation", self.input_mode)
@@ -349,8 +349,10 @@ class Studio(QMainWindow):
                 if self.parts_mode.currentIndex()==2:
                     from engine.smooth import trace_border as trace_parts
                     settings.update(smoothness=self.border_smooth.currentText(),snap=self.border_snap.isChecked())
-                if self.parts_mode.currentIndex()==3:
+                if self.parts_mode.currentIndex()>=3:
                     from engine.strokes import trace_shared
+                    if self.parts_mode.currentIndex()==4:
+                        from engine.components import trace_components as trace_shared
                     result = trace_shared(self.rgb,self.scale,self.border_smooth.currentText(),
                                           self.shared_adjust.value(),factor=gap,angle=self.parts_angle.value(),**settings)
                 else:
@@ -838,6 +840,20 @@ if __name__ == "__main__":
                         cv2.circle(image,(75,75),22,(0,0,0),3)
                         try:
                             ok = len(guided_project.trace(image,.03,"Centreline",.05,2,30).parts)==2
+                            if ok and "--components-test" in sys.argv:
+                                from engine.part_export import export_parts
+                                window.method.setCurrentText("Components + overlaps")
+                                test = np.full((340,390,3),255,np.uint8)
+                                cv2.circle(test,(180,185),85,(0,0,0),5,cv2.LINE_AA)
+                                cv2.rectangle(test,(70,65),(290,148),(255,255,255),-1)
+                                cv2.rectangle(test,(70,65),(290,148),(0,0,0),5,cv2.LINE_AA)
+                                data = guided_project.trace(test,.02,"Centreline",1.,2,30,window.method.currentText())
+                                ok = any(p.displayed.get("component_fit") for p in data.parts)
+                                export_parts(root/"components.3dm",data,6.8,source=dict(method="Synthetic",mm_per_px=.02))
+                                if "--deep-test" in sys.argv:
+                                    from engine.deep import trial
+                                    for kind in ("curve","line"):
+                                        trial(root/(kind+".3dm"),kind,test,.02,dict(method="Synthetic",mm_per_px=.02))
                         except Exception:
                             ok = False
                     app.exit(0 if ok else 4)

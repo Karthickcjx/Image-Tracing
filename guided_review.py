@@ -16,7 +16,7 @@ WEIGHTS = REGISTRY.parent/"sam" if getattr(sys,"frozen",False) else Path(__file_
 
 
 def reason(p,ai):
-    if p.suggestion:
+    if p.completed and "accepted" not in p.flags:
         return "Check the hidden edge"
     if ai:
         return "AI · "+("Check type" if ai["needs_type"] else "Suggested")+" · "+ai["top2"][0]["label"]
@@ -169,7 +169,7 @@ class Review:
                         ("Split",lambda:self.set_tool("Split")),("Redraw",lambda:self.set_tool("Redraw")),
                         ("Delete",lambda:self.edit("delete")),("Accept suggestion",self.accept_item)]:
             menu.addAction(name,fn)
-        if self.lookup[self.ids[0]].suggestion:
+        if self.lookup[self.ids[0]].completed:
             menu.addAction("Reject suggestion",lambda:self.edit("reject"))
         if self.ids[0] in self.predictions:
             menu.addAction("Reject AI type",lambda:self.relabel(self.lookup[self.ids[0]].type))
@@ -208,7 +208,7 @@ class Review:
         if not self.ids:
             return
         key = self.ids[0]
-        if self.lookup[key].suggestion:
+        if self.lookup[key].completed and "accepted" not in self.lookup[key].flags:
             proposal = self.history.result.report.get("completions",{}).get(key)
             if isinstance(proposal,dict) and proposal.get("crossings"):
                 if QMessageBox.question(self,"Hidden edge","The edge crosses visible lines. Keep it behind them?",

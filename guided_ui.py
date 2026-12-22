@@ -235,7 +235,7 @@ class Layout:
         self.drawer = QWidget()
         form = QVBoxLayout(self.drawer)
         form.setContentsMargins(0,0,0,0)
-        self.method = combo("Parts mode",["Designer graph","Inner border","Shared centreline"])
+        self.method = combo("Parts mode",["Designer graph","Inner border","Shared centreline","Components + overlaps"])
         self.smoothness = combo("Smoothness",["Balanced","Smooth","Exact"])
         self.smoothness.setEnabled(False)
         from PySide6.QtWidgets import QSlider
@@ -245,7 +245,7 @@ class Layout:
         self.adjust.setAccessibleName("Centreline smoothing percent")
         self.adjust.setEnabled(False)
         self.method.currentIndexChanged.connect(lambda i: (
-            self.smoothness.setEnabled(i!=0),self.adjust.setEnabled(i==2),self.position.setEnabled(i!=2)))
+            self.smoothness.setEnabled(i!=0),self.adjust.setEnabled(i>=2),self.position.setEnabled(i<2)))
         self.position = combo("Outline position",["Centreline","Inner edge","Outer edge"])
         self.area = number("Minimum area",.05)
         self.gap = number("Gap in stroke widths",2,20)
@@ -263,6 +263,9 @@ class Layout:
             field.currentIndexChanged.connect(update_snap)
         update_snap()
         form.addWidget(self.snap)
+        from engine.deep import ready
+        if ready():
+            form.addWidget(button("Deep Vectorization · trial export",self.deep_trial))
         self.drawer.hide()
         self.advanced = button("Advanced",lambda:self.drawer.setVisible(self.advanced.isChecked()))
         self.advanced.setCheckable(True)

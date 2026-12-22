@@ -385,6 +385,22 @@ class Workflow(Review,Layout,QMainWindow):
             self.advanced.setChecked(True)
             self.drawer.show()
 
+    def deep_trial(self):
+        from PySide6.QtWidgets import QInputDialog
+        from engine.deep import trial
+        kind,ok = QInputDialog.getItem(self,"Experimental Deep Vectorization",
+            "Export open patch predictions only. No merging or closed parts.\n"
+            "Your current trace stays unchanged. Choose the CPU model.",
+            ["curve","line"],0,False)
+        if not ok:
+            return
+        filename,_ = QFileDialog.getSaveFileName(self,"Save experimental strokes",
+            f"prediction-{kind}.3dm","Rhino (*.3dm);;SVG (*.svg)")
+        if not filename:
+            return
+        self.run("Running local CPU prediction",lambda:trial(Path(filename),kind,self.rgb,self.pitch,self.scale_source),
+                 lambda path:self.notify(f"Experimental strokes saved to {path.name}"),cancellable=False)
+
     def trace(self):
         if self.history and QMessageBox.question(self,"Trace again","Replace the current parts? You can undo this.")!=QMessageBox.Yes:
             return
@@ -410,7 +426,9 @@ class Workflow(Review,Layout,QMainWindow):
         data = self.history.result
         self.summary.setText(f"{len(data.parts)} parts · {len(data.open_curves)} detail lines\n"+
             ("UNSCALED · Do not manufacture" if self.unscaled else "Millimetres · Measured from two points")+
-            "\nIncludes a separate inspection report.\nUnaccepted hidden edges are excluded.")
+            "\nIncludes a separate inspection report.\n"+
+            ("Inferred components are included unless rejected." if data.report.get("mode")=="Complete components"
+             else "Unaccepted hidden edges are excluded."))
         if not self.path.text():
             base = self.origin or Path(QStandardPaths.writableLocation(QStandardPaths.DocumentsLocation))/"Pendant.png"
             dest = base.with_name(base.stem+"-trace."+self.ext.lower())

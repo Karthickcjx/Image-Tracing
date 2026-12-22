@@ -210,3 +210,15 @@ def test_shared_controls_and_trace(window):
     w.next.click()
     finish(w)
     assert w.history.result.report["slider"]==110
+
+def test_components_mode(window):
+    w = window
+    w.next.click()
+    w.skip.click()
+    finish(w)
+    w.method.setCurrentText("Components + overlaps")
+    assert w.adjust.isEnabled() and not w.position.isEnabled()
+    w.next.click()
+    finish(w)
+    assert w.history.result.report["mode"]=="Complete components"
+    assert "inferred outlines" in w.status.text()

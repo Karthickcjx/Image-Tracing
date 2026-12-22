@@ -32,8 +32,10 @@ def _trace_child(channel):
         channel.send("ready")
         rgb,pitch,position,area,gap,angle,method,smoothness,snap,adjust = channel.recv()
         try:
-            if method=="Shared centreline":
+            if method in ("Shared centreline","Components + overlaps"):
                 from engine.strokes import trace_shared
+                if method=="Components + overlaps":
+                    from engine.components import trace_components as trace_shared
                 result = trace_shared(rgb,pitch,smoothness,adjust,factor=gap,angle=angle,min_area=area)
             elif method=="Inner border":
                 from engine.smooth import trace_border
