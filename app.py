@@ -1,3 +1,7 @@
+if __name__ == "__main__":
+    from multiprocessing import freeze_support
+    freeze_support()
+
 import copy
 import hashlib
 import math
@@ -176,6 +180,16 @@ class Studio(QMainWindow):
         self.fit_mode = QComboBox()
         self.fit_mode.addItems(["Classic", "Advanced"])
         form.addRow("Curve fitting", self.fit_mode)
+        self.parts_mode = QComboBox()
+        self.parts_mode.addItems(["Designer graph", "Legacy regions"])
+        form.addRow("Parts mode",self.parts_mode)
+        self.outline_position = QComboBox()
+        self.outline_position.addItems(["Centreline","Inner edge","Outer edge"])
+        form.addRow("Outline position",self.outline_position)
+        self.parts_angle = number(30,89,5,1)
+        form.addRow("Gap angle (degrees)",self.parts_angle)
+        self.parts_mode.currentIndexChanged.connect(
+            lambda i: (self.outline_position.setEnabled(i==0),self.parts_angle.setEnabled(i==0)))
         self.input_mode = QComboBox()
         self.input_mode.addItems(["Standard", "Centreline", "Region outline", "Auto"])
         form.addRow("Interpretation", self.input_mode)
@@ -284,6 +298,8 @@ class Studio(QMainWindow):
         self.run_trace(sample=True)
 
     def install(self, rgb, title, scale=None, method="Uncalibrated", dpi=None):
+        if method=="Synthetic" or title not in ("Rectified window","Rectified image"):
+            self.parts_folder = None
         self.rgb = np.ascontiguousarray(rgb)
         self.title.setText("    /    " + title[:52])
         self.title.setTextFormat(Qt.PlainText)
@@ -297,7 +313,9 @@ class Studio(QMainWindow):
     def parts_dialog(self):
         if not self.scale:
             return self.warn("Set the scale first.")
-        gap,ok = QInputDialog.getDouble(self,"Trace parts","Maximum endpoint gap (mm, 0 disables)",0,0,100,3)
+        designer = self.parts_mode.currentIndex()==0
+        prompt = "Maximum gap in local stroke widths (0 disables)" if designer else "Maximum endpoint gap (mm, 0 disables)"
+        gap,ok = QInputDialog.getDouble(self,"Trace parts",prompt,2 if designer else 0,0,20 if designer else 100,3)
         if not ok:
             return
         from engine.parts import segment
@@ -305,8 +323,15 @@ class Studio(QMainWindow):
         QApplication.setOverrideCursor(Qt.WaitCursor)
         try:
             threshold = self.threshold.value()
-            result = segment(self.rgb,self.scale,gap,self.area.value(),
-                             self.polarity.currentText().lower(),None if threshold<0 else threshold)
+            settings = dict(min_area=self.area.value(),polarity=self.polarity.currentText().lower(),
+                            threshold=None if threshold<0 else threshold)
+            if designer:
+                from engine.designer import trace_parts
+                result = trace_parts(self.rgb,self.scale,self.outline_position.currentText(),
+                                     gap,self.parts_angle.value(),**settings)
+            else:
+                result = segment(self.rgb,self.scale,gap,**settings)
+                result.report.update(mode="Legacy regions",outline_position="Region boundary")
             result.report.update(calibration=self.method,target_transform=self.plane)
         except (ValueError,cv2.error) as exc:
             return self.warn(str(exc))
@@ -382,6 +407,7 @@ class Studio(QMainWindow):
                 rgb, data = project.load(path)
                 self.set_params(data["params"])
                 self.install(rgb, Path(path).name, data["scale"], data["method"])
+                self.parts_folder = Path(path).parent
                 self.scale_source = data.get("scale_source")
                 self.set_plane(data.get("plane"))
                 if self.scale_source:
@@ -394,6 +420,7 @@ class Studio(QMainWindow):
             else:
                 rgb, dpi = capture.load_image(path)
                 self.install(rgb, Path(path).name, dpi=dpi)
+                self.parts_folder = Path(path).parent
                 self.automatic.setChecked(True)
         except Exception as exc:
             self.warn(exc)
@@ -405,6 +432,7 @@ class Studio(QMainWindow):
                 project.save(path, self.rgb, dict(scale=self.scale, method=self.method, plane=self.plane,scale_source=self.scale_source,
                     result=self.result, params=self.params, edits=self.edits, index=self.index))
                 self.dirty = False
+                self.parts_folder = Path(path).parent
                 self.hint.setText(f"Saved project to {path}")
             except Exception as exc:
                 self.warn(exc)
@@ -748,8 +776,49 @@ QCheckBox {padding:6px 0;}
 
 
 if __name__ == "__main__":
+    if len(sys.argv)==4 and sys.argv[1]=="--train-parts":
+        from engine.retrain import train
+        def progress(message):
+            Path(sys.argv[3],"progress.txt").write_text(message,encoding="utf8")
+        try:
+            train(Path(sys.argv[2]),Path(sys.argv[3]),progress)
+        except Exception as exc:
+            progress(f"Training failed: {exc}")
+            sys.exit(1)
+        sys.exit(0)
     app = QApplication(sys.argv)
     app.setStyle("Fusion")
+    if "--smoke-test" not in sys.argv and "--advanced" not in sys.argv:
+        from guided_window import Workflow
+        if "--guided-test" in sys.argv:
+            from tempfile import TemporaryDirectory
+            from PySide6.QtCore import QSettings
+            with TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                window = Workflow(QSettings(str(root/"test.ini"),QSettings.IniFormat),root)
+                window.setAttribute(Qt.WA_DontShowOnScreen)
+                window.show()
+                def check_start():
+                    if window.busy:
+                        return QTimer.singleShot(50,check_start)
+                    ok = window.rgb is not None and window.next.isEnabled() and not window.grab().isNull()
+                    if "--without-models" in sys.argv:
+                        ok = ok and not window.has_weights and window.missing_shown
+                    if ok and "--guided-trace-test" in sys.argv:
+                        import guided_project
+                        image = np.full((150,150,3),255,np.uint8)
+                        cv2.circle(image,(75,75),55,(0,0,0),3)
+                        cv2.circle(image,(75,75),22,(0,0,0),3)
+                        try:
+                            ok = len(guided_project.trace(image,.03,"Centreline",.05,2,30).parts)==2
+                        except Exception:
+                            ok = False
+                    app.exit(0 if ok else 4)
+                QTimer.singleShot(100,check_start)
+                sys.exit(app.exec())
+        window = Workflow()
+        window.show()
+        sys.exit(app.exec())
     app.setStyleSheet(STYLE)
     window = Studio()
     if "--smoke-test" in sys.argv:
@@ -777,13 +846,21 @@ if __name__ == "__main__":
                 image = np.full((150,150,3),255,np.uint8)
                 cv2.circle(image,(75,75),55,(0,0,0),3)
                 cv2.circle(image,(75,75),22,(0,0,0),3)
-                parts = segment(image,.03)
+                from engine.designer import trace_parts
+                parts = trace_parts(image,.03)
                 if len(parts.parts)!=2 or not any(p.parent_id for p in parts.parts):
                     raise ValueError("Parts hierarchy failed")
                 editor = PartsDialog(window,image,parts,.03)
                 editor.setAttribute(Qt.WA_DontShowOnScreen)
                 editor.show()
                 editor.grab()
+                if "--sam-test" in sys.argv:
+                    from engine.assistance import Prompts
+                    from engine.local_ai import REGISTRY
+                    weights = REGISTRY.parent/"sam" if getattr(sys,"frozen",False) else Path("build/ai/sam")
+                    prompt = Prompts(image,parts,folder,weights)
+                    if not prompt.apply((75,75)):
+                        raise ValueError("MobileSAM selection missed the test ring")
                 editor.hide()
                 for extension in ("dxf", "svg", "3dm"):
                     export_parts(Path(folder)/("parts."+extension),parts,len(image)*.03,source=dict(method="Synthetic",mm_per_px=.03))

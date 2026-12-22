@@ -1,0 +1,30 @@
+QWidget { font: 12pt "Segoe UI"; color: @ink; background: @paper; }
+QFrame#header { border-bottom: 1px solid @line; }
+QLabel { background: transparent; }
+QLabel#brand {font: bold 21pt Georgia;}
+QLabel#title {font: bold 20pt "Segoe UI";}
+QLabel#muted {color:@muted;}
+QLabel#active, QLabel#good {color:@accentText; font-weight:600;}
+QLabel#warning {color:@warn; font-weight:600;}
+QLabel#error {color:@error;}
+QLabel#step {color:@muted; padding:6px;}
+QLabel#active {background:@soft; padding:6px; border-radius:7px;}
+QWidget#stage,QGraphicsView {background:@canvas; border:0;}
+QPushButton,QComboBox,QLineEdit,QDoubleSpinBox,QListWidget {
+ border:1px solid @line; border-radius:7px; padding:4px 9px; min-height:32px;
+}
+QPushButton:hover,QMenu::item:selected,QListWidget::item:selected {background:@soft;color:@ink;}
+QPushButton:checked {background:@soft; border-color:@accent; color:@accentText;}
+QPushButton#quiet {border-color:transparent;}
+QPushButton#primary {background:@accent; color:white; font-weight:600; border-color:@accent;}
+QPushButton#primary:hover {background:@hover;}
+QPushButton:disabled,QPushButton#primary:disabled {color:@muted;background:@canvas;border-color:@line;}
+QPushButton:focus,QPushButton#primary:focus,QComboBox:focus,QLineEdit:focus,QDoubleSpinBox:focus,QListWidget:focus,QGraphicsView:focus {border:2px solid @focus;}
+QMenu {padding:5px; border:1px solid @line;}
+QMenu::item,QListWidget::item {padding:6px;min-height:32px;border-radius:5px;}
+QMenu::separator {height:1px;background:@line;margin:5px;}
+QProgressBar {background:@canvas;border:0;border-radius:4px;max-height:8px;}
+QProgressBar::chunk {background:@accent;}
+QCheckBox {min-height:32px;}
+QToolTip {background:@ink;color:@paper;padding:6px;}
+QScrollArea {border:0;}
