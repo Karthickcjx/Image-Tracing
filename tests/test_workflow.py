@@ -222,3 +222,133 @@ def test_components_mode(window):
     finish(w)
     assert w.history.result.report["mode"]=="Complete components"
     assert "inferred outlines" in w.status.text()
+
+def wheel(canvas,pos,mod=Qt.NoModifier,pixels=False):
+    from PySide6.QtCore import QPoint
+    from PySide6.QtGui import QWheelEvent
+    delta = QPoint(0,120)
+    event = QWheelEvent(QPointF(pos),QPointF(canvas.viewport().mapToGlobal(pos)),
+                        delta if pixels else QPoint(),QPoint() if pixels else delta,
+                        Qt.NoButton,mod,Qt.ScrollUpdate,False)
+    QApplication.sendEvent(canvas.viewport(),event)
+    QApplication.processEvents()
+    assert event.isAccepted()
+
+
+def test_zoom_anchor_fit_and_resize(qtbot,window):
+    w = window
+    v = w.canvas
+    v.image(np.full((2854,1344,3),255,np.uint8))
+    v.draw()
+    v.setFocus()
+    finish(w)
+    fitted = v.transform().m11()
+    pos = v.mapFromScene(QPointF(630,1900))
+    for mod,pixels in ((Qt.NoModifier,False),(Qt.ControlModifier,False),(Qt.NoModifier,True)):
+        scale = v.transform().m11()
+        before = v.mapToScene(pos)
+        wheel(v,pos,mod,pixels)
+        assert v.transform().m11()==pytest.approx(scale*1.25)
+        assert (v.mapFromScene(before)-pos).manhattanLength()<=2
+    qtbot.keyClick(v,Qt.Key_Equal)
+    qtbot.keyClick(v,Qt.Key_Plus)
+    qtbot.keyClick(v,Qt.Key_Minus)
+    assert v.transform().m11()==pytest.approx(fitted*1.25**4)
+    w.zoom_level.click()
+    assert w.zoom_level.text()=="100%"
+    w.resize(965,675)
+    finish(w)
+    assert v.transform().m11()==pytest.approx(1)
+    qtbot.keyClick(v,Qt.Key_0)
+    assert v.fitting and v.mapToScene(v.viewport().rect()).boundingRect().contains(QPointF(0,0))
+    w.zoom_in.click()
+    assert not v.fitting
+    w.fit.click()
+    assert v.fitting and not w.dirty
+
+
+def test_zoom_selection_pan_edit_and_undo(qtbot,window):
+    from PySide6.QtCore import QPoint
+    w = window
+    w.next.click()
+    w.skip.click()
+    w.next.click()
+    finish(w)
+    v = w.canvas
+    qtbot.keyClick(w.queue,Qt.Key_Plus)
+    assert not v.fitting
+    inner = min(w.lookup,key=lambda k:w.lookup[k].area_mm2)
+    w.select_ids([inner])
+    w.zoom_part.click()
+    finish(w)
+    center = v.viewport().rect().center()
+    assert (v.mapFromScene(QPointF(75,75))-center).manhattanLength()<20
+    scale = v.transform().m11()
+    qtbot.mouseClick(v.viewport(),Qt.LeftButton,pos=center)
+    assert w.ids==[inner]
+    w.set_tool("Redraw")
+    qtbot.mouseClick(v.viewport(),Qt.LeftButton,pos=center)
+    marks = list(v.marks)
+    for mode in ("middle","space","button"):
+        if mode=="space":
+            qtbot.keyPress(v,Qt.Key_Space)
+        if mode=="button":
+            w.pan.click()
+        button = Qt.MiddleButton if mode=="middle" else Qt.LeftButton
+        old = v.mapToScene(center)
+        delta = QPoint(26,20)
+        qtbot.mousePress(v.viewport(),button,pos=center)
+        qtbot.mouseMove(v.viewport(),center+delta)
+        qtbot.mouseRelease(v.viewport(),button,pos=center+delta)
+        if mode=="space":
+            qtbot.keyRelease(v,Qt.Key_Space)
+        assert v.mapFromScene(old)==center+delta
+        assert v.marks==marks and w.ids==[inner]
+    w.set_tool("Measure")
+    assert not w.pan.isChecked()
+    qtbot.mouseClick(v.viewport(),Qt.LeftButton,pos=center)
+    first = QPointF(*v.marks[0])
+    w.zoom_in.click()
+    end = v.mapFromScene(first+QPointF(10,0))
+    qtbot.mouseClick(v.viewport(),Qt.LeftButton,pos=end)
+    assert w.toast.text()=="10.0 pixels"
+    w.toggle_layer("Image",False)
+    w.toggle_layer("Image",True)
+    assert v.transform().m11()==pytest.approx(scale*1.25)
+    w.edit("rename","Zoomed part")
+    finish(w)
+    assert w.lookup[inner].name=="Zoomed part"
+    w.undo()
+    finish(w)
+    assert w.lookup[inner].name!="Zoomed part"
+    assert v.transform().m11()==pytest.approx(scale*1.25)
+
+def test_split_across_zoom_and_recenter(qtbot,window):
+    w = window
+    w.next.click()
+    w.skip.click()
+    w.next.click()
+    finish(w)
+    v = w.canvas
+    inner = min(w.lookup,key=lambda k:w.lookup[k].area_mm2)
+    w.select_ids([inner])
+    qtbot.keyClick(w.queue,Qt.Key_Z)
+    finish(w)
+    assert not v.overview.isEmpty()
+    w.set_tool("Split")
+    qtbot.mouseClick(v.viewport(),Qt.LeftButton,pos=v.overview.center().toPoint())
+    assert not v.marks
+    for x in (47,103):
+        w.zoom_out.click()
+        point = v.mapFromScene(QPointF(x,75))
+        assert v.viewport().rect().contains(point)
+        qtbot.mouseClick(v.viewport(),Qt.LeftButton,pos=point)
+        finish(w)
+    assert len(w.lookup)==3
+    for p in w.lookup.values():
+        if "manual boundary" in p.flags:
+            coords = np.array(p.displayed["points"])/w.pitch
+            assert np.sum(abs(coords[:,1]-75)<.15)>=2
+    w.undo()
+    finish(w)
+    assert len(w.lookup)==2

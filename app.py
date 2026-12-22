@@ -833,6 +833,21 @@ if __name__ == "__main__":
                     ok = window.rgb is not None and window.next.isEnabled() and not window.grab().isNull()
                     if "--without-models" in sys.argv:
                         ok = ok and not window.has_weights and window.missing_shown
+                    if ok and "--zoom-test" in sys.argv:
+                        from PySide6.QtCore import QPoint,QPointF
+                        from PySide6.QtGui import QWheelEvent
+                        canvas = window.canvas
+                        window.fit.click()
+                        before = canvas.transform().m11()
+                        pos = QPointF(canvas.viewport().rect().center())
+                        app.sendEvent(canvas.viewport(),QWheelEvent(pos,canvas.viewport().mapToGlobal(pos),
+                            QPoint(),QPoint(0,120),Qt.NoButton,Qt.NoModifier,Qt.ScrollUpdate,False))
+                        app.processEvents()
+                        ok = canvas.transform().m11()>before
+                        window.zoom_level.click()
+                        ok = ok and window.zoom_level.text()=="100%"
+                        window.fit.click()
+                        ok = ok and abs(canvas.transform().m11()-before)<1e-6
                     if ok and "--guided-trace-test" in sys.argv:
                         import guided_project
                         image = np.full((150,150,3),255,np.uint8)

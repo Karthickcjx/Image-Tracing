@@ -8,6 +8,16 @@ Open **dist/Guided/Filigree/Filigree.exe**. Keep the adjacent _internal folder w
 
 See [the design and measured results](docs/ui_design_system.md) and [the designer session guide](docs/usability_test.md).
 
+### Inspect a drawing in Guided
+
+In **Check the parts**, select a component in the drawing or list and click **Part** or press **Z** to fill the canvas with the selection. Ctrl-click multiple parts to inspect them together. The same view transform applies to the image, traced curves and edit points.
+
+- Scroll or Ctrl-scroll over a detail to zoom around the pointer. Use **+** and **−** for centered zoom.
+- Click the percentage or press **1** for 100%. **Fit** or **0** restores the whole image and automatic fitting on resize.
+- Toggle **Pan**, hold Space while dragging, or drag with the middle mouse button. Click the overview in the upper left to jump across the drawing. Selecting an editing tool exits Pan.
+
+Zoom changes the view only. It does not change calibration or exported geometry. Opening an image or project starts with the drawing fitted.
+
 ## Advanced workspace
 
 Choose **Menu → Advanced → Outline workspace** or start with `--advanced`. Keep the adjacent _internal folder with the executable. A source checkout requires the build steps below. The app opens a generated rosette with a known scale. Choose **Curve fitting → Advanced** and **Trace outlines** to fit CAD primitives. Classic remains the default for existing workflows.

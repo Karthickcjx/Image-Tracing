@@ -2,7 +2,7 @@
 from pathlib import Path
 from PySide6.QtCore import Qt, QSize
 from PySide6.QtGui import QPixmap, QIcon, QShortcut, QColor
-from PySide6.QtWidgets import (QWidget,QLabel,QPushButton,QComboBox,QDoubleSpinBox,QLineEdit,
+from PySide6.QtWidgets import (QWidget,QLabel,QSizePolicy,QPushButton,QComboBox,QDoubleSpinBox,QLineEdit,
     QHBoxLayout,QVBoxLayout,QProgressBar,QFrame,QScrollArea,QListWidget,QStackedWidget,
     QApplication,QCheckBox,QGraphicsDropShadowEffect,QAbstractSpinBox)
 from guided_canvas import Canvas,TOOLS
@@ -130,10 +130,30 @@ class Layout:
         area = QVBoxLayout(self.stage)
         area.setContentsMargins(16,14,16,14)
         self.filename = label("","muted")
-        self.fit = self.icon_button("Fit",lambda:self.canvas.fit(),"Fit drawing  ·  0")
-        self.layers = self.icon_button("Layers",self.show_layers,"Layers and legend  ·  L")
-        area.addLayout(row(self.filename,self.layers,self.fit))
+        self.filename.setWordWrap(False)
+        self.filename.setSizePolicy(QSizePolicy.Ignored,QSizePolicy.Preferred)
         self.canvas = Canvas(self)
+        self.zoom_out = button("−",lambda:self.canvas.zoom(.8),tip="Zoom out  ·  −")
+        self.zoom_in = button("+",lambda:self.canvas.zoom(1.25),tip="Zoom in  ·  +")
+        self.zoom_out.setAccessibleName("Zoom out")
+        self.zoom_in.setAccessibleName("Zoom in")
+        self.zoom_level = button("100%",self.canvas.actual_size,tip="Actual size  ·  1")
+        self.zoom_level.setFixedWidth(82)
+        self.zoom_level.setAccessibleName("Zoom percentage. Click for actual size")
+        self.canvas.scaleChanged.connect(lambda s:self.zoom_level.setText(
+            f"{s*100:.1f}%" if s<.1 else f"{s*100:.0f}%"))
+        self.pan = button("Pan",lambda:self.canvas.set_pan(self.pan.isChecked()),
+                          tip="Pan by dragging  ·  Space + drag or middle drag")
+        self.pan.setCheckable(True)
+        self.fit = button("Fit",self.canvas.fit,tip="Fit drawing  ·  0")
+        self.zoom_part = button("Part",self.canvas.focus_parts,tip="Zoom to selected parts  ·  Z")
+        self.layers = self.icon_button("Layers",self.show_layers,"Layers and legend  ·  L")
+        for control in (self.zoom_out,self.zoom_level,self.zoom_in,self.pan,self.fit,self.zoom_part):
+            control.setFocusPolicy(Qt.TabFocus)
+        toolbar = row(self.filename,self.zoom_out,self.zoom_level,self.zoom_in,
+                      self.fit,self.pan,self.zoom_part,self.layers)
+        toolbar.setStretch(0,1)
+        area.addLayout(toolbar)
         self.rail = QWidget()
         self.rail.setObjectName("stage")
         rail = QVBoxLayout(self.rail)

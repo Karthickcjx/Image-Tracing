@@ -186,6 +186,7 @@ class Workflow(Review,Layout,QMainWindow):
         self.path.clear()
         self.canvas.image(self.rgb)
         self.filename.setText(path.name if path else "Sample   /   Rosette pendant")
+        self.filename.setToolTip(self.filename.text())
         self.recents(path)
         self.quality.setText(f"{self.rgb.shape[1]} × {len(self.rgb)} pixels\n"+
             ("\n".join(s for s in warnings if not s[0].isdigit()) or "Clear edges and contrast"))
@@ -321,6 +322,9 @@ class Workflow(Review,Layout,QMainWindow):
         self.tips.setVisible(self.settings.value("welcome",True,type=bool))
         self.rail.setVisible(i==3)
         self.layers.setVisible(i==3)
+        self.zoom_part.setVisible(i==3)
+        self.pan.setChecked(False)
+        self.canvas.set_pan(False)
         self.tools["Pick"].setEnabled(self.ai and self.has_weights)
         self.navigation()
         self.notify(["Scroll to zoom   ·   Hold Space and drag to pan","Shift + arrows moves 10 pixels. Enter picks a point.",
@@ -336,7 +340,8 @@ class Workflow(Review,Layout,QMainWindow):
             self.canvas.setFocus()
         if self.rgb is not None:
             self.canvas.draw()
-            QTimer.singleShot(0,self.canvas.fit)
+            if self.canvas.fitting:
+                self.canvas.fit()
 
     def advance(self):
         if self.step==1:
@@ -580,7 +585,8 @@ class Workflow(Review,Layout,QMainWindow):
         QMessageBox.information(self,"Guide and shortcuts",
             "Open a clear drawing. Pick two points a known distance apart. Enter the length in millimetres, trace, check the parts and choose an export format. Verified means you reviewed every part, not that a measurement is certified.\n\n"
             "Ctrl+O open · Ctrl+S save · Ctrl+Z undo · Ctrl+Y redo\nAlt+Left / Right back and next · Alt+M menu\n"
-            "Tab moves focus · Space + drag pans · 0 fits\nArrows move the pointer · Shift moves faster · Enter picks\n"
+            "Wheel or +/− zoom · 1 actual size · 0 fit · Z zoom to selected parts\n"
+            "Pan with Space + drag or middle drag. Click the overview to navigate.\nArrows move the pointer · Shift moves faster · Enter picks\n"
             "Review list · Arrows move · Enter accepts · F fixes · S skips\nV select · P smart pick · M merge · X split · R redraw · D measure · L layers\n"
             "Advanced opens the original tools. Outline projects use .jewel and open in a separate workspace.")
 

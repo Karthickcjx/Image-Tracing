@@ -1,5 +1,5 @@
 """Drawing surface for the guided workspace. Scene coordinates are image pixels."""
-from PySide6.QtCore import Qt, QPointF, QRectF, QEvent
+from PySide6.QtCore import Qt, QPointF, QRectF, QEvent, Signal
 from PySide6.QtGui import QColor, QPainterPath, QPen, QPainter, QImage, QPixmap
 from PySide6.QtWidgets import QGraphicsView, QGraphicsScene, QGraphicsPathItem, QToolTip
 
@@ -14,13 +14,22 @@ def pixmap(rgb):
 
 
 class Canvas(QGraphicsView):
+    scaleChanged = Signal(float)
+
     def __init__(self, host):
         super().__init__(host)
         self.host = host
         self.setScene(QGraphicsScene(self))
-        self.setAccessibleName("Drawing. Arrow keys move the pointer. Enter picks a point.")
+        self.setAccessibleName("Drawing. Plus and minus zoom. Space and drag pans. Zero fits. Enter picks a point.")
         self.setRenderHints(QPainter.Antialiasing | QPainter.SmoothPixmapTransform)
-        self.setTransformationAnchor(QGraphicsView.AnchorUnderMouse)
+        self.setTransformationAnchor(QGraphicsView.NoAnchor)
+        self.setResizeAnchor(QGraphicsView.AnchorViewCenter)
+        self.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.setViewportUpdateMode(QGraphicsView.FullViewportUpdate)
+        self.fitting = True
+        self.pan = False
+        self.overview = QRectF()
         self.setMouseTracking(True)
         self.setAcceptDrops(False)
         self.setFocusPolicy(Qt.StrongFocus)
@@ -37,20 +46,38 @@ class Canvas(QGraphicsView):
 
     def image(self,rgb):
         self.sheet = pixmap(rgb)
+        self.thumbnail = self.sheet.scaled(125,100,Qt.KeepAspectRatio,Qt.SmoothTransformation)
         self.cursor_pos = QPointF(self.sheet.rect().center())
-        self.setSceneRect(QRectF(self.sheet.rect()))
+        self.set_pan(False)
         self.fit()
 
     def fit(self):
-        if not self.sheet.isNull():
-            self.resetTransform()
-            self.fitInView(self.sceneRect(),Qt.KeepAspectRatio)
-            self.scale(.93,.93)
+        if self.sheet.isNull():
+            return
+        self.fitting = True
+        self.setSceneRect(QRectF(self.sheet.rect()))
+        self.resetTransform()
+        self.fitInView(self.sceneRect(),Qt.KeepAspectRatio)
+        self.scale(.93,.93)
+        self.centerOn(self.sceneRect().center())
+        self.scaleChanged.emit(self.transform().m11())
+
+    def _pan_range(self):
+        # Allow any edge pixel to reach the middle, even on a narrow portrait.
+        half = QRectF(self.viewport().rect()).size()/(2*self.transform().m11())
+        self.setSceneRect(QRectF(self.sheet.rect()).adjusted(
+            -half.width(),-half.height(),half.width(),half.height()))
 
     def resizeEvent(self,e):
         super().resizeEvent(e)
-        if hasattr(self,"sheet"):
+        if not hasattr(self,"sheet") or self.sheet.isNull():
+            return
+        if self.fitting:
             self.fit()
+        else:
+            center = self.mapToScene(self.viewport().rect().center())
+            self._pan_range()
+            self.centerOn(center)
 
     def line(self,points,color,closed=False,dash=False,width=2,div=1):
         path = QPainterPath()
@@ -120,26 +147,63 @@ class Canvas(QGraphicsView):
             painter.drawLine(pos.x()-10,pos.y(),pos.x()+10,pos.y())
             painter.drawLine(pos.x(),pos.y()-10,pos.x(),pos.y()+10)
         visible = self.mapToScene(self.viewport().rect()).boundingRect()
-        if not visible.contains(self.sceneRect()):
-            thumb = self.sheet.scaled(125,100,Qt.KeepAspectRatio,Qt.SmoothTransformation)
+        bounds = QRectF(self.sheet.rect())
+        self.overview = QRectF()
+        if not visible.contains(bounds):
+            thumb = self.thumbnail
+            self.overview = QRectF(12,12,thumb.width(),thumb.height())
             painter.drawPixmap(12,12,thumb)
             painter.translate(12,12)
             scale = thumb.width()/self.sheet.width()
             painter.scale(scale,scale)
             painter.setPen(QPen(QColor("#d55e00"),2/scale))
-            painter.drawRect(visible.intersected(self.sceneRect()))
+            painter.drawRect(visible.intersected(bounds))
         painter.end()
 
-    def zoom(self,factor):
-        if .01 < self.transform().m11()*factor < 90:
-            self.scale(factor,factor)
+    def zoom(self,factor,anchor=None):
+        if self.sheet.isNull():
+            return
+        if anchor is None:
+            anchor = self.viewport().rect().center()
+        point = self.mapToScene(anchor)
+        current = self.transform().m11()
+        target = min(64.,max(.001,current*factor))
+        self.fitting = False
+        self.scale(target/current,target/current)
+        self._pan_range()
+        shift = QPointF(anchor)-QRectF(self.viewport().rect()).center()
+        self.centerOn(point-shift/target)
+        self.scaleChanged.emit(target)
+
+    def actual_size(self):
+        self.zoom(1/self.transform().m11())
+
+    def focus_parts(self):
+        if self.host.step!=3:
+            return
+        bounds = QRectF()
+        for key in self.host.ids:
+            if key in self.paths:
+                bounds = bounds.united(self.paths[key].path().boundingRect())
+        if bounds.isEmpty():
+            return
+        target = .8*min(self.viewport().width()/bounds.width(),self.viewport().height()/bounds.height())
+        self.zoom(target/self.transform().m11())
+        self.centerOn(bounds.center())
+        self.cursor_pos = bounds.center()
+        self.setFocus()
 
     def wheelEvent(self,event):
-        self.zoom(1.0016**event.angleDelta().y())
+        delta = event.angleDelta().y() or event.pixelDelta().y()
+        if delta:
+            self.zoom(1.25**max(-6,min(6,delta/120)),event.position().toPoint())
+            event.accept()
+        else:
+            event.ignore()
 
     def viewportEvent(self,event):
         if event.type()==QEvent.NativeGesture and event.gestureType()==Qt.ZoomNativeGesture:
-            self.zoom(1+event.value())
+            self.zoom(1+event.value(),event.position().toPoint())
             return True
         return super().viewportEvent(event)
 
@@ -147,11 +211,12 @@ class Canvas(QGraphicsView):
         key = e.key()
         if key==Qt.Key_Space:
             self.space = True
+            self._cursor()
         elif key in (Qt.Key_Left,Qt.Key_Right,Qt.Key_Up,Qt.Key_Down) and self.host.step in (1,3):
             delta = 10 if e.modifiers() & Qt.ShiftModifier else 1
             pt = self.cursor_pos+QPointF(int(key==Qt.Key_Right)-int(key==Qt.Key_Left),
                                         int(key==Qt.Key_Down)-int(key==Qt.Key_Up))*delta
-            if self.sceneRect().contains(pt):
+            if QRectF(self.sheet.rect()).contains(pt):
                 self.cursor_pos = pt
                 self.ensureVisible(QRectF(pt.x(),pt.y(),1,1))
                 self.viewport().update()
@@ -162,15 +227,43 @@ class Canvas(QGraphicsView):
                 self.pick(self.cursor_pos,e.modifiers())
         elif key==Qt.Key_Escape:
             self.host.set_tool("Select")
-        elif key in (Qt.Key_Plus,Qt.Key_Minus):
-            self.zoom(1.2 if key==Qt.Key_Plus else .83)
+        elif key in (Qt.Key_Plus,Qt.Key_Equal,Qt.Key_Minus):
+            self.zoom(.8 if key==Qt.Key_Minus else 1.25)
+        elif key==Qt.Key_0:
+            self.fit()
+        elif key==Qt.Key_1:
+            self.actual_size()
+        elif key==Qt.Key_Z and not e.modifiers():
+            self.focus_parts()
         else:
             super().keyPressEvent(e)
 
     def keyReleaseEvent(self,event):
         if event.key()==Qt.Key_Space:
-            self.space = False
+            if not event.isAutoRepeat():
+                self.space = False
+                self._cursor()
+            return
         super().keyReleaseEvent(event)
+
+    def focusOutEvent(self,event):
+        self.space = False
+        self.drag = None
+        self._cursor()
+        super().focusOutEvent(event)
+
+    def set_pan(self,on):
+        self.pan = on
+        self.drag = None
+        self._cursor()
+
+    def _cursor(self):
+        if self.drag is not None:
+            self.viewport().setCursor(Qt.ClosedHandCursor)
+        elif self.pan or self.space:
+            self.viewport().setCursor(Qt.OpenHandCursor)
+        else:
+            self.viewport().unsetCursor()
 
     def hit(self,pos):
         return next((i for i in self.scene().items(pos) if isinstance(i,QGraphicsPathItem) and i.data(0) is not None),None)
@@ -182,7 +275,7 @@ class Canvas(QGraphicsView):
             self.drag = pos
             for bar,d in ((self.horizontalScrollBar(),delta.x()),(self.verticalScrollBar(),delta.y())):
                 bar.setValue(bar.value()+d)
-        elif self.host.step==3:
+        elif self.host.step==3 and not (self.space or self.pan or self.overview.contains(e.position())):
             hit = self.hit(self.mapToScene(pos))
             if hit!=self.hover:
                 if self.hover:
@@ -196,8 +289,17 @@ class Canvas(QGraphicsView):
                     QToolTip.hideText()
 
     def mousePressEvent(self,e):
-        if self.space or e.button()==Qt.MiddleButton:
+        self.setFocus(Qt.MouseFocusReason)
+        if self.overview.contains(e.position()) and e.button()==Qt.LeftButton and not self.space:
+            p = e.position()-self.overview.topLeft()
+            self.centerOn(p.x()*self.sheet.width()/self.overview.width(),
+                          p.y()*self.sheet.height()/self.overview.height())
+            return
+        if e.button()==Qt.MiddleButton or (self.space or self.pan) and e.button()==Qt.LeftButton:
             self.drag = e.position().toPoint()
+            if self.fitting:
+                self.zoom(1)
+            self._cursor()
             return
         self.cursor_pos = self.mapToScene(e.position().toPoint())
         self.pick(self.cursor_pos,e.modifiers(),e.button()==Qt.RightButton)
@@ -205,9 +307,10 @@ class Canvas(QGraphicsView):
 
     def mouseReleaseEvent(self,e):
         self.drag = None
+        self._cursor()
 
     def pick(self,point,modifiers,right=False):
-        if not self.sceneRect().contains(point):
+        if not QRectF(self.sheet.rect()).contains(point):
             return
         hit = self.hit(point)
         self.host.pick((point.x(),point.y()),hit.data(0) if hit else None,

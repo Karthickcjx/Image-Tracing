@@ -86,8 +86,12 @@ class Review:
         for b in (self.accept,self.fix,self.skip_item):
             b.setEnabled(bool(item))
         self.canvas.draw()
-        if self.ids and self.ids[0] in self.canvas.paths:
-            self.canvas.ensureVisible(self.canvas.paths[self.ids[0]],4,4)
+        self.zoom_part.setEnabled(any(key in self.canvas.paths for key in self.ids))
+        if self.ids and self.ids[0] in self.canvas.paths and self.queue.hasFocus() and not self.canvas.fitting:
+            item = self.canvas.paths[self.ids[0]]
+            visible = self.canvas.mapToScene(self.canvas.viewport().rect()).boundingRect()
+            if not visible.intersects(item.sceneBoundingRect()):
+                self.canvas.centerOn(item)
 
     def select_ids(self,ids):
         if not ids:
@@ -98,8 +102,11 @@ class Review:
                 break
         self.ids = ids
         self.canvas.draw()
+        self.zoom_part.setEnabled(any(k in self.canvas.paths for k in self.ids))
 
     def set_tool(self,name):
+        self.pan.setChecked(False)
+        self.canvas.set_pan(False)
         self.canvas.tool = name
         self.canvas.marks = []
         for tool,b in self.tools.items():
@@ -248,8 +255,14 @@ class Review:
     def toggle_layer(self,key,on):
         self.canvas.layers[key] = on
         self.canvas.draw()
+        self.zoom_part.setEnabled(any(k in self.canvas.paths for k in self.ids))
 
     def eventFilter(self,obj,event):
+        if event.type()==QEvent.KeyPress and obj is self.queue:
+            if event.key() in (Qt.Key_Plus,Qt.Key_Equal,Qt.Key_Minus,Qt.Key_1,Qt.Key_0) or (
+                    event.key()==Qt.Key_Z and not event.modifiers()):
+                self.canvas.keyPressEvent(event)
+                return True
         if event.type()==QEvent.KeyPress and obj is self.queue and not event.modifiers():
             if event.key() in (Qt.Key_F,Qt.Key_S,Qt.Key_Return,Qt.Key_Enter,Qt.Key_L,Qt.Key_0,
                                  *(ord(k) for k in TOOLS.values())):
