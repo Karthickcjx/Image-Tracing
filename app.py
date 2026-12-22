@@ -190,6 +190,14 @@ class Studio(QMainWindow):
         self.outline_position = QComboBox()
         self.outline_position.addItems(["Centreline","Inner edge","Outer edge"])
         form.addRow("Outline position",self.outline_position)
+        self.border_snap = QCheckBox("Snap shared lines")
+        form.addRow(self.border_snap)
+        def update_snap():
+            self.border_snap.setEnabled(self.parts_mode.currentIndex()==2 and self.outline_position.currentIndex()==0
+                                        and self.border_smooth.currentText()!="Exact")
+        for field in (self.parts_mode,self.outline_position,self.border_smooth):
+            field.currentIndexChanged.connect(update_snap)
+        update_snap()
         self.parts_angle = number(30,89,5,1)
         form.addRow("Gap angle (degrees)",self.parts_angle)
         self.parts_mode.currentIndexChanged.connect(
@@ -333,7 +341,7 @@ class Studio(QMainWindow):
                 from engine.designer import trace_parts
                 if self.parts_mode.currentIndex()==2:
                     from engine.smooth import trace_border as trace_parts
-                    settings.update(smoothness=self.border_smooth.currentText())
+                    settings.update(smoothness=self.border_smooth.currentText(),snap=self.border_snap.isChecked())
                 result = trace_parts(self.rgb,self.scale,self.outline_position.currentText(),
                                      gap,self.parts_angle.value(),**settings)
             else:

@@ -175,6 +175,7 @@ class Workflow(Review,Layout,QMainWindow):
         self.length.setValue(state.get("length",0))
         self.preset.setCurrentText(state.get("preset",self.settings.value("preset","Pendant")))
         self.apply_preset(self.preset.currentText())
+        self.snap.setChecked(False)
         self.method.setCurrentIndex(0)
         self.smoothness.setCurrentIndex(0)
         self.position.setCurrentIndex(0)
@@ -202,12 +203,13 @@ class Workflow(Review,Layout,QMainWindow):
 
     def options(self,values=None):
         if values:
+            self.snap.setChecked(bool(values[6]) if len(values)>6 else False)
             self.method.setCurrentText(values[4] if len(values)>4 else "Designer graph")
             self.smoothness.setCurrentText(values[5] if len(values)>5 else "Balanced")
             self.position.setCurrentText(values[0])
             for w,v in zip((self.area,self.gap,self.angle),values[1:]):
                 w.setValue(v)
-        return [self.position.currentText(),self.area.value(),self.gap.value(),self.angle.value(),self.method.currentText(),self.smoothness.currentText()]
+        return [self.position.currentText(),self.area.value(),self.gap.value(),self.angle.value(),self.method.currentText(),self.smoothness.currentText(),self.snap.isChecked()]
 
     def state(self):
         return dict(step=self.step,pitch=self.pitch,source=self.scale_source,points=self.points.copy(),

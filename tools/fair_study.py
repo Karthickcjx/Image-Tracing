@@ -42,3 +42,16 @@ if __name__=="__main__":
     for mode in ("Balanced","Smooth"):
         result = trace_border(image,PITCH,baseline=baseline,smoothness=mode)
         save(result,mode,image)
+        if mode=="Balanced":
+            from engine.shared_border import constrain
+            from engine.parts import hierarchy
+            from engine.smooth import shared
+            clone = deepcopy(result)
+            paths = {p.id:np.asarray(p.displayed["points"])/PITCH for p in baseline.parts}
+            report = clone.report
+            report["snap_requested"] = True
+            constrain(clone.parts,paths,PITCH,report["tolerances"]["smoothing_px"],.045,report)
+            hierarchy(clone.parts)
+            report["neighbours"] = shared({p.id:np.array(p.displayed["points"])/PITCH for p in clone.parts},
+                                           report["stroke_px"],PITCH,.045)
+            save(clone,"Snapped",image)

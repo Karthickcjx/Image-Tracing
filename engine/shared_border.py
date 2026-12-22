@@ -1,156 +1,106 @@
-"""Fit and reuse graph-backed shared seams. A connected patch is committed atomically."""
+"""Optional symmetric snapping of compatible whole spans, with no graph fallback."""
 from collections import defaultdict
+from copy import deepcopy
+
 import numpy as np
-import shapely as sh
-from scipy.ndimage import gaussian_filter1d
-from scipy.interpolate import CubicSpline
 
+from .geometry import _tangent
 from .parts import curve
-from .smooth import sample,scaled,unit,closed,errors,stats,controls
+from .smooth import errors,sample,scaled,stats
 
 
-def linework(q):
-    return [dict(type="line",points=[a.tolist(),b.tolist()]) for a,b in zip(q,q[1:])]
-
-
-def fit_run(p,tol):
-    """Natural cubics with fixed junctions. Subdivide at the largest missed sample."""
-    ref = sh.LineString(p)
-    s = np.r_[0,np.cumsum(np.linalg.norm(np.diff(p,axis=0),axis=1))]
-    if len(p)<=2 or np.any(np.diff(s)<1e-9):
-        return linework(p)
-    knots = [0,len(p)-1]
-    for _ in range(min(40,len(p)-2)):
-        if len(knots)==2:
-            proposed = linework(p[knots])
-        else:
-            f = CubicSpline(s[knots],p[knots],bc_type="natural")
-            proposed = []
-            for a,b in zip(knots,knots[1:]):
-                h = (s[b]-s[a])/3
-                pts = [p[a],p[a]+h*f(s[a],1),p[b]-h*f(s[b],1),p[b]]
-                proposed.append(dict(type="spline",points=np.array(pts).tolist()))
-        xy = np.vstack([sample(proposed),p[-1]])
-        line = sh.LineString(xy)
-        d = sh.distance(sh.points(p),line)
-        reverse = sh.distance(sh.points(xy),ref)
-        if max(max(d),max(reverse))<=tol and line.is_simple and line.length>0:
-            return proposed
-        d[knots] = -1
-        if max(d)<1e-8:
-            break
-        knots.append(int(np.argmax(d)))
-        knots.sort()
-    reduced = ref.simplify(tol,preserve_topology=True)
-    return linework(np.array(reduced.coords))
+def _replace(segments,index,points):
+    trial = deepcopy(segments)
+    trial[index]["points"] = points.tolist()
+    for offset,end in ((-1,-1),(1,0)):
+        neighbour = trial[(index+offset)%len(trial)]
+        if neighbour["type"] not in ("line","spline"):
+            raise ValueError("Protected arc")
+        q = np.array(neighbour["points"])
+        delta = points[0 if offset==-1 else -1]-q[end]
+        q[end] += delta
+        if neighbour["type"]=="spline":
+            q[1 if end==0 else -2] += delta
+        neighbour["points"] = q.tolist()
+    for j,a in enumerate(trial):
+        def aligned(seq):
+            return _tangent(seq[j-1],-1)@_tangent(seq[j],0)>1-1e-8
+        if aligned(segments) and not aligned(trial):
+            raise ValueError("Would break tangent continuity")
+    return trial
 
 
 def constrain(parts,original,pitch,tol,limit,report):
-    tol = min(tol,.48*limit/pitch)
+    from .smooth import controls
     owners = defaultdict(list)
-    def edge(a,b):
-        return tuple(sorted((tuple(a),tuple(b))))
     for i,q in original.items():
         for a,b in zip(q,np.roll(q,-1,0)):
-            owners[edge(a,b)].append(i)
-    lookup = {part.id:part for part in parts}
-    candidates = {i:np.array(lookup[i].displayed["points"])/pitch for i in original}
-    lines = {i:sh.LineString(closed(p)) for i,p in candidates.items()}
-    def projection(i,q):
-        return sh.get_coordinates(sh.line_interpolate_point(lines[i],sh.line_locate_point(lines[i],sh.points(q))))
-    neighbours = defaultdict(set)
-    pairs = defaultdict(list)
-    for (a,b),ids in owners.items():
-        if len(ids)==2:
-            i,j = ids
-            neighbours[i].add(j)
-            neighbours[j].add(i)
-            pairs[i,j].append(a)
-    runs = {}
-    protected = set()
-    log = report["shared_seams"] = []
-    applied = set()
-    report["shared_adjustments"] = []
-    remaining = set(neighbours)
-    while remaining:
-        stack = [min(remaining)]
-        group = set()
-        while stack:
-            i = stack.pop()
-            if i not in group:
-                group.add(i)
-                stack.extend(neighbours[i]-group)
-        remaining -= group
-        if all(np.linalg.norm(projection(i,q)-projection(j,q),axis=1).max()*pitch<=limit
-               for (i,j),q in pairs.items() if i in group):
+            owners[tuple(sorted((tuple(a),tuple(b))))].append(i)
+    pairs = {tuple(sorted(v)) for v in owners.values() if len(v)==2 and v[0]!=v[1]}
+    rows = {r["part"]:r for r in report.get("cell_log",[]) if "offset_error_px" in r}
+    lookup = {p.id:p for p in parts}
+    edges = {}
+    for i in sorted(original):
+        loop = lookup[i].displayed
+        if lookup[i].completed:
             continue
-        staged = {}
-        retry = False
-        for i in sorted(group):
-            q = original[i]
-            ids = [tuple(owners[edge(a,b)]) for a,b in zip(q,np.roll(q,-1,0))]
-            cuts = [k for k,tag in enumerate(ids) if tag!=ids[k-1]]
-            if not cuts or lookup[i].completed:
-                staged[i] = None
+        if loop.get("fair_segments"):
+            edges[i] = scaled(loop["fair_segments"],1/pitch)
+        elif not report.get("cell_log"):
+            pts = np.asarray(loop["points"])/pitch
+            edges[i] = [dict(type="line",points=[a.tolist(),b.tolist()]) for a,b in zip(pts,np.roll(pts,-1,0))]
+    seams = report["shared_seams"] = []
+    changes = report["shared_adjustments"] = []
+    skipped = report["unsnapped"] = []
+    locked = set()
+    for pair in sorted(pairs):
+        i,j = pair
+        reason = "No compatible whole span"
+        choices = []
+        if i in edges and j in edges and not locked.intersection(pair):
+            for a,left in enumerate(edges[i]):
+                if left["type"] not in ("line","spline"):
+                    continue
+                for b,right in enumerate(edges[j]):
+                    if left["type"]!=right["type"]:
+                        continue
+                    x,y = np.array(left["points"]),np.array(right["points"])[::-1]
+                    gap = np.linalg.norm(x-y,axis=1).max()
+                    if gap<1e-9:
+                        continue
+                    w = min(rows[k]["min_width_px"] if k in rows else report.get("stroke_px",8.) for k in pair)
+                    if gap<=min(w*.25,2*tol,2*limit/pitch):
+                        choices.append((gap,a,b,(x+y)/2))
+        for gap,a,b,mid in sorted(choices,key=lambda item:item[:3]):
+            staged = []
+            try:
+                for k,idx,pts in ((i,a,mid),(j,b,mid[::-1])):
+                    # Convex hull bound for Bezier displacement, including
+                    # endpoint edits and translated adjacent tangent handles.
+                    spent = rows[k]["offset_error_px"]["maximum"] if k in rows else 0
+                    if gap/2+spent>min(tol,limit/pitch):
+                        raise ValueError("Insufficient remaining offset tolerance")
+                    segs = _replace(edges[k],idx,pts)
+                    xy = sample(segs)
+                    loop = curve(xy*pitch)
+                    d = errors(xy,np.asarray(lookup[k].displayed["points"])/pitch)
+                    if d.max()+spent>min(tol,limit/pitch):
+                        raise ValueError("Sampled displacement exceeds budget")
+                    loop["fair_segments"] = scaled(segs,pitch)
+                    for s in loop["fair_segments"]:
+                        s["metrics"] = dict(passed=True,loop_max_mm=float((spent+max(d.max(),gap/2))*pitch))
+                    staged.append((k,loop,dict(part=k,offset_change_mm=stats(d*pitch),controls=controls(segs))))
+            except ValueError as exc:
+                reason = str(exc)
                 continue
-            segs = []
-            for start,stop in zip(cuts,cuts[1:]+[cuts[0]+len(q)]):
-                run = q[np.arange(start,stop+1)%len(q)]
-                tag = ids[start]
-                reverse = tuple(run[0])>tuple(run[-1])
-                if reverse:
-                    run = run[::-1]
-                key = (tag,run.tobytes())
-                if key in protected or any(lookup[j].completed for j in tag):
-                    runs[key] = linework(np.array(sh.LineString(run).simplify(min(.03,tol)).coords))
-                if key not in runs:
-                    # A projection near a different branch is unsafe. Bound movement
-                    # in the graph-normal direction and lock junction endpoints.
-                    tangent = unit(np.gradient(run,axis=0))
-                    normal = tangent[:,::-1]*[1,-1]
-                    shift = np.mean([((projection(j,run)-run)*normal).sum(1) for j in tag],axis=0)
-                    shift = gaussian_filter1d(np.clip(shift,-tol*.4,tol*.4),1.5)
-                    shift[[0,-1]] = 0
-                    fitted = fit_run(run+normal*shift[:,None],tol*.55)
-                    runs[key] = fitted
-
-                pieces = runs[key]
-                if reverse:
-                    pieces = [dict(s,points=s["points"][::-1]) for s in reversed(pieces)]
-                segs.extend(pieces)
-            xy = sample(segs)
-            graph_error = errors(q,xy).max() if len(xy)>=3 else np.inf
-            if graph_error>tol or not sh.Polygon(xy).is_valid:
-                # A failed loop locks only its incident runs to measured vertices.
-                previous = len(protected)
-                protected.update(k for k in runs if i in k[0])
-                retry |= len(protected)>previous
-                report["actions"].append(dict(part=i,reason="Seam fit failed topology or deviation check. Locked incident runs."))
-                continue
-            loop = curve(xy*pitch)
-            movement = errors(candidates[i],xy)*pitch
-            loop["fair_segments"] = scaled(segs,pitch)
-            for seg in loop["fair_segments"]:
-                seg["metrics"] = dict(passed=True,reference="shared graph",loop_max_mm=float(graph_error*pitch))
-            staged[i] = (loop,stats(movement))
-        if retry:
-            remaining.update(group)
-            continue
-        if len(staged)!=len(group):
-            report["actions"].append(dict(reason="Rejected shared patch",ids=sorted(group)))
-            continue
-        applied.update(group)
-        for i,entry in staged.items():
-            if entry is None:
-                continue
-            loop,movement = entry
-            part = lookup[i]
-            part.outline = part.visible_outline = loop
-            report["shared_adjustments"].append(dict(part=i,offset_change_mm=movement,
-                controls=controls(loop["fair_segments"])))
-            if movement["maximum"]>limit:
-                part.review.append("SHARED")
-
-    for (tag,raw),segments in runs.items():
-        if len(tag)>1 and set(tag)<=applied:
-            log.append(dict(owners=list(tag),segments_px=segments,locked=(tag,raw) in protected))
+            for k,loop,record in staged:
+                lookup[k].outline = lookup[k].visible_outline = loop
+                changes.append(record)
+            locked.update(pair)
+            seams.append(dict(owners=list(pair),mean_points_px=mid.tolist(),max_motion_mm=float(gap*pitch/2)))
+            break
+        else:
+            skipped.append(dict(pair=list(pair),reason=reason))
+            for k in pair:
+                if "SHARED" not in lookup[k].review:
+                    lookup[k].review.append("SHARED")

@@ -4,7 +4,7 @@ from PySide6.QtCore import Qt, QSize
 from PySide6.QtGui import QPixmap, QIcon, QShortcut, QColor
 from PySide6.QtWidgets import (QWidget,QLabel,QPushButton,QComboBox,QDoubleSpinBox,QLineEdit,
     QHBoxLayout,QVBoxLayout,QProgressBar,QFrame,QScrollArea,QListWidget,QStackedWidget,
-    QApplication,QGraphicsDropShadowEffect,QAbstractSpinBox)
+    QApplication,QCheckBox,QGraphicsDropShadowEffect,QAbstractSpinBox)
 from guided_canvas import Canvas,TOOLS
 
 ASSETS = Path(__file__).parent/"ui"
@@ -247,6 +247,15 @@ class Layout:
                        ("Gap in stroke widths",self.gap),("Gap angle (°)",self.angle)]:
             form.addWidget(label(name))
             form.addWidget(w)
+        self.snap = QCheckBox("Snap shared lines")
+        self.snap.setToolTip("Average compatible nearby edges within the remaining fit tolerance.")
+        def update_snap():
+            self.snap.setEnabled(self.method.currentIndex()==1 and self.position.currentIndex()==0
+                                 and self.smoothness.currentText()!="Exact")
+        for field in (self.method,self.smoothness,self.position):
+            field.currentIndexChanged.connect(update_snap)
+        update_snap()
+        form.addWidget(self.snap)
         self.drawer.hide()
         self.advanced = button("Advanced",lambda:self.drawer.setVisible(self.advanced.isChecked()))
         self.advanced.setCheckable(True)
