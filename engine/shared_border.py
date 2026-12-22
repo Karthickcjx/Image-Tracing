@@ -20,7 +20,12 @@ def _replace(segments,index,points):
         delta = points[0 if offset==-1 else -1]-q[end]
         q[end] += delta
         if neighbour["type"]=="spline":
-            q[1 if end==0 else -2] += delta
+            h = 1 if end==0 else -2
+            q[h] += delta
+            opposite = -1 if end==0 else 0
+            if _tangent(segments[(index+offset)%len(trial)],end)@_tangent(segments[index],opposite)>1-1e-8:
+                length = np.linalg.norm(q[h]-q[end])
+                q[h] = q[end]+offset*length*_tangent(trial[index],opposite)
         neighbour["points"] = q.tolist()
     for j,a in enumerate(trial):
         def aligned(seq):
@@ -42,7 +47,7 @@ def constrain(parts,original,pitch,tol,limit,report):
     edges = {}
     for i in sorted(original):
         loop = lookup[i].displayed
-        if lookup[i].completed:
+        if lookup[i].completed or (report.get("cell_log") and i not in rows):
             continue
         if loop.get("fair_segments"):
             edges[i] = scaled(loop["fair_segments"],1/pitch)
@@ -81,6 +86,10 @@ def constrain(parts,original,pitch,tol,limit,report):
                     if gap/2+spent>min(tol,limit/pitch):
                         raise ValueError("Insufficient remaining offset tolerance")
                     segs = _replace(edges[k],idx,pts)
+                    motion = max(np.linalg.norm(np.array(x["points"])-y["points"],axis=1).max()
+                                 for x,y in zip(segs,edges[k]))
+                    if motion+spent>min(tol,limit/pitch):
+                        raise ValueError("Tangent adjustment exceeds budget")
                     xy = sample(segs)
                     loop = curve(xy*pitch)
                     d = errors(xy,np.asarray(lookup[k].displayed["points"])/pitch)
@@ -88,7 +97,7 @@ def constrain(parts,original,pitch,tol,limit,report):
                         raise ValueError("Sampled displacement exceeds budget")
                     loop["fair_segments"] = scaled(segs,pitch)
                     for s in loop["fair_segments"]:
-                        s["metrics"] = dict(passed=True,loop_max_mm=float((spent+max(d.max(),gap/2))*pitch))
+                        s["metrics"] = dict(passed=True,loop_max_mm=float((spent+max(d.max(),motion))*pitch))
                     staged.append((k,loop,dict(part=k,offset_change_mm=stats(d*pitch),controls=controls(segs))))
             except ValueError as exc:
                 reason = str(exc)
