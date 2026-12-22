@@ -29,7 +29,29 @@ def load(path):
                 if e.closed:
                     p = np.vstack([p,p[0]])
             elif kind=="SPLINE":
-                p = np.array([v.xyz[:2] for v in e.flattening(.0001,segments=8)])
+                cp = np.array(e.control_points)[:,:2] if len(e.control_points) else []
+                if (len(cp)>=4 and e.dxf.degree==3 and
+                    (len(cp)-1)%3==0 and np.array_equal(np.unique(e.knots,return_counts=True)[1],
+                    [4]+[3]*((len(cp)-4)//3)+[4])):
+                    # Evaluate identical shared spans in canonical order.
+                    pieces = []
+                    for i in range(0,len(cp)-1,3):
+                        a = cp[i:i+4]
+                        back = tuple(a[0])>tuple(a[-1])
+                        if back:
+                            a = a[::-1]
+                        t = np.linspace(0,1,max(32,int(np.linalg.norm(np.diff(a,axis=0),axis=1).sum()*scale/.002)))
+                        u = 1-t
+                        basis = np.column_stack([u**3,3*u*u*t,3*u*t*t,t**3])
+                        if len(e.weights):
+                            w = np.array(e.weights[i:i+4])
+                            basis *= w[::-1] if back else w
+                            basis /= basis.sum(axis=1)[:,None]
+                        v = basis@a
+                        pieces.append((v[::-1] if back else v)[:-1])
+                    p = np.vstack([*pieces,cp[-1]])
+                else:
+                    p = np.array([v.xyz[:2] for v in e.flattening(.000005/scale,segments=12)])
             elif kind=="LINE":
                 p = np.array([e.dxf.start.xy,e.dxf.end.xy])[:,:2]
             elif kind in ("ARC","CIRCLE","ELLIPSE","LWPOLYLINE","POLYLINE"):

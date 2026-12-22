@@ -40,15 +40,22 @@ def records(result,height):
         if group:
             meta["group"] = group
             layer = group
+        if "edge_ids" in part.displayed:
+            meta["edge_ids"] = part.displayed["edge_ids"]
         yield layer,True,np.array(part.displayed["points"]),meta
     for i,f in enumerate(result.open_curves):
         xy = np.array(f["points"])
         _check(len(xy)>=2 and np.isfinite(xy).all() and not np.array_equal(xy[0],xy[-1])
                and (f["part_id"] in polys or (f["part_id"] is None and f["layer"]=="centrelines")))
-        yield f["layer"],False,xy,dict(name=f"{f['layer']}_{i+1:03}",parent_id=f["part_id"])
+        meta = dict(name=f"{f['layer']}_{i+1:03}",parent_id=f["part_id"])
+        if "edge_ids" in f:
+            meta.update(id=-i-1,edge_ids=f["edge_ids"])
+        yield f["layer"],False,xy,meta
 
 
-def svg(path,rows,height,unscaled):
+def svg(path,rows,height,unscaled,fair=None):
+    from .export import _svg_element,_verify_path
+    original = {}
     lo = np.vstack([r[2] for r in rows]).min(0)
     hi = np.vstack([r[2] for r in rows]).max(0)
     w,h = hi-lo
@@ -59,6 +66,11 @@ def svg(path,rows,height,unscaled):
         group = ET.SubElement(root,"g",id=layer)
         for key,closed,q,meta in rows:
             if key==layer:
+                if fair and meta.get("id") in fair:
+                    el = _svg_element(group,fair[meta["id"]])
+                    el.set("data-part",json.dumps(meta))
+                    original[meta["id"]] = q
+                    continue
                 ET.SubElement(group,"polygon" if closed else "polyline",
                     points=" ".join(f"{x},{y}" for x,y in q),attrib={"data-part":json.dumps(meta)})
     if unscaled:
@@ -69,6 +81,16 @@ def svg(path,rows,height,unscaled):
     _same(list(map(float,read.get("viewBox").split())),[*lo,w,h])
     for group in read:
         for el in group:
+            if fair and not el.tag.endswith("polyline"):
+                meta = json.loads(el.get("data-part"))
+                seq = fair[meta["id"]]
+                if el.tag.endswith("path"):
+                    _verify_path(el,seq)
+                else:
+                    expected = _svg_element(ET.Element("g"),seq)
+                    _check(el.tag.endswith("}"+expected.tag) and all(el.get(k)==v for k,v in expected.attrib.items()))
+                yield group.get("id"),seq[0]["closed"],original[meta["id"]],meta
+                continue
             yield group.get("id"),el.tag.endswith("polygon"),np.fromstring(
                 el.get("points").replace(","," "),sep=" ").reshape(-1,2),json.loads(el.get("data-part"))
 
@@ -105,7 +127,7 @@ def rhino(path,rows,height,unscaled,fair=None):
         attrs.LayerIndex = layers[layer]
         attrs.SetUserString("Filigree",json.dumps(meta))
         pts = [r.Point3d(x,height-y,0) for x,y in q]
-        if closed and fair and meta["id"] in fair:
+        if fair and meta.get("id") in fair:
             segments = fair[meta["id"]]
             if len(segments)==1:
                 c = _rhino_segment(r,segments[0])
@@ -113,7 +135,7 @@ def rhino(path,rows,height,unscaled,fair=None):
                 c = r.PolyCurve()
                 for seg in segments:
                     _check(c.Append(_rhino_segment(r,seg)))
-            _check(c.IsValid and c.IsClosed)
+            _check(c.IsValid and c.IsClosed==closed)
         else:
             c = r.PolylineCurve(pts+pts[:int(closed)])
         doc.Objects.AddCurve(c,attrs)
@@ -128,11 +150,11 @@ def rhino(path,rows,height,unscaled,fair=None):
         if fair and meta.get("id") in fair:
             key = meta["id"]
             pieces = c.Explode() if isinstance(c,r.PolyCurve) else [c]
-            _check(len(pieces)==len(fair[key]) and c.IsClosed)
+            _check(len(pieces)==len(fair[key]) and c.IsClosed==fair[key][0]["closed"])
             for piece,seg in zip(pieces,fair[key]):
                 _same(signature(piece),signature(_rhino_segment(r,seg)))
-            q = next(xy for _,closed,xy,m in rows if closed and m["id"]==key)
-            yield read.Layers[obj.Attributes.LayerIndex].Name,True,q,meta
+            q = next(xy for _,closed,xy,m in rows if m.get("id")==key)
+            yield read.Layers[obj.Attributes.LayerIndex].Name,c.IsClosed,q,meta
             continue
         pts = [c.Point(i) for i in range(c.PointCount-int(c.IsClosed))]
         yield (read.Layers[obj.Attributes.LayerIndex].Name,c.IsClosed,
@@ -149,7 +171,26 @@ def export_parts(path,result,height,*,source=None):
     with TemporaryDirectory(dir=path.parent) as tmp:
         staged = Path(tmp)/path.name
         kwargs = {}
-        if writer is rhino:
+        if result.report.get("edges_fitted"):
+            from .strokes import resolve,sample_loop
+            fair = {}
+            for part in result.parts:
+                refs = part.displayed.get("edge_ids")
+                if not refs:
+                    raise ValueError("An edited loop has no shared edges. Rebuild the network before export.")
+                seq = resolve(result.report["edges_fitted"],refs)
+                _same(sample_loop(seq),part.displayed["points"])
+                fair[part.id] = _segments(dict(segments=seq),0 if writer is svg else height)
+            for i,detail in enumerate(result.open_curves):
+                if detail.get("edge_ids"):
+                    seq = resolve(result.report["edges_fitted"],detail["edge_ids"])
+                    _same(np.vstack([sample_loop(seq),seq[-1]["points"][-1]]),detail["points"])
+                    fair[-i-1] = _segments(dict(segments=seq,closed=False),0 if writer is svg else height)
+            if writer is dxf:
+                from .stroke_export import dxf as fitted_dxf
+                writer = fitted_dxf
+            kwargs["fair"] = fair
+        elif writer is rhino:
             from .smooth import sample, scaled
             fair = {}
             for part in result.parts:
