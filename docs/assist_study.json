@@ -1,0 +1,317 @@
+{
+  "synthetic_circles": {
+    "encoder_or_cache_s": 1.082435499993153,
+    "decoder_ms_median": 33.09159999480471,
+    "decoder_ms_max": 39.61549999075942,
+    "n": 12,
+    "one": 12,
+    "two": 12,
+    "cases": [
+      {
+        "key": 4,
+        "first": [
+          4
+        ],
+        "second": [
+          4
+        ]
+      },
+      {
+        "key": 8,
+        "first": [
+          8
+        ],
+        "second": [
+          8
+        ]
+      },
+      {
+        "key": 12,
+        "first": [
+          12
+        ],
+        "second": [
+          12
+        ]
+      },
+      {
+        "key": 3,
+        "first": [
+          3
+        ],
+        "second": [
+          3
+        ]
+      },
+      {
+        "key": 7,
+        "first": [
+          7
+        ],
+        "second": [
+          7
+        ]
+      },
+      {
+        "key": 11,
+        "first": [
+          11
+        ],
+        "second": [
+          11
+        ]
+      },
+      {
+        "key": 2,
+        "first": [
+          2
+        ],
+        "second": [
+          2
+        ]
+      },
+      {
+        "key": 6,
+        "first": [
+          6
+        ],
+        "second": [
+          6
+        ]
+      },
+      {
+        "key": 10,
+        "first": [
+          10
+        ],
+        "second": [
+          10
+        ]
+      },
+      {
+        "key": 1,
+        "first": [
+          1
+        ],
+        "second": [
+          1
+        ]
+      },
+      {
+        "key": 5,
+        "first": [
+          5
+        ],
+        "second": [
+          5
+        ]
+      },
+      {
+        "key": 9,
+        "first": [
+          9
+        ],
+        "second": [
+          9
+        ]
+      }
+    ]
+  },
+  "tikka_self_referenced": {
+    "encoder_or_cache_s": 1.0477029000176117,
+    "decoder_ms_median": 40.55970000626985,
+    "decoder_ms_max": 51.20709998300299,
+    "n": 20,
+    "one": 17,
+    "two": 17,
+    "cases": [
+      {
+        "key": 1,
+        "first": [
+          1
+        ],
+        "second": [
+          1
+        ]
+      },
+      {
+        "key": 9,
+        "first": [
+          9
+        ],
+        "second": [
+          9
+        ]
+      },
+      {
+        "key": 17,
+        "first": [
+          17
+        ],
+        "second": [
+          17
+        ]
+      },
+      {
+        "key": 25,
+        "first": [
+          25
+        ],
+        "second": [
+          25
+        ]
+      },
+      {
+        "key": 33,
+        "first": [
+          33
+        ],
+        "second": [
+          33
+        ]
+      },
+      {
+        "key": 41,
+        "first": [
+          41
+        ],
+        "second": [
+          41
+        ]
+      },
+      {
+        "key": 49,
+        "first": [
+          49
+        ],
+        "second": [
+          49
+        ]
+      },
+      {
+        "key": 57,
+        "first": [
+          57
+        ],
+        "second": [
+          57
+        ]
+      },
+      {
+        "key": 65,
+        "first": [
+          65
+        ],
+        "second": [
+          65
+        ]
+      },
+      {
+        "key": 73,
+        "first": [
+          54
+        ],
+        "second": [
+          54
+        ]
+      },
+      {
+        "key": 81,
+        "first": [
+          81
+        ],
+        "second": [
+          81
+        ]
+      },
+      {
+        "key": 89,
+        "first": [
+          82
+        ],
+        "second": [
+          82
+        ]
+      },
+      {
+        "key": 97,
+        "first": [
+          97
+        ],
+        "second": [
+          97
+        ]
+      },
+      {
+        "key": 105,
+        "first": [
+          105
+        ],
+        "second": [
+          105
+        ]
+      },
+      {
+        "key": 113,
+        "first": [
+          113
+        ],
+        "second": [
+          113
+        ]
+      },
+      {
+        "key": 121,
+        "first": [
+          121
+        ],
+        "second": [
+          121
+        ]
+      },
+      {
+        "key": 129,
+        "first": [
+          129
+        ],
+        "second": [
+          129
+        ]
+      },
+      {
+        "key": 137,
+        "first": [
+          137
+        ],
+        "second": [
+          137
+        ]
+      },
+      {
+        "key": 145,
+        "first": [
+          145
+        ],
+        "second": [
+          145
+        ]
+      },
+      {
+        "key": 153,
+        "first": [
+          54
+        ],
+        "second": [
+          54
+        ]
+      }
+    ]
+  },
+  "synthetic_pairs": {
+    "drawings": 10,
+    "pairs": 120,
+    "suggested": 83,
+    "precision": 0.963855421686747,
+    "recall": 1.0
+  }
+}

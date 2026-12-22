@@ -1,0 +1,267 @@
+{
+  "dataset_sha256": "6eb1b47aa6e9494fa22c88a152ace04fcb4b68686a1ef9fbab03597bbaa914bc",
+  "synthetic": {
+    "drawings": 8,
+    "faces": 80,
+    "rules": {
+      "confusion": {
+        "bead": {
+          "bead": 23,
+          "other": 1
+        },
+        "teardrop": {
+          "other": 8
+        },
+        "petal": {
+          "other": 11,
+          "petal": 5
+        },
+        "scroll": {
+          "scroll": 8
+        },
+        "band": {
+          "band": 8,
+          "bead": 8
+        },
+        "stone_seat": {},
+        "stone": {},
+        "cap": {},
+        "pearl": {},
+        "wire": {},
+        "other": {},
+        "space": {
+          "bead": 8
+        }
+      },
+      "per_type": {
+        "bead": {
+          "precision": 0.5897435897435898,
+          "recall": 0.9583333333333334
+        },
+        "teardrop": {
+          "precision": null,
+          "recall": 0.0
+        },
+        "petal": {
+          "precision": 1.0,
+          "recall": 0.3125
+        },
+        "scroll": {
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "band": {
+          "precision": 1.0,
+          "recall": 0.5
+        },
+        "stone_seat": {
+          "precision": null,
+          "recall": null
+        },
+        "stone": {
+          "precision": null,
+          "recall": null
+        },
+        "cap": {
+          "precision": null,
+          "recall": null
+        },
+        "pearl": {
+          "precision": null,
+          "recall": null
+        },
+        "wire": {
+          "precision": null,
+          "recall": null
+        },
+        "other": {
+          "precision": 0.0,
+          "recall": null
+        },
+        "space": {
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "top1": 0.55,
+      "top2": null,
+      "type_top1": 0.6111111111111112,
+      "part_space": 0.9
+    },
+    "forest": {
+      "confusion": {
+        "bead": {
+          "bead": 23,
+          "petal": 1
+        },
+        "teardrop": {
+          "teardrop": 8
+        },
+        "petal": {
+          "petal": 16
+        },
+        "scroll": {
+          "scroll": 8
+        },
+        "band": {
+          "band": 16
+        },
+        "stone_seat": {},
+        "stone": {},
+        "cap": {},
+        "pearl": {},
+        "wire": {},
+        "other": {},
+        "space": {
+          "space": 7,
+          "band": 1
+        }
+      },
+      "per_type": {
+        "bead": {
+          "precision": 1.0,
+          "recall": 0.9583333333333334
+        },
+        "teardrop": {
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "petal": {
+          "precision": 0.9411764705882353,
+          "recall": 1.0
+        },
+        "scroll": {
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "band": {
+          "precision": 0.9411764705882353,
+          "recall": 1.0
+        },
+        "stone_seat": {
+          "precision": null,
+          "recall": null
+        },
+        "stone": {
+          "precision": null,
+          "recall": null
+        },
+        "cap": {
+          "precision": null,
+          "recall": null
+        },
+        "pearl": {
+          "precision": null,
+          "recall": null
+        },
+        "wire": {
+          "precision": null,
+          "recall": null
+        },
+        "other": {
+          "precision": null,
+          "recall": null
+        },
+        "space": {
+          "precision": 1.0,
+          "recall": 0.875
+        }
+      },
+      "top1": 0.975,
+      "top2": 1.0,
+      "type_top1": 0.9861111111111112,
+      "part_space": 0.9875
+    },
+    "reliability": [
+      {
+        "lower": 0.3,
+        "count": 1,
+        "mean": 0.34927472916593133,
+        "observed": 1.0
+      },
+      {
+        "lower": 0.4,
+        "count": 2,
+        "mean": 0.4522184759495981,
+        "observed": 0.5
+      },
+      {
+        "lower": 0.5,
+        "count": 3,
+        "mean": 0.5326284500207646,
+        "observed": 0.6666666666666666
+      },
+      {
+        "lower": 0.7,
+        "count": 3,
+        "mean": 0.7682794824349123,
+        "observed": 1.0
+      },
+      {
+        "lower": 0.8,
+        "count": 2,
+        "mean": 0.8731117361052346,
+        "observed": 1.0
+      },
+      {
+        "lower": 0.9,
+        "count": 69,
+        "mean": 0.9910615227735512,
+        "observed": 1.0
+      }
+    ],
+    "drawing_mean_delta": 0.42500000000000004,
+    "ci95": [
+      0.4,
+      0.4625
+    ]
+  },
+  "split_drawings": [
+    [
+      "137a4341dfdd5cdf1e6ff62ac5bfea926efea22c93d4063041153de2ead4d72f",
+      "14c66ee64f71e19639916858ccdb505de25c230188e77360950d9ac89d77a69b",
+      "151970e58858563ffe19edb35041b28936f1d7317567817ceb5bdf9f11fb88de",
+      "269d82b32039a5f05c8cc9366adf2597e59926170623860a1e32cfce1fea2134",
+      "2cf530aa06764ba133be59134940c3baedcc69c40a8b9390ca4484addb45d5c7",
+      "3778c3cbfba63cb277b6e60fbc24c16a88d5f5a2a93381a7f138fbbd5ce1d8c6",
+      "3f556370f521da07f27f6ad8c1f3dae7affea1e63e0d3f55e06fbcc8a3db9a7c",
+      "411699733c5d5dd883679b77456355793283b99ab9f73d39c68a27bd90aa0cfd",
+      "44855a48b0ff9252aa4a5ce6cfde934c85d54d14ac8d26b0d4f72f2bd585c005",
+      "657b7d15f3b9e81cd9881a6e889d72a66146a2c11c095c1df0c276c3ae48e369",
+      "6c7ff31341adea2dc946e435483ddac34a07387d1af4a8983f129f06714474ed",
+      "74af3e52aba9b2eef26db1a0b014bb1e85fc6b06f05c5082e8bf49af5cabbd13",
+      "8e18da216c560aaa9477200c0ac5d98b2c6db968a0527f3a4c7bab4bad17098b",
+      "957982dbc81114638ec9b49fc467c973a754f5054e6351ab1d221898d6b93ef8",
+      "97110bcf5fe8cddda4269767782d42e6f88afb4209ae562079ff3c9ee6249987",
+      "a2007e2c2699c7bdc344bd3db39351d0b9ba21c87be9386b8caf0432cda9331e",
+      "a4b93a37d9a53bc35544d9bca1485d42a0ff746c180321631bdc3aa9c9bf592d",
+      "b049368f0d39ba814db1cc2e6d2df8de1977f5352b70dee26ac65462637fd6ea",
+      "c2014a3a44f123c43cb51676d717516f011cceaf8ea22cb1acec5f0b3ceb69e6",
+      "c3ad620f215ee5f7f2769e28888d414b8d6adbc142698ee54938f16d44330e89",
+      "c9e9d8491aab63a67b6dfe7b8aedd1a97d62cba9b5f158e8d1c65bcb7f84b0f5"
+    ],
+    [
+      "0b3152891c8a65f99959eafb3e1cf628eb526df3dd20af4ba21ce00b133fa30e",
+      "21f357abd1963e08f2479887a1f4732728517362f5d1eb2a5443bf0813405eaa",
+      "3bcdc2d145a0e775998eeed3eca6ed8b031162e9903b242ca43ba63a61328cbb",
+      "5546309cf48ce004be251dd8ee439c4621ceb046f5a82df39041f81ddfa284ce",
+      "79236dba265bf13ae8f72f4df09719aa7e4a0cafac4269cd5a72b3761bb843b2",
+      "9d8a66e400b7572727419d33cb95a563df5fb2ad2705802fd75c5fd95a1b99c1",
+      "b9366af9a8bfa582139b29586343e642238074e2a3a13b59a206c96a61a65cf0"
+    ],
+    [
+      "01ee1390f0364db69e4cff4983c21ab19e99a99836dc4399d8ccd24814d9cdae",
+      "18c3ae782647b52afe663edf0a65f876b4970274d463a87b4c300cf8f1c2465e",
+      "3b220209651d55bdd8e7d60c9772613a6cc0ad9809b7b26d6ee5512866ddba30",
+      "4e4c0e10c71bf75427a5057dd8c42aba9b9c30881ffb5b6d3c1f42132a975cae",
+      "76d2eff2980e12b1892c2e20b1bf7e5c769df500c72c8ccef0b883530b13783e",
+      "9a63e31f4ca1fc5b8c05a3e83c8156da85e1fa42dcbe3990965b884f2ac22230",
+      "b57a782d70dc09ceba32e15afb2d209d277b01dbb60c5733de207ade28380aab",
+      "f59f4dbaa042659c9d585dab280a40f901c112647b28adaaeeece3c91d50acd5"
+    ]
+  ],
+  "real_drawings": 0,
+  "real_faces": 0,
+  "real": null,
+  "adoption": "Inactive experimental preview. Real-drawing advantage has not been demonstrated."
+}

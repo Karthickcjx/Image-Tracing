@@ -32,7 +32,8 @@ def redraw(poly,path):
 
 
 class History:
-    def __init__(self,result):
+    def __init__(self,result,record=None):
+        self.record = record
         self.result = result
         self.undo_stack,self.redo_stack = [],[]
         self.audit = []
@@ -41,6 +42,8 @@ class History:
     def restore(self,redo=False):
         src,dst = (self.redo_stack,self.undo_stack) if redo else (self.undo_stack,self.redo_stack)
         if src:
+            if self.record:
+                self.record(self.result,src[-1],dict(action="redo" if redo else "undo"))
             dst.append(self.result)
             self.result = src.pop()
             self.audit.append(dict(action="redo" if redo else "undo"))
@@ -54,10 +57,21 @@ class History:
         p = lookup[ids[0]]
         poly = Polygon(p.displayed["points"])
         removed = set()
-        if action=="rename" and str(value).strip():
+        if action in ("group","ungroup") and len(ids)>1:
+            groups = work.report.setdefault("groups",{})
+            for key in ids:
+                groups.pop(key,None)
+            if action=="group":
+                groups.update(dict.fromkeys(ids,value))
+            else:
+                work.report.setdefault("rejected_groups",[]).append(sorted(ids))
+        elif action=="rename" and str(value).strip():
             p.name = str(value).strip()
         elif action=="relabel" and value in TYPES:
             p.type = p.layer = value
+            p.flags = [f for f in p.flags if f!="user: space"] + ["user: type"]
+        elif action=="space":
+            p.flags = [f for f in p.flags if not f.startswith("user:")] + ["user: space"]
         elif action=="visibility":
             p.visible = not p.visible
         elif action=="delete":
@@ -101,6 +115,18 @@ class History:
         else:
             raise ValueError("Select an eligible part and supply a valid edit.")
         work.parts = [q for q in work.parts if q.id not in removed]
+        if action in ("space","relabel"):
+            p.flags = [f for f in p.flags if f!="accepted AI type"]
+            proposal = self.result.report.get("ai_preview",{}).get(p.id)
+            if proposal and proposal["top2"][0]["label"]==("space" if action=="space" else value):
+                p.flags.append("accepted AI type")
+                work.report.setdefault("accepted_ai",{})[p.id] = proposal
+            else:
+                work.report.get("accepted_ai",{}).pop(p.id,None)
+        if action in ("group","ungroup","merge","split","redraw","delete"):
+            work.report.pop("group_suggestions",None)
+        for key in removed:
+            work.report.get("groups",{}).pop(key,None)
         if action in ("delete","merge","split","redraw","reject","front","back"):
             polys = hierarchy(work.parts)
             work.adjacency,work.overlap = [],[]
@@ -115,6 +141,12 @@ class History:
                     work.adjacency.append(edge)
                     if pair[0].z_order!=pair[1].z_order:
                         work.overlap.append(edge)
+        if self.record:
+            preview = self.result.report.get("ai_preview",{})
+            proposal = next((g for g in self.result.report.get("group_suggestions",[])
+                             if g["ids"]==sorted(ids)),None)
+            self.record(self.result,work,dict(action=action,ids=list(ids),value=value,group_suggestion=proposal,
+                        suggestions={key:preview[key] for key in ids if key in preview}))
         self.undo_stack.append(self.result)
         self.redo_stack.clear()
         self.result = work

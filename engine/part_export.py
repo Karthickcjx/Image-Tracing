@@ -29,7 +29,18 @@ def records(result,height):
         meta = dict(id=part.id,parent_id=parent,z_order=part.z_order,name=part.name,
                     completed=part.completed and not part.suggestion,ranges_mm=[] if part.suggestion else part.completed_ranges,
                     suggestion_excluded=part.suggestion)
-        yield part.layer,True,np.array(part.displayed["points"]),meta
+        prediction = result.report.get("ai_preview",{}).get(part.id)
+        reviewed = any(f.startswith("user:") for f in part.flags)
+        layer = part.layer
+        if prediction and not reviewed and prediction["needs_type"]:
+            layer = "needs type"
+        elif prediction and not reviewed and prediction["top2"][0]["label"]!="space":
+            layer = prediction["top2"][0]["label"]
+        group = result.report.get("groups",{}).get(part.id)
+        if group:
+            meta["group"] = group
+            layer = group
+        yield layer,True,np.array(part.displayed["points"]),meta
     for i,f in enumerate(result.open_curves):
         xy = np.array(f["points"])
         _check(len(xy)>=2 and np.isfinite(xy).all() and not np.array_equal(xy[0],xy[-1])
@@ -124,7 +135,17 @@ def export_parts(path,result,height,*,source=None):
             if closed:
                 _check(Polygon(coords).is_valid)
         report = staged.with_suffix(staged.suffix+".report.json")
+        preview = result.report.get("ai_preview",{})
         report.write_text(json.dumps(dict(units=authorization["units"],scale_source=authorization,
+            ai_summary=dict(preview_count=len(preview),model_versions=sorted({v["version"] for v in preview.values()}),
+                ai_labelled=sum(not v["needs_type"] and v["top2"][0]["label"]!="space"
+                                and i not in result.report.get("groups",{}) for i,v in preview.items()),
+                accepted_count=sum("accepted AI type" in p.flags for p in result.parts),
+                group_count=len(set(result.report.get("groups",{}).values())),
+                accepted_ids=[p.id for p in result.parts if "accepted AI type" in p.flags],
+                unresolved=[r[3]["id"] for r in rows if r[0]=="needs type" and r[1]],
+                user_reviewed=[p.id for p in result.parts if any(f.startswith("user:") for f in p.flags)]),
+            outline_position=result.report.get("outline_position","Region boundary"),
             units_note=authorization["units_note"],round_trip=True,source_y_down=True,
             height_mm=None if unscaled else height,
             working_grid_note="All mm-labelled diagnostics are provisional grid values only." if unscaled else None,

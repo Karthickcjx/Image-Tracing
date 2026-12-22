@@ -1,0 +1,443 @@
+{
+  "version": "557d4667ba8d51569b87",
+  "previous": "forest",
+  "training_hash": "a4a06a3ceca1a39243062e4fd9d1ddb0f4be74c270052afd8b4329cec98a9cdd",
+  "project_rows": 1,
+  "pair_labels": 1,
+  "pairs": {
+    "drawings": 10,
+    "pairs": 120,
+    "suggested": 83,
+    "precision": 0.963855421686747,
+    "recall": 1.0
+  },
+  "synthetic_before": {
+    "drawings": 8,
+    "faces": 80,
+    "rules": {
+      "confusion": {
+        "bead": {
+          "bead": 23,
+          "other": 1
+        },
+        "teardrop": {
+          "other": 8
+        },
+        "petal": {
+          "other": 11,
+          "petal": 5
+        },
+        "scroll": {
+          "scroll": 8
+        },
+        "band": {
+          "band": 8,
+          "bead": 8
+        },
+        "stone_seat": {},
+        "stone": {},
+        "cap": {},
+        "pearl": {},
+        "wire": {},
+        "other": {},
+        "space": {
+          "bead": 8
+        }
+      },
+      "per_type": {
+        "bead": {
+          "precision": 0.5897435897435898,
+          "recall": 0.9583333333333334
+        },
+        "teardrop": {
+          "precision": null,
+          "recall": 0.0
+        },
+        "petal": {
+          "precision": 1.0,
+          "recall": 0.3125
+        },
+        "scroll": {
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "band": {
+          "precision": 1.0,
+          "recall": 0.5
+        },
+        "stone_seat": {
+          "precision": null,
+          "recall": null
+        },
+        "stone": {
+          "precision": null,
+          "recall": null
+        },
+        "cap": {
+          "precision": null,
+          "recall": null
+        },
+        "pearl": {
+          "precision": null,
+          "recall": null
+        },
+        "wire": {
+          "precision": null,
+          "recall": null
+        },
+        "other": {
+          "precision": 0.0,
+          "recall": null
+        },
+        "space": {
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "top1": 0.55,
+      "top2": null,
+      "type_top1": 0.6111111111111112,
+      "part_space": 0.9
+    },
+    "forest": {
+      "confusion": {
+        "bead": {
+          "bead": 23,
+          "petal": 1
+        },
+        "teardrop": {
+          "teardrop": 8
+        },
+        "petal": {
+          "petal": 16
+        },
+        "scroll": {
+          "scroll": 8
+        },
+        "band": {
+          "band": 16
+        },
+        "stone_seat": {},
+        "stone": {},
+        "cap": {},
+        "pearl": {},
+        "wire": {},
+        "other": {},
+        "space": {
+          "space": 7,
+          "band": 1
+        }
+      },
+      "per_type": {
+        "bead": {
+          "precision": 1.0,
+          "recall": 0.9583333333333334
+        },
+        "teardrop": {
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "petal": {
+          "precision": 0.9411764705882353,
+          "recall": 1.0
+        },
+        "scroll": {
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "band": {
+          "precision": 0.9411764705882353,
+          "recall": 1.0
+        },
+        "stone_seat": {
+          "precision": null,
+          "recall": null
+        },
+        "stone": {
+          "precision": null,
+          "recall": null
+        },
+        "cap": {
+          "precision": null,
+          "recall": null
+        },
+        "pearl": {
+          "precision": null,
+          "recall": null
+        },
+        "wire": {
+          "precision": null,
+          "recall": null
+        },
+        "other": {
+          "precision": null,
+          "recall": null
+        },
+        "space": {
+          "precision": 1.0,
+          "recall": 0.875
+        }
+      },
+      "top1": 0.975,
+      "top2": 1.0,
+      "type_top1": 0.9861111111111112,
+      "part_space": 0.9875
+    },
+    "reliability": [
+      {
+        "lower": 0.3,
+        "count": 1,
+        "mean": 0.34927472916593133,
+        "observed": 1.0
+      },
+      {
+        "lower": 0.4,
+        "count": 2,
+        "mean": 0.4522184759495981,
+        "observed": 0.5
+      },
+      {
+        "lower": 0.5,
+        "count": 3,
+        "mean": 0.5326284500207646,
+        "observed": 0.6666666666666666
+      },
+      {
+        "lower": 0.7,
+        "count": 3,
+        "mean": 0.7682794824349123,
+        "observed": 1.0
+      },
+      {
+        "lower": 0.8,
+        "count": 2,
+        "mean": 0.8731117361052346,
+        "observed": 1.0
+      },
+      {
+        "lower": 0.9,
+        "count": 69,
+        "mean": 0.9910615227735512,
+        "observed": 1.0
+      }
+    ],
+    "drawing_mean_delta": 0.42500000000000004,
+    "ci95": [
+      0.4,
+      0.4625
+    ]
+  },
+  "synthetic_after": {
+    "drawings": 8,
+    "faces": 80,
+    "rules": {
+      "confusion": {
+        "bead": {
+          "bead": 23,
+          "other": 1
+        },
+        "teardrop": {
+          "other": 8
+        },
+        "petal": {
+          "other": 11,
+          "petal": 5
+        },
+        "scroll": {
+          "scroll": 8
+        },
+        "band": {
+          "band": 8,
+          "bead": 8
+        },
+        "stone_seat": {},
+        "stone": {},
+        "cap": {},
+        "pearl": {},
+        "wire": {},
+        "other": {},
+        "space": {
+          "bead": 8
+        }
+      },
+      "per_type": {
+        "bead": {
+          "precision": 0.5897435897435898,
+          "recall": 0.9583333333333334
+        },
+        "teardrop": {
+          "precision": null,
+          "recall": 0.0
+        },
+        "petal": {
+          "precision": 1.0,
+          "recall": 0.3125
+        },
+        "scroll": {
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "band": {
+          "precision": 1.0,
+          "recall": 0.5
+        },
+        "stone_seat": {
+          "precision": null,
+          "recall": null
+        },
+        "stone": {
+          "precision": null,
+          "recall": null
+        },
+        "cap": {
+          "precision": null,
+          "recall": null
+        },
+        "pearl": {
+          "precision": null,
+          "recall": null
+        },
+        "wire": {
+          "precision": null,
+          "recall": null
+        },
+        "other": {
+          "precision": 0.0,
+          "recall": null
+        },
+        "space": {
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "top1": 0.55,
+      "top2": null,
+      "type_top1": 0.6111111111111112,
+      "part_space": 0.9
+    },
+    "forest": {
+      "confusion": {
+        "bead": {
+          "bead": 24
+        },
+        "teardrop": {
+          "petal": 1,
+          "teardrop": 7
+        },
+        "petal": {
+          "petal": 16
+        },
+        "scroll": {
+          "scroll": 8
+        },
+        "band": {
+          "band": 16
+        },
+        "stone_seat": {},
+        "stone": {},
+        "cap": {},
+        "pearl": {},
+        "wire": {},
+        "other": {},
+        "space": {
+          "space": 8
+        }
+      },
+      "per_type": {
+        "bead": {
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "teardrop": {
+          "precision": 1.0,
+          "recall": 0.875
+        },
+        "petal": {
+          "precision": 0.9411764705882353,
+          "recall": 1.0
+        },
+        "scroll": {
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "band": {
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "stone_seat": {
+          "precision": null,
+          "recall": null
+        },
+        "stone": {
+          "precision": null,
+          "recall": null
+        },
+        "cap": {
+          "precision": null,
+          "recall": null
+        },
+        "pearl": {
+          "precision": null,
+          "recall": null
+        },
+        "wire": {
+          "precision": null,
+          "recall": null
+        },
+        "other": {
+          "precision": null,
+          "recall": null
+        },
+        "space": {
+          "precision": 1.0,
+          "recall": 1.0
+        }
+      },
+      "top1": 0.9875,
+      "top2": 1.0,
+      "type_top1": 0.9861111111111112,
+      "part_space": 1.0
+    },
+    "reliability": [
+      {
+        "lower": 0.5,
+        "count": 6,
+        "mean": 0.5325534817249505,
+        "observed": 0.8333333333333334
+      },
+      {
+        "lower": 0.6,
+        "count": 1,
+        "mean": 0.6503549549918374,
+        "observed": 1.0
+      },
+      {
+        "lower": 0.7,
+        "count": 1,
+        "mean": 0.7931365448803318,
+        "observed": 1.0
+      },
+      {
+        "lower": 0.8,
+        "count": 3,
+        "mean": 0.8717538080900988,
+        "observed": 1.0
+      },
+      {
+        "lower": 0.9,
+        "count": 69,
+        "mean": 0.9919566590773875,
+        "observed": 1.0
+      }
+    ],
+    "drawing_mean_delta": 0.4375,
+    "ci95": [
+      0.3875,
+      0.4875
+    ]
+  },
+  "project_before": null,
+  "project_after": null,
+  "adopt": false,
+  "reason": "Insufficient held-out project drawings. Preview only."
+}
