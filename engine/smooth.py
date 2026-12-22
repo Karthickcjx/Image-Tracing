@@ -222,6 +222,11 @@ def fair(p,tol,noise=None):
                 consider(cubic_runs(anchors,corners,stride,sigma))
             if best and (best[0]<4*len(p)/stride if noise is None else best[0]<1.0):
                 break
+    if noise is not None and (best is None or best[0]>6):
+        # Keep sparse spans on clean sweeps and refine only the intervals
+        # where uniform knots would needlessly force a dense fit everywhere.
+        for sigma in (6.,3.):
+            consider(cubic_runs(p,corners,48,sigma,tol))
     if best is None and noise is not None:
         for stride in (4,2,1):
             consider(cubic_runs(p,corners,stride,.55))
