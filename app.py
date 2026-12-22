@@ -181,15 +181,19 @@ class Studio(QMainWindow):
         self.fit_mode.addItems(["Classic", "Advanced"])
         form.addRow("Curve fitting", self.fit_mode)
         self.parts_mode = QComboBox()
-        self.parts_mode.addItems(["Designer graph", "Legacy regions"])
+        self.parts_mode.addItems(["Designer graph", "Legacy regions", "Inner border"])
         form.addRow("Parts mode",self.parts_mode)
+        self.border_smooth = QComboBox()
+        self.border_smooth.addItems(["Balanced","Smooth","Exact"])
+        self.border_smooth.setEnabled(False)
+        form.addRow("Smoothness",self.border_smooth)
         self.outline_position = QComboBox()
         self.outline_position.addItems(["Centreline","Inner edge","Outer edge"])
         form.addRow("Outline position",self.outline_position)
         self.parts_angle = number(30,89,5,1)
         form.addRow("Gap angle (degrees)",self.parts_angle)
         self.parts_mode.currentIndexChanged.connect(
-            lambda i: (self.outline_position.setEnabled(i==0),self.parts_angle.setEnabled(i==0)))
+            lambda i: (self.outline_position.setEnabled(i!=1),self.parts_angle.setEnabled(i!=1),self.border_smooth.setEnabled(i==2)))
         self.input_mode = QComboBox()
         self.input_mode.addItems(["Standard", "Centreline", "Region outline", "Auto"])
         form.addRow("Interpretation", self.input_mode)
@@ -313,7 +317,7 @@ class Studio(QMainWindow):
     def parts_dialog(self):
         if not self.scale:
             return self.warn("Set the scale first.")
-        designer = self.parts_mode.currentIndex()==0
+        designer = self.parts_mode.currentIndex()!=1
         prompt = "Maximum gap in local stroke widths (0 disables)" if designer else "Maximum endpoint gap (mm, 0 disables)"
         gap,ok = QInputDialog.getDouble(self,"Trace parts",prompt,2 if designer else 0,0,20 if designer else 100,3)
         if not ok:
@@ -327,6 +331,9 @@ class Studio(QMainWindow):
                             threshold=None if threshold<0 else threshold)
             if designer:
                 from engine.designer import trace_parts
+                if self.parts_mode.currentIndex()==2:
+                    from engine.smooth import trace_border as trace_parts
+                    settings.update(smoothness=self.border_smooth.currentText())
                 result = trace_parts(self.rgb,self.scale,self.outline_position.currentText(),
                                      gap,self.parts_angle.value(),**settings)
             else:
@@ -862,6 +869,12 @@ if __name__ == "__main__":
                     if not prompt.apply((75,75)):
                         raise ValueError("MobileSAM selection missed the test ring")
                 editor.hide()
+                from engine.smooth import trace_border
+                border = trace_border(image,.03)
+                if not any(p.displayed.get("fair_segments") for p in border.parts):
+                    raise ValueError("Inner-border fit missing")
+                export_parts(Path(folder)/"border.3dm",border,len(image)*.03,
+                             source=dict(method="Synthetic",mm_per_px=.03))
                 for extension in ("dxf", "svg", "3dm"):
                     export_parts(Path(folder)/("parts."+extension),parts,len(image)*.03,source=dict(method="Synthetic",mm_per_px=.03))
                     export(Path(folder) / ("sample." + extension), window.view.loops,

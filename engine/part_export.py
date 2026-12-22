@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 import numpy as np
 from shapely import Polygon
 
-from .export import _check, _same
+from .export import _check, _same, _segments, _rhino_segment, signature
 from .trace import validate
 from . import scale
 
@@ -94,7 +94,7 @@ def dxf(path,rows,height,unscaled):
             "".join(t.value for t in obj.get_xdata("FILIGREE")))
 
 
-def rhino(path,rows,height,unscaled):
+def rhino(path,rows,height,unscaled,fair=None):
     import rhino3dm as r
     doc = r.File3dm()
     doc.Settings.ModelUnitSystem = r.UnitSystem.Millimeters
@@ -105,7 +105,18 @@ def rhino(path,rows,height,unscaled):
         attrs.LayerIndex = layers[layer]
         attrs.SetUserString("Filigree",json.dumps(meta))
         pts = [r.Point3d(x,height-y,0) for x,y in q]
-        doc.Objects.AddCurve(r.PolylineCurve(pts+pts[:int(closed)]),attrs)
+        if closed and fair and meta["id"] in fair:
+            segments = fair[meta["id"]]
+            if len(segments)==1:
+                c = _rhino_segment(r,segments[0])
+            else:
+                c = r.PolyCurve()
+                for seg in segments:
+                    _check(c.Append(_rhino_segment(r,seg)))
+            _check(c.IsValid and c.IsClosed)
+        else:
+            c = r.PolylineCurve(pts+pts[:int(closed)])
+        doc.Objects.AddCurve(c,attrs)
     if unscaled:
         scale.mark_rhino(doc)
     _check(doc.Write(str(path),7))
@@ -113,6 +124,16 @@ def rhino(path,rows,height,unscaled):
     for obj in scale.read_rhino(read,unscaled):
         c = obj.Geometry
         _check(c.IsValid)
+        meta = json.loads(obj.Attributes.GetUserString("Filigree"))
+        if fair and meta.get("id") in fair:
+            key = meta["id"]
+            pieces = c.Explode() if isinstance(c,r.PolyCurve) else [c]
+            _check(len(pieces)==len(fair[key]) and c.IsClosed)
+            for piece,seg in zip(pieces,fair[key]):
+                _same(signature(piece),signature(_rhino_segment(r,seg)))
+            q = next(xy for _,closed,xy,m in rows if closed and m["id"]==key)
+            yield read.Layers[obj.Attributes.LayerIndex].Name,True,q,meta
+            continue
         pts = [c.Point(i) for i in range(c.PointCount-int(c.IsClosed))]
         yield (read.Layers[obj.Attributes.LayerIndex].Name,c.IsClosed,
                np.array([[p.X,height-p.Y] for p in pts]),json.loads(obj.Attributes.GetUserString("Filigree")))
@@ -127,7 +148,18 @@ def export_parts(path,result,height,*,source=None):
     rows = sorted(records(result,height),key=lambda row:row[0])
     with TemporaryDirectory(dir=path.parent) as tmp:
         staged = Path(tmp)/path.name
-        actual = list(writer(staged,rows,height,unscaled))
+        kwargs = {}
+        if writer is rhino:
+            from .smooth import sample, scaled
+            fair = {}
+            for part in result.parts:
+                segs = part.displayed.get("fair_segments")
+                if segs:
+                    pitch = result.report["pitch"]
+                    _same(sample(scaled(segs,1/pitch))*pitch,part.displayed["points"])
+                    fair[part.id] = _segments(dict(segments=segs),height)
+            kwargs["fair"] = fair
+        actual = list(writer(staged,rows,height,unscaled,**kwargs))
         _check(len(rows)==len(actual))
         for (layer,closed,xy,meta),(key,state,coords,data) in zip(rows,actual):
             _check((layer,closed,meta)==(key,state,data))

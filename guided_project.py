@@ -30,16 +30,20 @@ def _trace_child(channel):
     from engine.designer import trace_parts
     with channel:
         channel.send("ready")
-        rgb,pitch,position,area,gap,angle = channel.recv()
+        rgb,pitch,position,area,gap,angle,method,smoothness = channel.recv()
         try:
-            result = trace_parts(rgb,pitch,position,gap,angle,min_area=area)
+            if method=="Inner border":
+                from engine.smooth import trace_border
+                result = trace_border(rgb,pitch,position,gap,angle,min_area=area,smoothness=smoothness)
+            else:
+                result = trace_parts(rgb,pitch,position,gap,angle,min_area=area)
         except Exception as exc:
             channel.send((False,str(exc)))
         else:
             channel.send((True,result))
 
 
-def trace(rgb,pitch,position,area,gap,angle):
+def trace(rgb,pitch,position,area,gap,angle,method="Designer graph",smoothness="Balanced"):
     """Only the pure computation runs in the disposable child, never file writes."""
     task = QThread.currentThread()
     if task.isInterruptionRequested():
@@ -60,7 +64,7 @@ def trace(rgb,pitch,position,area,gap,angle):
             # Wait for imports before sending the potentially large drawing.
             if receive() is None:
                 return None
-            parent.send((rgb,pitch,position,area,gap,angle))
+            parent.send((rgb,pitch,position,area,gap,angle,method,smoothness))
             response = receive()
             if response is None:
                 return None

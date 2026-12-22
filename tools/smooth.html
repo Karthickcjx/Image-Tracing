@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Filigree · Border study</title>
+<style>
+body{background:#f2f5f4;color:#142e34;margin:3%;font:16px/1.5 "Segoe UI",sans-serif}main{max-width:1500px;margin:auto}h1{font:38px Georgia}h2{margin-top:36px}a{color:#006d65}table,section{background:white;border-radius:10px;width:100%}section{box-sizing:border-box;padding:18px}td,th{padding:8px;text-align:right;border-bottom:1px solid #dde9e9}th:first-child,td:first-child{text-align:left}th{font-size:14px}button,select{padding:9px;background:white;border:1px solid #aebfc3;border-radius:6px;font:inherit;color:#006d65}p{max-width:98ch}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}canvas{width:100%;background:white}figure{margin:0}figcaption{padding:8px;color:#006d65}small{color:#465e67}#comb{max-width:780px;display:block;margin:15px auto}header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}article{overflow:auto}strong{color:#a2400e}
+</style>
+<main><h1>Filigree · Inner-border study</h1>
+<p>Self-reference on the lower Tikka. <strong>Unscaled drawing.</strong> All Tikka mm values use a provisional 0.03 mm/px grid. The designer’s other version is not ground truth. The synthetic study uses known shapes, variable pen width and seeded noise.</p>
+<div id="tables"></div>
+<h2>Inspect a curve</h2><section><header>
+<select id="dataset" aria-label="Dataset"><option value="tikka">Tikka</option><option value="synthetic">Synthetic</option></select>
+<select id="mode" aria-label="Variant"></select><select id="part" aria-label="Part"></select>
+<button id="download">Save curvature comb · PNG</button></header>
+<canvas id="comb" width="1100" height="640"></canvas><div id="detail"></div></section>
+<h2>Ten largest local jumps · Tikka graph</h2>
+<p>Each crop shows the same 160 × 160 pixel area. The profile below it follows the matching part (or nearest curve if absent) for 100 pixels around the marked spot. Signed curvature is clipped at ±25 per nominal mm. Orange outlines retain source geometry. Purple lines are open detail curves.</p>
+<div id="spots"></div></main>
+<script>
+const results=__RESULTS__;
+const names={graph:"Designer graph",inner:"Inner edge",centre:"Border → centre",outer:"Outer edge"};
+const $=id=>document.getElementById(id), keys=Object.keys(names),fmt=x=>x==null?"–":x.toFixed(4);
+const triple=v=>v?[v.mean,v.p95,v.maximum].map(fmt).join(" / "):"–";
+for(const [name,data] of Object.entries(results)){
+let rows="",more="";
+for(const key of keys){
+const r=data.summary[key],g=r.neighbours.graph_shared;
+rows+='<tr><td><a href="'+r.file+'">'+names[key]+' ↓ 3DM</a></td>'+[r.curves,r.fitted,fmt(r.cp10),fmt(r.inflections),fmt(r.peak),r.g1,r.g2,(r.double_rate*100).toFixed(1)+'%',fmt(g.gap_mm?.p95),g.above_target+'/'+g.samples,fmt(r.corners_mm?.maximum)].map(v=>'<td>'+v+'</td>').join("")+'</tr>';
+more+='<tr><td><a href="'+name+'-'+key+'.png">'+names[key]+' overlay</a></td>'+[triple(r.border_mm),triple(r.border_px),triple(g.gap_mm),fmt(r.max_fit_mm||null),fmt(r.seam_max||null),r.seam_review].map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+}
+$("tables").innerHTML+='<h2>'+(name=="tikka"?"Lower Tikka · raster self-reference":"Synthetic · five loops, zero expected inflections")+'</h2><article><table><tr><th>Variant</th><th>Loops</th><th>Fitted</th><th>CP / 10 mm</th><th>Inflections / loop</th><th>Peak Δκ</th><th>G1 breaks</th><th>G2 breaks</th><th>Double</th><th>Shared P95 mm</th><th>Above 0.045</th><th>Corner max mm</th></tr>'+rows+'</table><br><table><tr><th>Overlays</th><th>Nearest border mm</th><th>Nearest border px</th><th>Shared gap mm</th><th>Max fit mm</th><th>Max seam shift mm</th><th>Review shifts</th></tr>'+more+'</table></article><p>Triples show mean / P95 / max. Border distance includes the intended offset. Max fit compares the border and offset fits with their own targets before sharing. Review shifts count loops where enforcing a common edge moved the offset proposal by more than 0.045 mm. Peak Δκ is a sampled jump over one pixel. Join tests include intentional corners. <a href="'+name+'.json">Per-loop measurements</a></p>';
+if(name=="synthetic")$("tables").innerHTML+='<p>Advanced inner-edge corner distance to the same pen centre targets, mm · '+triple(data.summary.advanced_inner_corner_mm)+'. Different outline positions carry different intentional offsets.</p>';
+}
+function line(ctx,a,b,color){ctx.strokeStyle=color;ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke()}
+function render(){
+const data=results[$("dataset").value],key=$("mode").value,j=+$("part").value;
+const {p,k}=data.plots[key][j],r=data.summary[key].rows[j],ctx=$("comb").getContext("2d");
+ctx.fillStyle="#fff";ctx.fillRect(0,0,1100,640);
+const x=p.map(a=>a[0]),y=p.map(a=>a[1]),cx=(Math.min(...x)+Math.max(...x))/2,cy=(Math.min(...y)+Math.max(...y))/2;
+const s=Math.min(900/(Math.max(...x)-Math.min(...x)),465/(Math.max(...y)-Math.min(...y)));
+const q=p.map(([a,b])=>[550+s*(a-cx),320+s*(b-cy)]);
+q.forEach(([a,b],i)=>{const [u,v]=q[(i+1)%q.length],h=Math.max(-75,Math.min(75,k[i]*4))/Math.max(.001,Math.hypot(u-a,v-b));line(ctx,[a,b],[a+(v-b)*h,b-(u-a)*h],h>0?"#cb6800":"#1065ac");line(ctx,[a,b],[u,v],"#122d30")});
+$("detail").textContent="Controls "+r.before+" → "+r.points+" · "+r.inflections+" inflections · max tangent change "+fmt(r.max_angle_deg)+"° · finite curvature jump "+fmt(r.max_finite_jump)+" / mm · comb scale 4 px per inverse mm, clipped at 75 px.";
+}
+$("mode").innerHTML=keys.map(k=>'<option value="'+k+'">'+names[k]+'</option>').join('');
+function populate(){$("part").innerHTML=results[$("dataset").value].plots[$("mode").value].map((p,i)=>'<option value="'+i+'">Part '+p.id+'</option>').join("");render()}
+$("dataset").onchange=$("mode").onchange=populate;$("part").onchange=render;populate();
+$("download").onclick=()=>{let a=document.createElement("a");a.href=$("comb").toDataURL();a.download=$("dataset").value+"-"+$("mode").value+"-"+$("part").selectedOptions[0].text+".png";a.click()};
+results.tikka.spots.forEach(([score,id,[x,y]],idx)=>{
+let h=document.createElement("h3");h.textContent=(idx+1)+" · Graph part "+id+" · ("+Math.round(x)+", "+Math.round(y)+")";$("spots").append(h);
+let grid=document.createElement("div");grid.className="grid";$("spots").append(grid);
+keys.forEach(key=>{
+let fig=document.createElement("figure"),c=document.createElement("canvas");c.width=320;c.height=420;grid.append(fig);fig.append(c);
+const ctx=c.getContext("2d"),im=new Image();let best=Infinity,chosen,n;
+const matching=results.tikka.plots[key].find(curve=>curve.id===id);
+for(const curve of (matching?[matching]:results.tikka.plots[key]))curve.p.forEach(([a,b],i)=>{const d=(a-x)**2+(b-y)**2;if(d<best){best=d;chosen=curve;n=i}});
+fig.insertAdjacentHTML("beforeend","<figcaption>"+names[key]+" · "+chosen.id+"</figcaption>");
+im.onload=()=>{ctx.drawImage(im,x-80,y-80,160,160,0,0,320,320);ctx.strokeStyle="#ca6600";ctx.beginPath();ctx.arc(160,160,10,0,Math.PI*2);ctx.stroke()};
+im.src="tikka-"+key+".png";line(ctx,[0,370],[320,370],"#aaa");
+let prev;for(let i=-50;i<=50;i++){const k=chosen.k,v=k[((n+i)%k.length+k.length)%k.length],pt=[(i+50)*3.2,370-Math.max(-48,Math.min(48,v*1.92))];if(prev)line(ctx,prev,pt,"#006c65");prev=pt}
+})});
+</script></html>

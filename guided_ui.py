@@ -235,11 +235,15 @@ class Layout:
         self.drawer = QWidget()
         form = QVBoxLayout(self.drawer)
         form.setContentsMargins(0,0,0,0)
+        self.method = combo("Parts mode",["Designer graph","Inner border"])
+        self.smoothness = combo("Smoothness",["Balanced","Smooth","Exact"])
+        self.smoothness.setEnabled(False)
+        self.method.currentIndexChanged.connect(lambda i:self.smoothness.setEnabled(i==1))
         self.position = combo("Outline position",["Centreline","Inner edge","Outer edge"])
         self.area = number("Minimum area",.05)
         self.gap = number("Gap in stroke widths",2,20)
         self.angle = number("Gap angle",30,90)
-        for name,w in [("Outline position",self.position),("Minimum area (mm²)",self.area),
+        for name,w in [("Parts mode",self.method),("Smoothness",self.smoothness),("Outline position",self.position),("Minimum area (mm²)",self.area),
                        ("Gap in stroke widths",self.gap),("Gap angle (°)",self.angle)]:
             form.addWidget(label(name))
             form.addWidget(w)

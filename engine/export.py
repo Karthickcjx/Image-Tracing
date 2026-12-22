@@ -129,6 +129,16 @@ def _dxf(path, shapes, height, unscaled=False):
             _same([tuple(d.start), tuple(d.end)], [[x, y, 0] for x, y in s["points"]])
 
 
+def signature(c):
+    nc = c.ToNurbsCurve()
+    values = [nc.Degree, nc.Points.Count, *nc.Knots]
+    for i in range(nc.Points.Count):
+        ok, p = nc.Points.GetPoint4d(i)
+        _check(ok)
+        values.extend([p.X, p.Y, p.Z, p.W])
+    return values
+
+
 def _rhino_segment(r, s):
     kind = s["type"]
     if kind in ("circle", "ellipse"):
@@ -193,14 +203,6 @@ def _rhino(path, shapes, height, unscaled=False):
             _check(type(piece) is type(expected))
             # Homogeneous control vertices and knots uniquely define the curve,
             # including the rational quadratic representation of ellipses.
-            def signature(c):
-                nc = c.ToNurbsCurve()
-                values = [nc.Degree, nc.Points.Count, *nc.Knots]
-                for i in range(nc.Points.Count):
-                    ok, p = nc.Points.GetPoint4d(i)
-                    _check(ok)
-                    values.extend([p.X, p.Y, p.Z, p.W])
-                return values
             _same(signature(piece), signature(expected))
 
 def _svg_element(group, segments):

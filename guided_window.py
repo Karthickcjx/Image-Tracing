@@ -175,6 +175,8 @@ class Workflow(Review,Layout,QMainWindow):
         self.length.setValue(state.get("length",0))
         self.preset.setCurrentText(state.get("preset",self.settings.value("preset","Pendant")))
         self.apply_preset(self.preset.currentText())
+        self.method.setCurrentIndex(0)
+        self.smoothness.setCurrentIndex(0)
         self.position.setCurrentIndex(0)
         self.angle.setValue(30)
         if "options" in state:
@@ -200,10 +202,12 @@ class Workflow(Review,Layout,QMainWindow):
 
     def options(self,values=None):
         if values:
+            self.method.setCurrentText(values[4] if len(values)>4 else "Designer graph")
+            self.smoothness.setCurrentText(values[5] if len(values)>5 else "Balanced")
             self.position.setCurrentText(values[0])
             for w,v in zip((self.area,self.gap,self.angle),values[1:]):
                 w.setValue(v)
-        return [self.position.currentText(),self.area.value(),self.gap.value(),self.angle.value()]
+        return [self.position.currentText(),self.area.value(),self.gap.value(),self.angle.value(),self.method.currentText(),self.smoothness.currentText()]
 
     def state(self):
         return dict(step=self.step,pitch=self.pitch,source=self.scale_source,points=self.points.copy(),
@@ -380,9 +384,9 @@ class Workflow(Review,Layout,QMainWindow):
     def trace(self):
         if self.history and QMessageBox.question(self,"Trace again","Replace the current parts? You can undo this.")!=QMessageBox.Yes:
             return
-        position,area,gap,angle = self.options()
+        options = self.options()
         def compute():
-            result = project.trace(self.rgb,self.pitch,position,area,gap,angle)
+            result = project.trace(self.rgb,self.pitch,*options)
             if result is None:
                 return
             result.report.update(calibration=self.scale_source["method"],target_transform=None)
