@@ -49,4 +49,3 @@ def test_stale_cache(shared,tmp_path):
     with pytest.raises(ValueError,match="shared edges"):
         export_parts(tmp_path/"edited.dxf",result,13.2,source=dict(method="Synthetic",mm_per_px=.03))
     assert not (tmp_path/"edited.dxf").exists()
-

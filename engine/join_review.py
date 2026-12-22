@@ -91,10 +91,9 @@ def inspect(result):
 
 
 def summary(result):
-    issues = result.report.get("join_issues",[])
+    issues = [i for i in result.report.get("join_issues",[]) if not i.get("resolved")]
     if not issues:
         return ""
-    issues = sorted(issues,key=lambda item:item["reason"].startswith("Curvature"))
+    issues = sorted(issues,key=lambda i: i["reason"].startswith(("Curvature","Verification")))
     rows = [f"{x['reason']} at {x['point_px'][0]:.0f}, {x['point_px'][1]:.0f} px" for x in issues[:3]]
     return f"\n{len(issues)} checks to review\n"+"\n".join(rows)
-

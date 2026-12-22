@@ -101,4 +101,3 @@ def dxf(path,rows,height,unscaled,fair):
             points = np.array([list(d.start)[:2],list(d.end)[:2]]) if obj.dxftype()=="LINE" else np.array(obj.get_points("xy"))
             _same(points,np.c_[q[:,0],height-q[:,1]])
         yield d.layer,closed,q,data
-

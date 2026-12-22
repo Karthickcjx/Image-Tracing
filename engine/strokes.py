@@ -364,7 +364,7 @@ def trace_shared(image,pitch,mode="Balanced",adjust=100,verification=.045,baseli
     tol = max(noise or 0,{"Exact":.45,"Balanced":2.4,"Smooth":3.45}[mode]*adjust/100)
     edges,refs = network(result.parts,pitch,result.open_curves)
     refine(edges,borders,dt,pad,r["stroke_px"])
-    straighten(edges,r['stroke_px'],tol)
+    straighten(edges,r['stroke_px'],min(tol,2.4))
     fixed = {tuple(np.asarray(pt)/pitch) for f in result.open_curves for pt in (f["points"][0],f["points"][-1])}
     for e in edges:
         for side in (0,-1):
@@ -378,7 +378,7 @@ def trace_shared(image,pitch,mode="Balanced",adjust=100,verification=.045,baseli
              tolerances=dict(noise_px=noise,noise_mm=None if noise is None else noise*pitch,straight_samples=count,smoothing_px=tol,
                 smoothing_mm=tol*pitch,verification_mm=verification))
     def deviation(raw,xy,budget):
-        limit = min(tol,verification/pitch)-budget
+        limit = tol-budget
         upper = max(_directed(raw,xy,limit)[2],_directed(xy,raw,limit)[2])
         return float(upper+budget)
     def install(e,segs):
@@ -400,6 +400,10 @@ def trace_shared(image,pitch,mode="Balanced",adjust=100,verification=.045,baseli
         e["segments"] = scaled(segs,pitch)
         e["deviation_mm"] = float(dev*pitch)
         e["verified"] = dev*pitch<=verification
+        if not e["verified"] and verification/pitch>.01:
+            xy = np.vstack([*[sample_segment(s,.01)[:-1] for s in segs],sample_segment(segs[-1],.01)[-1]])
+            limit = verification/pitch-.01
+            e["verified"] = bool(max(_directed(raw,xy,limit)[2],_directed(xy,raw,limit)[2])<=limit)
         if not e["verified"]:
             issues.append(dict(reason="Verification limit exceeded",point_px=raw[0].tolist(),edge=e["id"]))
         for s in e["segments"]:
@@ -407,34 +411,62 @@ def trace_shared(image,pitch,mode="Balanced",adjust=100,verification=.045,baseli
     for e in edges:
         install(e,fit_edge(e,limits,tol,noise or 0))
     # A failed loop must invalidate the same edges for all of its neighbours.
-    for _ in range(len(edges)+1):
+    for _ in range(3*len(edges)+1):
         failed = set()
         for part in result.parts:
             seq = resolve(edges,refs[part.id])
             q = sample_loop(seq)
             poly = sh.Polygon(q)
             if not poly.is_valid or poly.exterior.is_ccw!=sh.Polygon(part.displayed["points"]).exterior.is_ccw:
-                failed.update(map(abs,refs[part.id]))
-                issues.append(dict(reason="Loop topology or orientation failed",part=part.id,point_px=(q[0]/pitch).tolist()))
+                affected = set(map(abs,refs[part.id]))
+                location = q[0]
+                reason = sh.is_valid_reason(poly)
+                if "intersection[" in reason:
+                    location = np.fromstring(reason.split("[")[-1].rstrip("]"),sep=" ")[:2]
+                    # Repair only incident spans. Unrelated edges of a large face
+                    # must not lose their fits when two local strokes collide.
+                    local = set()
+                    for idx in affected:
+                        chain = edges[idx-1]["segments"]
+                        line = sh.LineString(np.vstack([sample_loop(chain),sample_segment(chain[-1],.0002)[-1]]))
+                        if line.distance(sh.Point(location))<1e-6:
+                            local.add(idx)
+                    affected = local or affected
+                failed.update(affected)
+                issues.append(dict(reason="Loop topology or orientation failed",part=part.id,
+                                   edges=sorted(affected),point_px=(location/pitch).tolist()))
         if not failed:
             break
-        for i in failed:
-            edge = edges[i-1]
+        # Tighten a loose fit before rejecting its measured midpoint evidence.
+        # A neighbouring loop may also contain an already repaired edge.
+        pending = [edges[i-1] for i in sorted(failed) if not edges[i-1].get("locked")]
+        if not pending:
+            raise ValueError("Unresolved crossing in the measured graph")
+        for edge in pending:
+            if tol>2.4 and not edge.get("tightened"):
+                edge["tightened"] = True
+                install(edge,fit_edge(edge,limits,2.4,noise or 0))
+                continue
             if edge.get("fallback"):
-                if edge.get("locked"):
-                    raise ValueError("Unresolved crossing in the measured graph")
                 edge["locked"] = True
-                raw = edge["estimate_px"]
-                install(edge,[dict(type="line",points=[x.tolist(),y.tolist()]) for x,y in zip(raw,raw[1:])])
+                raw = edge["raw_px"].copy()
+                raw[[0,-1]] = edge["estimate_px"][[0,-1]]
+                reduced = sh.LineString(raw).simplify(min(tol*.25,.25))
+                pts = np.asarray(reduced.coords)
+                install(edge,[dict(type="line",points=[x.tolist(),y.tolist()]) for x,y in zip(pts,pts[1:])])
+                issues.append(dict(reason="Locked to simplified graph",edge=edge["id"],point_px=raw[0].tolist()))
                 continue
             edge["fallback"] = True
             edge["rejected_midpoints"] = edge["estimate_px"].tolist()
             edge.pop("straight_px",None)
             edge["estimate_px"] = np.array(edge["skeleton_px"])
             edge["estimate_px"][[0,-1]] = np.array(edge["rejected_midpoints"])[[0,-1]]
-            install(edge,fit_edge(edge,limits,tol*.6,noise or 0))
+            install(edge,fit_edge(edge,limits,min(tol,2.4)*.6,noise or 0))
     else:
         raise ValueError("Shared loops could not be rebuilt. Original graph remains available.")
+    for issue in issues:
+        if "part" in issue:
+            issue["resolved"] = True
     for part in result.parts:
         seq = resolve(edges,refs[part.id])
         loop = curve(sample_loop(seq))

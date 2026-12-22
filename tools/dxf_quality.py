@@ -37,6 +37,10 @@ def load(path):
                     pieces = []
                     for i in range(0,len(cp)-1,3):
                         a = cp[i:i+4]
+                        if np.allclose(a,np.linspace(a[0],a[-1],4),atol=1e-12,rtol=0):
+                            # A degree-elevated LINE shares the exact facet endpoints.
+                            pieces.append(a[:1])
+                            continue
                         back = tuple(a[0])>tuple(a[-1])
                         if back:
                             a = a[::-1]
@@ -154,4 +158,3 @@ def analyse(path):
 
 if __name__=="__main__":
     print(json.dumps({Path(f).name:analyse(Path(f))[0] for f in sys.argv[1:]},indent=2))
-

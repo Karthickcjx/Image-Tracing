@@ -192,3 +192,21 @@ def test_step_screenshots():
             assert actual.shape==expected.shape
             diff = cv2.absdiff(actual,expected)
             assert diff.mean()<3 and diff[:,590:].mean()<5,name
+
+def test_shared_controls_and_trace(window):
+    w = window
+    w.next.click()
+    w.skip.click()
+    finish(w)
+    w.method.setCurrentText("Shared centreline")
+    assert w.adjust.isEnabled() and not w.position.isEnabled()
+    assert w.smoothness.currentText()=="Balanced"
+    w.adjust.setValue(110)
+    options = w.options()
+    w.options(options[:7])
+    assert w.adjust.value()==100
+    w.options(options)
+    assert w.adjust.value()==110
+    w.next.click()
+    finish(w)
+    assert w.history.result.report["slider"]==110
