@@ -112,7 +112,7 @@ def _candidate(part,edges,polys,width,through,pitch):
                     continue
                 score = (ellipse,added.area/old.area)
                 if best is None or score>best[0]:
-                    best = score,method,kept,segs,hidden,sorted(fronts)
+                    best = score,method,kept,segs,hidden,sorted(fronts),evidence
     return best
 
 
@@ -132,7 +132,7 @@ def _shoulder(part,pitch,tol):
         return
     segs = scaled(first+second,pitch)
     if sh.Polygon(sample_loop(segs)).is_valid:
-        return None,"mirrored shoulder",[],segs,_open(segs[len(first):]),[]
+        return None,"mirrored shoulder",[],segs,_open(segs[len(first):]),[],False
 
 
 def complete_components(result):
@@ -143,23 +143,37 @@ def complete_components(result):
     polys = {p.id:sh.Polygon(p.displayed["points"]) for p in result.parts}
     report["mode"] = "Complete components"
     through = {tuple(end) for n in report["nodes"] for pair in n["pairs"] for end in pair}
-    done = {}
+    automatic = {}
     for p in result.parts:
         proposal = (_shoulder(p,pitch,report["tolerances"]["smoothing_px"]) if p.suggestion
                     else _candidate(p,edges,polys,width,through,pitch))
         if not proposal:
             continue
-        _,method,keep,segs,hidden,fronts = proposal
-        if any(p.id in done.get(i,[]) for i in fronts):
-            continue
-        done[p.id] = fronts
+        _,method,keep,segs,hidden,fronts,paired = proposal
+        line = sh.LineString(hidden)
+        crossed = sorted(k for k,q in polys.items() if k!=p.id and line.crosses(q.exterior))
+        if not fronts:
+            fronts = [k for k in crossed if line.intersection(polys[k]).length>width]
+        reasons = []
+        if len(fronts)!=1:
+            reasons.append("uncertain foreground")
+        if set(crossed)-set(fronts):
+            reasons.append("crosses other outlines")
+        if not paired:
+            reasons.append("weak junction evidence")
+        if any([p.id,k] not in result.overlap for k in fronts):
+            reasons.append("unconfirmed stacking")
+        if any(line.intersects(other) for other in automatic.values()):
+            reasons.append("competing hidden edges")
+        if not reasons:
+            automatic[p.id] = line
         for s in segs:
             s["metrics"] = dict(passed=True,inferred=True)
         idx = len(edges)+1
         edges.append(dict(id=idx,owners=[p.id],segments=segs,inferred=True))
         refs = keep+[idx]
         loop = curve(sample_loop(resolve(edges,refs)))
-        loop.update(edge_ids=refs,component_fit=method)
+        loop.update(edge_ids=refs,component_fit=method,review_only=bool(reasons),front_ids=fronts)
         p.outline = loop
         p.completed = True
         p.inferred = hidden.tolist()
@@ -168,9 +182,10 @@ def complete_components(result):
         p.completed_ranges = [[start,end]] if end>start else [[start,ring.length],[0.,end]]
         p.flags = list(dict.fromkeys(p.flags+["inferred"]))
         p.review = list(dict.fromkeys(p.review+["COMPLETED"]))
-        report["completions"][p.id] = dict(method=method,front_ids=fronts,automatic=True,
+        report["completions"][p.id] = dict(method=method,front_ids=fronts,automatic=not reasons,
+            paired_junctions=paired,review_reasons=reasons,crossed_ids=crossed,
             confidence="inferred, review required",length_px=sh.LineString(hidden).length/pitch,
-            crossings=sum(sh.LineString(hidden).crosses(q.exterior) for k,q in polys.items() if k!=p.id))
+            crossings=len(crossed))
     hierarchy(result.parts)
     return result
 
@@ -237,7 +252,7 @@ def trace_components(image,pitch,mode="Balanced",adjust=100,min_area=.05,**optio
     detail_area = 3*(prep.report["stroke_px"]*pitch)**2
     # Thin strokes cannot support the full multi-pixel displacement budget.
     limit = max(.5,.45*prep.report["stroke_px"])
-    result = trace_shared(image,pitch,mode,adjust,min_area=min(min_area,detail_area),stroke_limit=limit,**options)
+    result = trace_shared(image,pitch,mode,adjust,min_area=min(min_area,detail_area),stroke_limit=limit,components=True,**options)
     result.report["stroke_limit_px"] = limit
     if before is not prep.report:
         result.report["reconnected_hairlines"] = dict(otsu=before["otsu"],threshold=threshold)

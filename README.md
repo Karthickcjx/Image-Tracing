@@ -8,6 +8,12 @@ Open **dist/Guided/Filigree/Filigree.exe**. Keep the adjacent _internal folder w
 
 See [the design and measured results](docs/ui_design_system.md) and [the designer session guide](docs/usability_test.md).
 
+### Review overlapping parts
+
+Choose **Components + overlaps** and trace again to apply these checks to a new result. In **Check the parts**, enable **Suggestions**, select a part and press **Z**. An orange dashed edge shows the proposed hidden path. The list gives the proposed foreground part numbers. **Preview** stays out of CAD until you accept it. **Included** is already in the export. Use **Enter** to accept or **Fix → Reject suggestion** to return to the observed outline.
+
+The estimate uses continuing strokes at junctions, exposed arcs and foreground coverage. Several different stacks can produce the same image. Check narrow tip clearances and the proposed order before using the curves. The inspection report records candidate foreground IDs, crossed outlines, reasons for review and any isolated tip adjustments in pixels. Saved projects keep their existing geometry until retraced.
+
 ### Inspect a drawing in Guided
 
 In **Check the parts**, select a component in the drawing or list and click **Part** or press **Z** to fill the canvas with the selection. Ctrl-click multiple parts to inspect them together. The same view transform applies to the image, traced curves and edit points.

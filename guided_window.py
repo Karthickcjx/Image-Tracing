@@ -432,7 +432,7 @@ class Workflow(Review,Layout,QMainWindow):
         self.summary.setText(f"{len(data.parts)} parts · {len(data.open_curves)} detail lines\n"+
             ("UNSCALED · Do not manufacture" if self.unscaled else "Millimetres · Measured from two points")+
             "\nIncludes a separate inspection report.\n"+
-            ("Inferred components are included unless rejected." if data.report.get("mode")=="Complete components"
+            ("Preview edges are excluded until accepted. Review included inferences." if data.report.get("mode")=="Complete components"
              else "Unaccepted hidden edges are excluded."))
         if not self.path.text():
             base = self.origin or Path(QStandardPaths.writableLocation(QStandardPaths.DocumentsLocation))/"Pendant.png"

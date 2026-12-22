@@ -95,7 +95,8 @@ def summary(result):
     note = ""
     if result.report.get("mode")=="Complete components":
         count = sum(bool(p.displayed.get("component_fit")) for p in result.parts)
-        note = (f"\n{count} inferred outlines included in export. Review or reject before use."
+        pending = sum(p.suggestion for p in result.parts)
+        note = (f"\n{count} inferred outlines included. {pending} previews excluded until accepted."
                 f"\nDetail threshold {result.report['min_area']:.4g} mm².")
     if not issues:
         return note

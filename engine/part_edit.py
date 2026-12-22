@@ -6,6 +6,24 @@ from shapely.ops import split, substring
 from .parts import Part, TYPES, curve, descriptors, hierarchy
 
 
+def accept_depth(parts):
+    """Only explicit completions constrain the proposed back-to-front order."""
+    from graphlib import CycleError,TopologicalSorter
+    lookup = {p.id:p for p in parts}
+    behind = {p.id:set() for p in parts}
+    for p in parts:
+        for front in p.displayed.get("front_ids",[]):
+            if front not in lookup:
+                raise ValueError("The proposed foreground was edited. Review the overlap again.")
+            behind[front].add(p.id)
+    try:
+        for key in TopologicalSorter(behind).static_order():
+            for back in behind[key]:
+                lookup[key].z_order = max(lookup[key].z_order,lookup[back].z_order+1)
+    except CycleError:
+        raise ValueError("Conflicting stacking. Reject the opposing hidden edge first.") from None
+
+
 def replace_shape(p,poly):
     if poly.geom_type!="Polygon" or poly.is_empty or poly.interiors or not poly.is_valid:
         raise ValueError("Edit must produce a single simple closed outline without holes.")
@@ -109,6 +127,8 @@ class History:
                 p.review = [s for s in p.review if s!="COMPLETED"]
             p.flags = [s for s in p.flags if s not in ("inferred","accepted") and not s.startswith("DO NOT TRUST")]
             p.flags.append("accepted" if action=="accept" else "rejected")
+            if action=="accept" and p.outline.get("front_ids"):
+                accept_depth(work.parts)
         elif action in ("front","back"):
             levels = [s.z_order for s in work.parts]
             p.z_order = max(levels)+1 if action=="front" else min(levels)-1
@@ -127,7 +147,8 @@ class History:
             work.report.pop("group_suggestions",None)
         for key in removed:
             work.report.get("groups",{}).pop(key,None)
-        if action in ("delete","merge","split","redraw","reject","front","back"):
+        if action in ("delete","merge","split","redraw","reject","front","back") or (
+                action=="accept" and p.outline.get("front_ids")):
             polys = hierarchy(work.parts)
             work.adjacency,work.overlap = [],[]
             from shapely import STRtree

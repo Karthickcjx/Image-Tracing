@@ -87,3 +87,105 @@ def test_interrupted_single_pixel_strokes_respect_manual_threshold():
     assert len(auto.parts)==2 and "reconnected_hairlines" in auto.report
     manual = trace_components(image,.02,threshold=150)
     assert len(manual.parts)==2 and "reconnected_hairlines" not in manual.report
+
+def test_split_foreground_is_preview_only_and_depth_is_editable(tmp_path):
+    image = np.full((340,390),255,np.uint8)
+    cv2.circle(image,(180,185),85,0,5,cv2.LINE_AA)
+    cv2.rectangle(image,(70,65),(290,148),255,-1)
+    cv2.rectangle(image,(70,65),(290,148),0,5,cv2.LINE_AA)
+    cv2.line(image,(180,65),(180,148),0,5,cv2.LINE_AA)
+    data = trace_components(image,.02)
+    part, = [p for p in data.parts if p.completed]
+    assert part.suggestion and part.displayed==part.visible_outline
+    assert set(part.outline["front_ids"])=={p.id for p in data.parts if p!=part}
+    assert not data.report["completions"][part.id]["automatic"]
+    history = History(data)
+    for accepted in (False,True):
+        if accepted:
+            history.edit("accept",[part.id])
+            back = next(p for p in history.result.parts if p.id==part.id)
+            assert all(p.z_order>back.z_order for p in history.result.parts if p.id!=back.id)
+        file = export_parts(tmp_path/f"{accepted}.dxf",history.result,6.8,
+                            source=dict(method="Synthetic",mm_per_px=.02))
+        meta = json.loads(file.with_suffix(".dxf.report.json").read_bytes())["exported_objects"]
+        assert len(meta)==3
+        obj = next(m for m in meta if m["id"]==part.id)
+        assert obj["suggestion_excluded"]!=accepted and obj["completed"]==accepted
+    history.restore()
+    assert next(p for p in history.result.parts if p.id==part.id).suggestion
+
+
+def test_isolated_tip_separates_without_moving_shared_band():
+    image = np.full((300,320),255,np.uint8)
+    cv2.rectangle(image,(20,20),(300,280),0,6)
+    cv2.line(image,(160,20),(160,280),0,6)
+    cv2.polylines(image,[np.int32([[100,120],[130,120],[156,150],[130,180],[100,180]])],True,0,6)
+    data = trace_components(image,.03)
+    assert len(data.parts)==3
+    key, = data.report["tip_clearance"]
+    info = data.report["tip_clearance"][key]
+    assert info["before_px"]<.1 and info["after_px"]>1
+    part = next(p for p in data.parts if p.id==key)
+    edge = data.report["edges_fitted"][abs(part.displayed["edge_ids"][0])-1]
+    assert edge["deviation_mm"]<=data.report["tolerances"]["smoothing_mm"]
+    band,neighbour = [sh.Polygon(p.displayed["points"]) for p in data.parts if p.id!=key]
+    assert band.boundary.intersection(neighbour.boundary).length>6
+    tip = sh.Polygon(part.displayed["points"]).boundary
+    assert min(tip.distance(poly.boundary) for poly in (band,neighbour))>.03
+
+
+def test_paired_cubics_reduce_curvature_jump_without_opening_join():
+    from engine.strokes import balance_joins,dense
+    from engine.join_review import endpoint
+    edges = []
+    for points in ([[0,0],[10,0],[20,3],[30,6]],[[0,0],[-10,0],[-20,1],[-30,5]]):
+        seq = [dict(type="spline",points=points,metrics={})]
+        edges.append(dict(segments=seq,estimate_px=dense(seq)))
+    def install(edge,seq):
+        edge.update(segments=seq,deviation_mm=0.)
+    def jump():
+        return abs(sum(endpoint(edge,0)[2] for edge in edges))
+    before = jump()
+    limits = {}
+    balance_joins(edges,[dict(pairs=[[[1,0],[2,0]]])],1,2.,install,[],limits)
+    assert jump()<before*.01
+    (p,u,_),(q,v,_) = (endpoint(e,0) for e in edges)
+    assert np.array_equal(p,q) and np.allclose(u,-v)
+    assert np.allclose(limits[1,0],u) and np.allclose(limits[2,0],v)
+
+def test_rotated_oval_behind_band_and_square_with_unknown_depth_extent():
+    for oval in (True,False):
+        image = np.full((360,360),255,np.uint8)
+        if oval:
+            cv2.ellipse(image,(180,185),(67,85),0,0,360,0,5,cv2.LINE_AA)
+        else:
+            cv2.rectangle(image,(94,100),(266,270),0,5,cv2.LINE_AA)
+        cv2.rectangle(image,(70,65),(290,148),255,-1)
+        cv2.rectangle(image,(70,65),(290,148),0,5,cv2.LINE_AA)
+        data = trace_components(np.ascontiguousarray(np.rot90(image)),.02)
+        back,front = sorted(data.parts,key=lambda p:p.z_order)
+        assert data.overlap==[[back.id,front.id]]
+        assert not front.completed
+        if oval:
+            assert back.displayed["front_ids"]==[front.id]
+            assert abs(back.area_mm2-np.pi*67*85*.02**2)<.1
+        else:
+            assert not back.completed
+
+
+def test_curve_reversal_count_distinguishes_arch_from_s_bend():
+    from engine.strokes import _reversals
+    assert _reversals([[0,0],[1,1],[2,1],[3,0]])==0
+    assert _reversals([[0,0],[1,1],[2,-1],[3,0]])==1
+
+def test_near_tangent_third_branch_keeps_cusp_clear():
+    from engine.strokes import balance_joins,dense
+    edges = []
+    for points in ([[0,0],[10,0],[20,3],[30,6]],[[0,0],[-10,0],[-20,1],[-30,5]]):
+        seq = [dict(type="spline",points=points)]
+        edges.append(dict(segments=seq,estimate_px=dense(seq)))
+    edges.append(dict(segments=[dict(type="line",points=[[0,0],[10,.2]])]))
+    node = dict(pairs=[[[1,0],[2,0]]],ends=[[1,0],[2,0],[3,0]])
+    changes = []
+    balance_joins(edges,[node],1,2.,lambda *args:changes.append(args),[],{})
+    assert not changes

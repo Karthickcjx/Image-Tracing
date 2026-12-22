@@ -17,7 +17,13 @@ WEIGHTS = REGISTRY.parent/"sam" if getattr(sys,"frozen",False) else Path(__file_
 
 def reason(p,ai):
     if p.completed and "accepted" not in p.flags:
+        fronts = p.outline.get("front_ids",[])
+        if fronts:
+            status = "Preview" if p.suggestion else "Included"
+            return status+" · behind "+", ".join(map(str,fronts))
         return "Check the hidden edge"
+    if "Possible tip contact" in p.flags:
+        return "Check tip clearance"
     if ai:
         return "AI · "+("Check type" if ai["needs_type"] else "Suggested")+" · "+ai["top2"][0]["label"]
     if p.review or p.risks and any(p.risks.values()):
@@ -217,8 +223,14 @@ class Review:
         key = self.ids[0]
         if self.lookup[key].completed and "accepted" not in self.lookup[key].flags:
             proposal = self.history.result.report.get("completions",{}).get(key)
-            if isinstance(proposal,dict) and proposal.get("crossings"):
-                if QMessageBox.question(self,"Hidden edge","The edge crosses visible lines. Keep it behind them?",
+            if isinstance(proposal,dict) and (proposal.get("crossings") or proposal.get("review_reasons")):
+                fronts = ", ".join(str(i) for i in proposal.get("front_ids",[]))
+                why = ", ".join(proposal.get("review_reasons",[]))
+                message = f"Proposed behind parts {fronts}." if fronts else "Foreground uncertain."
+                if why:
+                    message += "\nReview required for "+why+"."
+                message += f"\nCrossed outlines: {proposal.get('crossings',0)}. Include this hidden edge?"
+                if QMessageBox.question(self,"Hidden edge",message,
                         QMessageBox.Yes|QMessageBox.No,QMessageBox.No)!=QMessageBox.Yes:
                     return
             return self.edit("accept",review=key not in self.predictions)

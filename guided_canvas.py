@@ -113,9 +113,10 @@ class Canvas(QGraphicsView):
                     self.paths[p.id] = item
                     if selected:
                         item.setBrush(QColor(240,165,0,70))
-                    if p.outline.get("component_fit") and self.layers["Suggestions"]:
+                    if (p.outline.get("component_fit") and self.layers["Suggestions"]
+                            and (selected or not p.suggestion)):
                         self.line(p.inferred,"#d55e00",False,True,3,h.pitch)
-                    if p.suggestion and proposed:
+                    if p.suggestion and proposed and not p.outline.get("component_fit"):
                         self.line(p.outline["points"],"#d55e00",True,True,2,h.pitch)
                     if self.layers["Confidence"] or proposed:
                         label = "AI" if ai else "?" if proposed else ""
