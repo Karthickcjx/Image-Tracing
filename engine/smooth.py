@@ -96,7 +96,7 @@ def controls(segs):
     return sum({"circle":9,"ellipse":9,"arc":3,"line":2,"spline":4}[s["type"]] for s in segs)
 
 
-def cubic_runs(p,corners,stride,sigma):
+def cubic_runs(p,corners,stride,sigma,budget=None):
     # Periodic or natural C2 interpolation, with no derivative constraint across a real corner.
     result = []
     anchors = corners or [0]
@@ -114,6 +114,17 @@ def cubic_runs(p,corners,stride,sigma):
             smooth = span
         count = max(1 if corners else 4,int(np.ceil((b-a)/stride)))
         k = np.unique(np.round(np.linspace(0,b-a,count+1)).astype(int))
+        if budget is not None:
+            move = smooth-span
+            smooth = span+move*np.minimum(1,budget*.55/np.maximum(np.linalg.norm(move,axis=1),1e-10))[:,None]
+            for _ in range(9):
+                spline = CubicSpline(k,smooth[k],bc_type="natural" if corners else "periodic")
+                err = np.linalg.norm(spline(np.arange(len(span)))-span,axis=1)
+                misses = np.flatnonzero(err>budget*.82)
+                if not len(misses):
+                    break
+                bins = np.searchsorted(k,misses)
+                k = np.unique(np.r_[k,(k[bins-1]+k[bins])//2])
         if len(k)==2:
             result.append(dict(type="line",points=span[[0,-1]].tolist()))
             continue
@@ -219,6 +230,35 @@ def fair(p,tol,noise=None):
     if best is None:
         raise ValueError("No valid fair curve within budget")
     return best[1],best[2],controls(base),best[3]
+
+
+def fair_retained(part,pitch,tol,noise):
+    """Fair a retained graph loop only against its measured path, never a failed offset."""
+    raw = np.asarray(part.displayed["points"])/pitch
+    p = uniform(raw)
+    _,corners = _prepare(p,.5,.35,tol)
+    best = None
+    for sigma in (5.,3.,1.5):
+        segs = cubic_runs(p,corners,42,sigma,tol)
+        q = sample(segs)
+        if not sh.Polygon(q).is_valid:
+            continue
+        d = errors(raw,q)
+        if d.max()>tol:
+            continue
+        strong,weak,energy = variation(segs,noise)
+        score = strong+3*weak+energy*40+.01*controls(segs)
+        if best is None or score<best[0]:
+            best = score,segs,q,d
+    if best is None:
+        return None
+    _,segs,q,d = best
+    loop = curve(q*pitch)
+    loop["fair_segments"] = scaled(segs,pitch)
+    for seg in loop["fair_segments"]:
+        seg["metrics"] = dict(passed=True,reference="retained graph",loop_max_mm=float(d.max()*pitch))
+    part.outline = part.visible_outline = loop
+    return dict(part=part.id,reference="retained graph",deviation_mm=stats(d*pitch))
 
 
 def offset(segs,p,w,factor,events):
@@ -392,7 +432,7 @@ def trace_border(image,pitch,position="Centreline",factor=2.,angle=30.,min_area=
                 w,bad = widths(p,dt,width)
                 if cache is not None:
                     cache[i] = segs,d,before,energy,w,bad
-            record.update(unreliable_indices=bad,width_px=stats(w),width_fallback="global" if len(bad)==len(p) else "nearest",
+            record.update(unreliable_indices=bad,min_width_px=float(w.min()),width_px=stats(w),width_fallback="global" if len(bad)==len(p) else "nearest",
                           border_error_px=stats(d),border_error_mm=stats(d*pitch),before=before,energy=energy)
             target = offset(segs,raw,w,mult,record["events"]) if mult else raw
             if mult:
@@ -416,6 +456,14 @@ def trace_border(image,pitch,position="Centreline",factor=2.,angle=30.,min_area=
             record.update(reason=f"Retained source geometry: {exc}")
             part.review.append("BORDER")
     report["retained_graph_ids"] = [result.parts[j].id for j in range(len(old)) if j not in used]
+    if position=="Centreline" and noise is not None:
+        report["retained_fits"] = []
+        for part in result.parts:
+            if not part.completed and not part.displayed.get("fair_segments") and len(part.displayed["points"])>=12:
+                fit = fair_retained(part,pitch,tol,noise)
+                if fit:
+                    report["retained_fits"].append(fit)
+    report["snap_requested"] = bool(snap)
     if position=="Centreline" and snap:
         from .shared_border import constrain
         original = {part.id:np.array(poly.exterior.coords[:-1]) for part,poly in zip(result.parts,old)}
