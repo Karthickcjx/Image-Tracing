@@ -1,0 +1,205 @@
+{
+  "pitch": 0.018465424841851548,
+  "previous_double": [],
+  "modes": {
+    "Balanced": {
+      "entities": {
+        "SPLINE": 148,
+        "CIRCLE": 2,
+        "LINE": 11,
+        "LWPOLYLINE": 21
+      },
+      "bytes": 440929,
+      "vertices": 5092,
+      "per10": 53.201584030154606,
+      "means": [
+        5.945945945945946,
+        5.918918918918919,
+        5.851351351351352
+      ],
+      "medians": [
+        4.0,
+        4.0,
+        4.0
+      ],
+      "shared_percent": 69.62621212279365,
+      "crossings": 35,
+      "roughness_mm": {
+        "mean": 0.007266744681973224,
+        "p95": 0.02823953699625065,
+        "maximum": 0.0744001084731007
+      },
+      "double": [],
+      "corner_mm": {
+        "mean": 0.0012249651191526916,
+        "p95": 0.002480313023083313,
+        "maximum": 0.002832184644759401
+      },
+      "edges": 360,
+      "shared_edges": 254,
+      "shift_px": {
+        "mean": 0.06932713745297726,
+        "p95": 0.2964625347129498,
+        "maximum": 2.1765429004280854
+      },
+      "refined": 18110,
+      "tolerances": {
+        "noise_px": 0.028094183750141482,
+        "noise_mm": 0.0005187710385314046,
+        "straight_samples": 26988,
+        "smoothing_px": 2.4,
+        "smoothing_mm": 0.044317019620443716,
+        "verification_mm": 0.045
+      },
+      "max_bound_mm": 0.04431687335501493,
+      "node_contacts": 32,
+      "g1_pairs": 156,
+      "jump_per_mm": {
+        "mean": 4.123607064806074,
+        "p95": 24.5881256373198,
+        "maximum": 43.39893886465101
+      },
+      "max_gap": 0.0,
+      "max_overlap": 0.0,
+      "issues": {
+        "Loop topology or orientation failed": 1,
+        "Possible occlusion": 3,
+        "Curvature jump above 1/mm": 84
+      }
+    },
+    "Smooth": {
+      "entities": {
+        "SPLINE": 146,
+        "CIRCLE": 2,
+        "LINE": 13,
+        "LWPOLYLINE": 21
+      },
+      "bytes": 374318,
+      "vertices": 4161,
+      "per10": 43.66486137067123,
+      "means": [
+        4.864864864864865,
+        4.837837837837838,
+        4.77027027027027
+      ],
+      "medians": [
+        4.0,
+        4.0,
+        4.0
+      ],
+      "shared_percent": 69.62100959270326,
+      "crossings": 37,
+      "roughness_mm": {
+        "mean": 0.007138436450066318,
+        "p95": 0.028009025230209074,
+        "maximum": 0.07622731213833238
+      },
+      "double": [],
+      "corner_mm": {
+        "mean": 0.0012249651191526916,
+        "p95": 0.002480313023083313,
+        "maximum": 0.002832184644759401
+      },
+      "edges": 360,
+      "shared_edges": 254,
+      "shift_px": {
+        "mean": 0.06932713745297726,
+        "p95": 0.2964625347129498,
+        "maximum": 2.1765429004280854
+      },
+      "refined": 18110,
+      "tolerances": {
+        "noise_px": 0.028094183750141482,
+        "noise_mm": 0.0005187710385314046,
+        "straight_samples": 26988,
+        "smoothing_px": 3.45,
+        "smoothing_mm": 0.06370571570438785,
+        "verification_mm": 0.045
+      },
+      "max_bound_mm": 0.06368703583431441,
+      "node_contacts": 32,
+      "g1_pairs": 156,
+      "jump_per_mm": {
+        "mean": 4.789243319859703,
+        "p95": 29.329021455922124,
+        "maximum": 99.89324420771923
+      },
+      "max_gap": 0.0,
+      "max_overlap": 0.0,
+      "issues": {
+        "Verification limit exceeded": 101,
+        "Loop topology or orientation failed": 2,
+        "Possible occlusion": 3,
+        "Crossing": 2,
+        "Curvature jump above 1/mm": 80
+      }
+    },
+    "Exact": {
+      "entities": {
+        "SPLINE": 148,
+        "LINE": 11,
+        "LWPOLYLINE": 23
+      },
+      "bytes": 1611100,
+      "vertices": 21924,
+      "per10": 226.29599711525924,
+      "means": [
+        16.10810810810811,
+        15.891891891891891,
+        15.72972972972973
+      ],
+      "medians": [
+        14.0,
+        14.0,
+        14.0
+      ],
+      "shared_percent": 69.83243103892755,
+      "crossings": 45,
+      "roughness_mm": {
+        "mean": 0.007741958826120705,
+        "p95": 0.029500087605417485,
+        "maximum": 0.07060325365989956
+      },
+      "double": [],
+      "corner_mm": {
+        "mean": 0.051800680207161415,
+        "p95": 0.07454682888800743,
+        "maximum": 0.07629420001304145
+      },
+      "edges": 360,
+      "shared_edges": 254,
+      "shift_px": {
+        "mean": 0.06932713745297726,
+        "p95": 0.2964625347129498,
+        "maximum": 2.1765429004280854
+      },
+      "refined": 18110,
+      "tolerances": {
+        "noise_px": 0.028094183750141482,
+        "noise_mm": 0.0005187710385314046,
+        "straight_samples": 26988,
+        "smoothing_px": 0.45,
+        "smoothing_mm": 0.008309441178833197,
+        "verification_mm": 0.045
+      },
+      "max_bound_mm": 0.008309315490479618,
+      "node_contacts": 32,
+      "g1_pairs": 156,
+      "jump_per_mm": {
+        "mean": 36.376207557079525,
+        "p95": 112.92812461980833,
+        "maximum": 177.57793097204782
+      },
+      "max_gap": 0.0,
+      "max_overlap": 0.0,
+      "issues": {
+        "Fit rejected, retained measured lines": 45,
+        "Loop topology or orientation failed": 1,
+        "Possible occlusion": 3,
+        "Crossing": 10,
+        "Curvature jump above 1/mm": 143,
+        "G1 mismatch": 39
+      }
+    }
+  }
+}
