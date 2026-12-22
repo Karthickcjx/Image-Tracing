@@ -8,7 +8,7 @@ from scipy.ndimage import gaussian_filter1d
 from scipy.spatial import cKDTree
 
 from .designer import trace_parts
-from .geometry import sample_segment,arc_parameters,_directed
+from .geometry import sample_segment,arc_parameters,_directed,_tangent
 from .parts import curve,hierarchy
 from .smooth import cells,stats,unit,uniform,scaled
 
@@ -354,7 +354,146 @@ def sample_loop(segs):
     return np.vstack([points(s)[:-1] for s in segs])
 
 
-def trace_shared(image,pitch,mode="Balanced",adjust=100,verification=.045,baseline=None,stroke_limit=None,**options):
+def _reversals(points):
+    # A cubic's signed curvature numerator is quadratic in its parameter.
+    a,b,c = np.diff(points,axis=0)
+    def cross(u,v):
+        return u[0]*v[1]-u[1]*v[0]
+    x,y,z = cross(a,b),cross(a,c),cross(b,c)
+    signs = [x,z]
+    if x-y+z:
+        t = (2*x-y)/(2*(x-y+z))
+        if 0<t<1:
+            signs.insert(1,x*(1-t)**2+y*t*(1-t)+z*t**2)
+    return np.count_nonzero(np.diff([np.sign(v) for v in signs if abs(v)>1e-9]))
+
+
+def balance_joins(edges,nodes,pitch,tol,install,details,limits):
+    """Rotate paired handles together towards equal signed end curvature."""
+    facets = sh.STRtree([sh.LineString(f["points"]) for f in details])
+    for node in nodes:
+        for pair in node["pairs"]:
+            (i,a),(j,b) = pair
+            if i==j:
+                continue
+            left,right = edges[i-1],edges[j-1]
+            x,y = left["segments"][-a],right["segments"][-b]
+            if x["type"]!="spline" or y["type"]!="spline":
+                continue
+            p,q = (np.array(s["points"])[::1-2*k]/pitch for s,k in ((x,a),(y,b)))
+            h,g = np.linalg.norm(p[1]-p[0]),np.linalg.norm(q[1]-q[0])
+            if min(h,g)<.1 or not np.array_equal(p[0],q[0]):
+                continue
+            # At a cubic endpoint curvature is 2/3 cross(t, P2-P0)/h².
+            t = unit(p[1]-p[0])
+            axis = unit((p[2]-p[0])/h**2-(q[2]-q[0])/g**2)
+            if abs(axis@t)<.01:
+                continue
+            delta = axis*np.sign(axis@t)-t
+            step = min(1.,min(.22,tol/max(h,g))/max(np.linalg.norm(delta),1e-9))
+            direction = unit(t+step*delta)
+            # A nearly tangent third branch can cross between samples at a
+            # cusp. Keep its original approach and let topology repair run.
+            crowded = False
+            for idx,side in node.get("ends",[]):
+                if idx in (i,j):
+                    continue
+                other = edges[idx-1]["segments"][-side]
+                v = _tangent(other,-side)
+                if max(abs(t@v),abs(direction@v))>math.cos(math.radians(15)):
+                    crowded = True
+                    break
+            if crowded or np.linalg.norm(direction-t)<1e-5:
+                continue
+            candidates = []
+            for edge,k,v in ((left,a,h*direction),(right,b,-g*direction)):
+                seq = scaled(edge["segments"],1/pitch)
+                pts = seq[-k]["points"]
+                before = _reversals(pts)
+                pts[1-3*k] = (np.asarray(pts[-k])+v).tolist()
+                xy = dense(seq,.01)
+                raw = edge["estimate_px"]
+                if (_reversals(pts)>before or not sh.LineString(xy).is_simple or
+                        len(facets.query(sh.LineString(xy*pitch),predicate="crosses")) or
+                        max(_directed(u,w,tol-.01)[2] for u,w in ((raw,xy),(xy,raw)))>tol-.01):
+                    break
+                candidates.append((edge,seq,k))
+            if len(candidates)==2:
+                # Topology repair can refit just one neighbour later. Reuse
+                # the same derivative constraint on both sides of that join.
+                limits[i,a],limits[j,b] = direction,-direction
+                for edge,seq,k in candidates:
+                    original = edge["segments"]
+                    install(edge,seq)
+                    original[-k]["points"][1-3*k] = edge["segments"][-k]["points"][1-3*k]
+                    for seg in original:
+                        seg["metrics"]["max_mm"] = edge["deviation_mm"]
+                    edge["segments"] = original
+
+
+def separate_tips(edges,refs,width,tol,pitch,fixed,install):
+    """Give a freestanding loop clearance at a fused tip, never split a shared run."""
+    lines = [sh.LineString(np.vstack([sample_loop(e["segments"]),
+              sample_segment(e["segments"][-1],.0002)[-1]])/pitch) for e in edges]
+    tree = sh.STRtree(lines)
+    target = min(.38*width,.9*tol)
+    changes = {}
+    for part,ids in refs.items():
+        if len(ids)!=1:
+            continue
+        i = abs(ids[0])-1
+        e,line = edges[i],lines[i]
+        if (len(e["owners"])!=1 or tuple(e["raw_px"][0]) in fixed or
+                any(s["type"] not in ("spline","line") for s in e["segments"])):
+            continue
+        near = [j for j in tree.query(line,predicate="dwithin",distance=target) if j!=i]
+        if not near or any(len(edges[j]["owners"])!=2 for j in near):
+            continue
+        wall = sh.union_all([lines[j] for j in near])
+        # Only an isolated approach on one side of a longer boundary.
+        if wall.length<line.length or (line.intersects(wall) and line.intersection(wall).geom_type!="Point"):
+            continue
+        contact = line.intersection(wall.buffer(target))
+        if contact.length>.2*line.length or contact.length>3*width:
+            continue
+        if contact.is_empty or contact.length==0:
+            continue
+        tip = np.array(contact.centroid.coords[0])
+        local = sh.get_coordinates(wall.intersection(contact.centroid.buffer(3*width)).segmentize(1))
+        if len(local)<5:
+            continue
+        values,axes = np.linalg.eigh(np.cov(local.T))
+        if values[0]>.03*values[1]:
+            continue
+        inward = axes[:,0]
+        if (np.array(sh.Polygon(line).centroid.coords[0])-tip)@inward<0:
+            inward = -inward
+        depth = (sh.get_coordinates(line)-tip)@inward
+        if depth.max()<3*width or depth.min()<-width:
+            continue
+        # Affine taper preserves tangent continuity, anchors the far side.
+        gap = line.distance(wall)
+        for step in (1.,.75,.5,.25):
+            shift = step*(target-gap)
+            def move(s):
+                q = np.asarray(s["points"])
+                scale = (depth.max()-(q-tip)@inward)/np.ptp(depth)
+                return dict(type=s["type"],points=(q+shift*scale[:,None]*inward).tolist())
+            seq = [move(s) for s in scaled(e["segments"],1/pitch)]
+            xy = dense(seq,.01)
+            new = sh.LineString(xy)
+            if new.distance(wall)<=gap+.05 or not new.is_ring:
+                continue
+            if max(_directed(a,b,tol-.01)[2] for a,b in
+                   ((e["estimate_px"],xy),(xy,e["estimate_px"])))>tol-.01:
+                continue
+            install(e,seq)
+            changes[part] = dict(before_px=gap,after_px=new.distance(wall),shift_px=shift)
+            break
+    return changes
+
+
+def trace_shared(image,pitch,mode="Balanced",adjust=100,verification=.045,baseline=None,stroke_limit=None,components=False,**options):
     from copy import deepcopy
     result = deepcopy(baseline) if baseline else trace_parts(image,pitch,**options)
     r = result.report
@@ -412,6 +551,8 @@ def trace_shared(image,pitch,mode="Balanced",adjust=100,verification=.045,baseli
             s["metrics"] = dict(passed=True,max_mm=e["deviation_mm"])
     for e in edges:
         install(e,fit_edge(e,limits,tol,noise or 0))
+    if components:
+        balance_joins(edges,nodes,pitch,tol,install,result.open_curves,limits)
     # A failed loop must invalidate the same edges for all of its neighbours.
     for _ in range(3*len(edges)+1):
         failed = set()
@@ -472,6 +613,20 @@ def trace_shared(image,pitch,mode="Balanced",adjust=100,verification=.045,baseli
             install(edge,fit_edge(edge,limits,min(tol,2.4)*.6,noise or 0))
     else:
         raise ValueError("Shared loops could not be rebuilt. Original graph remains available.")
+    if components:
+        r["tip_clearance"] = separate_tips(edges,refs,r["stroke_px"],tol,pitch,fixed,install)
+        for part in result.parts:
+            if part.id in r["tip_clearance"]:
+                idx = abs(refs[part.id][0])
+                for node in nodes:
+                    node["ends"] = [end for end in node["ends"] if end[0]!=idx]
+                    node["pairs"] = [pair for pair in node["pairs"] if all(end[0]!=idx for end in pair)]
+                part.flags.append("Possible tip contact")
+                part.review.append("TOPOLOGY")
+        nodes[:] = [node for node in nodes if node["ends"]]
+        issues[:] = [i for i in issues if i["reason"]!="Verification limit exceeded"]
+        issues.extend(dict(reason="Verification limit exceeded",point_px=e["estimate_px"][0].tolist(),
+                           edge=e["id"]) for e in edges if not e["verified"])
     for issue in issues:
         if "part" in issue:
             issue["resolved"] = True
