@@ -6,6 +6,7 @@ import numpy as np
 import rhino3dm as rh
 import shapely as sh
 from scipy.ndimage import gaussian_filter1d
+from scipy.spatial import cKDTree
 
 from engine.smooth import curvature,uniform,stats,closed
 
@@ -40,7 +41,7 @@ def evaluate(c):
     k = gaussian_filter1d(curvature(q),1.5,mode="wrap")
     joins = [xy(s.PointAtStart) for s in c.Explode()] if isinstance(c,rh.PolyCurve) else (
         p if isinstance(c,rh.PolylineCurve) else [xy(c.PointAtStart)])
-    tree = __import__("scipy").spatial.cKDTree(q)
+    tree = cKDTree(q)
     ids = tree.query(joins)[1]
     jump = abs(k[ids-1]-k[(ids+1)%len(k)])
     row = dict(length=sh.LineString(closed(p)).length,cp=c.ToNurbsCurve().Points.Count,
