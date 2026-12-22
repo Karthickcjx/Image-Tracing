@@ -40,6 +40,9 @@ def records(result,height):
         if group:
             meta["group"] = group
             layer = group
+        if part.displayed.get("component_fit"):
+            meta["inference"] = part.displayed["component_fit"]
+            meta["reviewed"] = "accepted" in part.flags
         if "edge_ids" in part.displayed:
             meta["edge_ids"] = part.displayed["edge_ids"]
         yield layer,True,np.array(part.displayed["points"]),meta

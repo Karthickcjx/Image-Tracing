@@ -92,8 +92,13 @@ def inspect(result):
 
 def summary(result):
     issues = [i for i in result.report.get("join_issues",[]) if not i.get("resolved")]
+    note = ""
+    if result.report.get("mode")=="Complete components":
+        count = sum(bool(p.displayed.get("component_fit")) for p in result.parts)
+        note = (f"\n{count} inferred outlines included in export. Review or reject before use."
+                f"\nDetail threshold {result.report['min_area']:.4g} mm².")
     if not issues:
-        return ""
+        return note
     issues = sorted(issues,key=lambda i: i["reason"].startswith(("Curvature","Verification")))
     rows = [f"{x['reason']} at {x['point_px'][0]:.0f}, {x['point_px'][1]:.0f} px" for x in issues[:3]]
-    return f"\n{len(issues)} checks to review\n"+"\n".join(rows)
+    return note+f"\n{len(issues)} checks to review\n"+"\n".join(rows)

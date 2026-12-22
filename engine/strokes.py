@@ -354,7 +354,7 @@ def sample_loop(segs):
     return np.vstack([points(s)[:-1] for s in segs])
 
 
-def trace_shared(image,pitch,mode="Balanced",adjust=100,verification=.045,baseline=None,**options):
+def trace_shared(image,pitch,mode="Balanced",adjust=100,verification=.045,baseline=None,stroke_limit=None,**options):
     from copy import deepcopy
     result = deepcopy(baseline) if baseline else trace_parts(image,pitch,**options)
     r = result.report
@@ -362,6 +362,8 @@ def trace_shared(image,pitch,mode="Balanced",adjust=100,verification=.045,baseli
         raise ValueError("Shared fitting requires a centreline graph at the image scale and 50–150% smoothing.")
     borders,dt,pad,noise,count,_ = cells(image,pitch,r["min_area"],r["polarity"],r["threshold"])
     tol = max(noise or 0,{"Exact":.45,"Balanced":2.4,"Smooth":3.45}[mode]*adjust/100)
+    if stroke_limit is not None:
+        tol = max(noise or 0,min(tol,stroke_limit))
     edges,refs = network(result.parts,pitch,result.open_curves)
     refine(edges,borders,dt,pad,r["stroke_px"])
     straighten(edges,r['stroke_px'],min(tol,2.4))
@@ -416,6 +418,12 @@ def trace_shared(image,pitch,mode="Balanced",adjust=100,verification=.045,baseli
         for part in result.parts:
             seq = resolve(edges,refs[part.id])
             q = sample_loop(seq)
+            # Two opposing arcs can both flatten into the same chord. Reject
+            # that fit before constructing a LinearRing and retry locally.
+            if len(q)<3:
+                failed.update(map(abs,refs[part.id]))
+                issues.append(dict(reason="Collapsed loop",part=part.id,point_px=(q[0]/pitch).tolist()))
+                continue
             poly = sh.Polygon(q)
             if not poly.is_valid or poly.exterior.is_ccw!=sh.Polygon(part.displayed["points"]).exterior.is_ccw:
                 affected = set(map(abs,refs[part.id]))

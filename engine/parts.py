@@ -42,7 +42,7 @@ class Part:
     @property
     def suggestion(self):
         # No family passed the maximum-error gate at the first 10% level.
-        return self.completed and "accepted" not in self.flags
+        return self.completed and "accepted" not in self.flags and not self.outline.get("component_fit")
 
     @property
     def displayed(self):
