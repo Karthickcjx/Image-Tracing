@@ -183,7 +183,8 @@ class PartsDialog(QDialog):
             data.report["layer_threshold"] = self.assist.threshold.value()
         self.preview.setText("Turn off AI preview" if self.preview_model else "Load AI preview (synthetic)")
         setting = data.report.get("outline_position","Region boundary")
-        self.heading.setText(f"{len(data.parts)} parts / {len(data.open_curves)} detail curves / {setting}")
+        from engine.join_review import summary
+        self.heading.setText(f"{len(data.parts)} parts / {len(data.open_curves)} detail curves / {setting}"+summary(data))
         self.heading.setWordWrap(True)
         self.gap_overlay.setToolTip("Magenta marks endpoint joins. Refused joins appear in the export report.")
         self.blob_overlay.setToolTip("Red: possible noise. Blue: wide stroke. Green: filled solid.")

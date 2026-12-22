@@ -235,15 +235,22 @@ class Layout:
         self.drawer = QWidget()
         form = QVBoxLayout(self.drawer)
         form.setContentsMargins(0,0,0,0)
-        self.method = combo("Parts mode",["Designer graph","Inner border"])
+        self.method = combo("Parts mode",["Designer graph","Inner border","Shared centreline"])
         self.smoothness = combo("Smoothness",["Balanced","Smooth","Exact"])
         self.smoothness.setEnabled(False)
-        self.method.currentIndexChanged.connect(lambda i:self.smoothness.setEnabled(i==1))
+        from PySide6.QtWidgets import QSlider
+        self.adjust = QSlider(Qt.Horizontal)
+        self.adjust.setRange(50,150)
+        self.adjust.setValue(100)
+        self.adjust.setAccessibleName("Centreline smoothing percent")
+        self.adjust.setEnabled(False)
+        self.method.currentIndexChanged.connect(lambda i: (
+            self.smoothness.setEnabled(i!=0),self.adjust.setEnabled(i==2),self.position.setEnabled(i!=2)))
         self.position = combo("Outline position",["Centreline","Inner edge","Outer edge"])
         self.area = number("Minimum area",.05)
         self.gap = number("Gap in stroke widths",2,20)
         self.angle = number("Gap angle",30,90)
-        for name,w in [("Parts mode",self.method),("Smoothness",self.smoothness),("Outline position",self.position),("Minimum area (mm²)",self.area),
+        for name,w in [("Parts mode",self.method),("Smoothness",self.smoothness),("Smoothing 50–150%",self.adjust),("Outline position",self.position),("Minimum area (mm²)",self.area),
                        ("Gap in stroke widths",self.gap),("Gap angle (°)",self.angle)]:
             form.addWidget(label(name))
             form.addWidget(w)

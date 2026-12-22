@@ -46,7 +46,8 @@ class Review:
         data = self.history.result
         self.lookup = {p.id:p for p in data.parts}
         self.done.intersection_update(self.lookup)
-        self.status.setText(self.badge_text())
+        from engine.join_review import summary
+        self.status.setText(self.badge_text()+summary(data))
         self.count.setText(f"{len(self.done)} of {len(data.parts)} reviewed")
         self.high = {p.id for p in self.pending() if p.confidence>=.9 and not (
             any(p.risks.values()) or p.suggestion or p.review or p.flags or p.type=="other" or p.id in self.predictions)}

@@ -181,12 +181,18 @@ class Studio(QMainWindow):
         self.fit_mode.addItems(["Classic", "Advanced"])
         form.addRow("Curve fitting", self.fit_mode)
         self.parts_mode = QComboBox()
-        self.parts_mode.addItems(["Designer graph", "Legacy regions", "Inner border"])
+        self.parts_mode.addItems(["Designer graph", "Legacy regions", "Inner border", "Shared centreline"])
         form.addRow("Parts mode",self.parts_mode)
         self.border_smooth = QComboBox()
         self.border_smooth.addItems(["Balanced","Smooth","Exact"])
         self.border_smooth.setEnabled(False)
         form.addRow("Smoothness",self.border_smooth)
+        from PySide6.QtWidgets import QSlider
+        self.shared_adjust = QSlider(Qt.Horizontal)
+        self.shared_adjust.setRange(50,150)
+        self.shared_adjust.setValue(100)
+        self.shared_adjust.setEnabled(False)
+        form.addRow("Smoothing 50–150%",self.shared_adjust)
         self.outline_position = QComboBox()
         self.outline_position.addItems(["Centreline","Inner edge","Outer edge"])
         form.addRow("Outline position",self.outline_position)
@@ -201,7 +207,8 @@ class Studio(QMainWindow):
         self.parts_angle = number(30,89,5,1)
         form.addRow("Gap angle (degrees)",self.parts_angle)
         self.parts_mode.currentIndexChanged.connect(
-            lambda i: (self.outline_position.setEnabled(i!=1),self.parts_angle.setEnabled(i!=1),self.border_smooth.setEnabled(i==2)))
+            lambda i: (self.outline_position.setEnabled(i in (0,2)),self.parts_angle.setEnabled(i!=1),
+                       self.border_smooth.setEnabled(i in (2,3)),self.shared_adjust.setEnabled(i==3)))
         self.input_mode = QComboBox()
         self.input_mode.addItems(["Standard", "Centreline", "Region outline", "Auto"])
         form.addRow("Interpretation", self.input_mode)
@@ -342,8 +349,13 @@ class Studio(QMainWindow):
                 if self.parts_mode.currentIndex()==2:
                     from engine.smooth import trace_border as trace_parts
                     settings.update(smoothness=self.border_smooth.currentText(),snap=self.border_snap.isChecked())
-                result = trace_parts(self.rgb,self.scale,self.outline_position.currentText(),
-                                     gap,self.parts_angle.value(),**settings)
+                if self.parts_mode.currentIndex()==3:
+                    from engine.strokes import trace_shared
+                    result = trace_shared(self.rgb,self.scale,self.border_smooth.currentText(),
+                                          self.shared_adjust.value(),factor=gap,angle=self.parts_angle.value(),**settings)
+                else:
+                    result = trace_parts(self.rgb,self.scale,self.outline_position.currentText(),
+                                         gap,self.parts_angle.value(),**settings)
             else:
                 result = segment(self.rgb,self.scale,gap,**settings)
                 result.report.update(mode="Legacy regions",outline_position="Region boundary")
@@ -883,7 +895,10 @@ if __name__ == "__main__":
                     raise ValueError("Inner-border fit missing")
                 export_parts(Path(folder)/"border.3dm",border,len(image)*.03,
                              source=dict(method="Synthetic",mm_per_px=.03))
+                from engine.strokes import trace_shared
+                shared = trace_shared(image,.03,baseline=parts)
                 for extension in ("dxf", "svg", "3dm"):
+                    export_parts(Path(folder)/("shared."+extension),shared,len(image)*.03,source=dict(method="Synthetic",mm_per_px=.03))
                     export_parts(Path(folder)/("parts."+extension),parts,len(image)*.03,source=dict(method="Synthetic",mm_per_px=.03))
                     export(Path(folder) / ("sample." + extension), window.view.loops,
                            len(window.rgb)*window.scale, window.params,source=window.scale_source)

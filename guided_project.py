@@ -30,9 +30,12 @@ def _trace_child(channel):
     from engine.designer import trace_parts
     with channel:
         channel.send("ready")
-        rgb,pitch,position,area,gap,angle,method,smoothness,snap = channel.recv()
+        rgb,pitch,position,area,gap,angle,method,smoothness,snap,adjust = channel.recv()
         try:
-            if method=="Inner border":
+            if method=="Shared centreline":
+                from engine.strokes import trace_shared
+                result = trace_shared(rgb,pitch,smoothness,adjust,factor=gap,angle=angle,min_area=area)
+            elif method=="Inner border":
                 from engine.smooth import trace_border
                 result = trace_border(rgb,pitch,position,gap,angle,min_area=area,smoothness=smoothness,snap=snap)
             else:
@@ -43,7 +46,7 @@ def _trace_child(channel):
             channel.send((True,result))
 
 
-def trace(rgb,pitch,position,area,gap,angle,method="Designer graph",smoothness="Balanced",snap=False):
+def trace(rgb,pitch,position,area,gap,angle,method="Designer graph",smoothness="Balanced",snap=False,adjust=100):
     """Only the pure computation runs in the disposable child, never file writes."""
     task = QThread.currentThread()
     if task.isInterruptionRequested():
@@ -64,7 +67,7 @@ def trace(rgb,pitch,position,area,gap,angle,method="Designer graph",smoothness="
             # Wait for imports before sending the potentially large drawing.
             if receive() is None:
                 return None
-            parent.send((rgb,pitch,position,area,gap,angle,method,smoothness,snap))
+            parent.send((rgb,pitch,position,area,gap,angle,method,smoothness,snap,adjust))
             response = receive()
             if response is None:
                 return None
