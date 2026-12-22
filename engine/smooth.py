@@ -6,7 +6,7 @@ from scipy.interpolate import CubicSpline
 from scipy.ndimage import gaussian_filter1d, median_filter, map_coordinates
 from scipy.spatial import cKDTree
 
-from .geometry import fit_contour, sample_segment, _prepare, _tls_anchors
+from .geometry import fit_contour, sample_segment, _prepare, _tls_anchors, _tangent
 from .preprocess import preprocess
 from .trace import _refine
 from .parts import curve, hierarchy, descriptors, Part
@@ -103,7 +103,10 @@ def cubic_runs(p,corners,stride,sigma):
     for a,b in zip(anchors,anchors[1:]+[anchors[0]+len(p)]):
         span = p[np.arange(a,b+1)%len(p)]
         if corners and len(span)>2:
-            smooth = gaussian_filter1d(span,sigma,axis=0,mode="nearest")
+            # Odd reflection avoids pulling the tangent toward the endpoint.
+            pad = min(len(span)-1,int(4*sigma))
+            extended = np.pad(span,((pad,pad),(0,0)),mode="reflect",reflect_type="odd")
+            smooth = gaussian_filter1d(extended,sigma,axis=0)[pad:-pad]
             smooth[[0,-1]] = span[[0,-1]]
         elif not corners:
             smooth = closed(gaussian_filter1d(p,sigma,axis=0,mode="wrap"))
@@ -129,7 +132,20 @@ def curvature(p):
     return np.arctan2(u[:,0]*t[:,1]-u[:,1]*t[:,0],(u*t).sum(1))/max(sh.LineString(closed(p)).length/len(p),1e-8)
 
 
-def fair(p,tol):
+def variation(segs,noise):
+    # Estimate curvature noise from the sagitta of a four-pixel half-chord.
+    points = np.vstack([sample_segment(s,.0005)[:-1] for s in segs])
+    k = gaussian_filter1d(curvature(uniform(points)),1.5,mode="wrap")
+    threshold = 2*noise/4**2
+    signs = np.sign(k[abs(k)>threshold])
+    strong = int(np.count_nonzero(signs!=np.roll(signs,1)))
+    raw = np.sign(k[abs(k)>threshold/6])
+    weak = max(0,int(np.count_nonzero(raw!=np.roll(raw,1)))-strong)
+    energy = float(np.mean(np.diff(np.r_[k,k[0]])**2))
+    return strong,weak,energy
+
+
+def fair(p,tol,noise=None):
     base = fit_contour(p,tol,smoothing=.55,g2=True)
     _,corners = _prepare(p,.5,.35,tol)
     if len(p)>24:
@@ -145,6 +161,13 @@ def fair(p,tol):
     _tls_anchors(anchors,corners,tol)
     best = None
     def consider(segs):
+        # Non-corner joins must share a tangent. Corner-specific spline runs
+        # already have C2 interior knots, including their periodic seam.
+        if noise is not None and len(segs)>1 and segs is base:
+            for a,b in zip(segs[-1:]+segs[:-1],segs):
+                if _tangent(a,-1)@_tangent(b,0)<1-1e-8:
+                    if not corners or np.min(np.linalg.norm(anchors[corners]-b["points"][0],axis=1))>tol:
+                        return
         nonlocal best
         xy = sample(segs)
         if len(xy)<3 or not sh.Polygon(xy).is_valid:
@@ -155,6 +178,9 @@ def fair(p,tol):
         k = curvature(uniform(xy))
         energy = float(np.mean((k-np.roll(k,1))**2))
         score = controls(segs)*(1+min(1,energy*20))+float(d.mean())*.1
+        if noise is not None:
+            strong,weak,energy = variation(segs,noise)
+            score = 3*strong+9*weak+80*energy+.02*controls(segs)+float(d.mean())
         if best is None or score<best[0]:
             best = score,segs,d,energy
     if len(corners)>=3:
@@ -179,11 +205,16 @@ def fair(p,tol):
             except np.linalg.LinAlgError:
                 pass
     consider(base)
-    if not (best and (len(base)==1 or all(s["type"]=="line" for s in best[1]))):
+    if not (best and (len(best[1])==1 or all(s["type"]=="line" for s in best[1]))):
         for stride in (1000,48,28,16,9,5):
-            for sigma in (2.5,1.0):
+            for sigma in ((4.,2.5,1.) if noise is not None else (2.5,1.0)):
                 consider(cubic_runs(anchors,corners,stride,sigma))
-            if best and best[0]<4*len(p)/stride:
+            if best and (best[0]<4*len(p)/stride if noise is None else best[0]<1.0):
+                break
+    if best is None and noise is not None:
+        for stride in (4,2,1):
+            consider(cubic_runs(p,corners,stride,.55))
+            if best:
                 break
     if best is None:
         raise ValueError("No valid fair curve within budget")
@@ -308,7 +339,7 @@ def shared(paths,width,pitch,limit):
 
 def trace_border(image,pitch,position="Centreline",factor=2.,angle=30.,min_area=.01,
                  polarity="auto",threshold=None,smoothness="Balanced",verification=.045,
-                 baseline=None,cache=None):
+                 baseline=None,cache=None,snap=False):
     if smoothness=="Exact":
         return trace_parts(image,pitch,position,factor,angle,min_area,polarity,threshold)
     from copy import deepcopy
@@ -357,7 +388,7 @@ def trace_border(image,pitch,position="Centreline",factor=2.,angle=30.,min_area=
             if cache is not None and i in cache:
                 segs,d,before,energy,w,bad = cache[i]
             else:
-                segs,d,before,energy = fair(raw,tol)
+                segs,d,before,energy = fair(raw,tol,noise)
                 w,bad = widths(p,dt,width)
                 if cache is not None:
                     cache[i] = segs,d,before,energy,w,bad
@@ -365,7 +396,7 @@ def trace_border(image,pitch,position="Centreline",factor=2.,angle=30.,min_area=
                           border_error_px=stats(d),border_error_mm=stats(d*pitch),before=before,energy=energy)
             target = offset(segs,raw,w,mult,record["events"]) if mult else raw
             if mult:
-                segs,deviation,_,energy = fair(target,tol)
+                segs,deviation,_,energy = fair(target,tol,noise)
             else:
                 deviation = d
             xy = sample(segs)
@@ -374,6 +405,9 @@ def trace_border(image,pitch,position="Centreline",factor=2.,angle=30.,min_area=
             for seg in loop["fair_segments"]:
                 seg["metrics"] = dict(passed=bool(deviation.max()<=tol),loop_max_mm=float(deviation.max()*pitch))
             part.outline = part.visible_outline = loop
+            if noise is not None:
+                strong,weak,_ = variation(segs,noise)
+                record.update(significant=strong,unresolved_weak=weak,curvature_threshold_mm=noise/(8*pitch))
             record.update(after=controls(segs),offset_error_px=stats(deviation),offset_error_mm=stats(deviation*pitch),
                           final_energy=energy,border_distance_mm=stats(errors(raw,xy)*pitch))
             if max(deviation.max(),d.max())*pitch>verification:
@@ -382,7 +416,7 @@ def trace_border(image,pitch,position="Centreline",factor=2.,angle=30.,min_area=
             record.update(reason=f"Retained source geometry: {exc}")
             part.review.append("BORDER")
     report["retained_graph_ids"] = [result.parts[j].id for j in range(len(old)) if j not in used]
-    if position=="Centreline":
+    if position=="Centreline" and snap:
         from .shared_border import constrain
         original = {part.id:np.array(poly.exterior.coords[:-1]) for part,poly in zip(result.parts,old)}
         constrain(result.parts,original,pitch,tol,verification,report)
