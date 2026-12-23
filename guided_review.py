@@ -187,7 +187,7 @@ class Review:
             menu.addAction(name,fn)
         repair = pending(self.history.result,self.ids[0])
         if repair:
-            menu.addAction("Apply · "+repair["kind"],lambda:self.edit("repair ink"))
+            menu.addAction("Review · "+repair["kind"],self.accept_item)
             menu.addAction("Keep original ink",lambda:self.edit("keep ink"))
         if self.lookup[self.ids[0]].completed:
             menu.addAction("Reject suggestion",lambda:self.edit("reject"))
@@ -231,8 +231,10 @@ class Review:
         repair = pending(self.history.result,key)
         if repair:
             owners = ", ".join(map(str,repair["owners"]))
+            warning = ("This opens a gap. Choose No if the parts should touch.\n"
+                       if repair.get("separated") else "")
             answer = QMessageBox.question(self,"Merged ink",
-                f"{repair['kind']}? This changes parts {owners}.\n"
+                f"{repair['kind']}? This changes parts {owners}.\n{warning}"
                 "Yes applies the proposed repair. No keeps the original curves.",
                 QMessageBox.Yes|QMessageBox.No|QMessageBox.Cancel,QMessageBox.Cancel)
             if answer!=QMessageBox.Cancel:

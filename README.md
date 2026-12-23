@@ -12,13 +12,15 @@ See [the design and measured results](docs/ui_design_system.md) and [the designe
 
 Choose **Components + overlaps** and trace again to apply these checks to a new result. In **Check the parts**, enable **Suggestions**, select a part and press **Z**. An orange dashed edge shows the proposed hidden path. The list gives the proposed foreground part numbers. **Preview** stays out of CAD until you accept it. **Included** is already in the export. Use **Enter** to accept or **Fix → Reject suggestion** to return to the observed outline.
 
-The estimate uses continuing strokes at junctions, exposed arcs and foreground coverage. Several different stacks can produce the same image. Check narrow tip clearances and the proposed order before using the curves. The inspection report records candidate foreground IDs, crossed outlines, reasons for review and any isolated tip adjustments in pixels. Saved projects keep their existing geometry until retraced.
+The estimate uses continuing strokes at junctions, exposed arcs and foreground coverage. Several different stacks can produce the same image. Check narrow tip clearances and the proposed order before using the curves. The inspection report records candidate foreground IDs, crossed outlines, reasons for review and measured and proposed tip clearances in pixels. Saved projects keep their existing geometry until retraced.
 
 ### Review merged ink
 
 In **Components + overlaps**, retrace the image and open **Check the parts**. The list puts **Merged ink** items first. Turn on **Suggestions**, select an item and press **Z**. Purple dashes preview a possible repair. Orange dashes show a separate hidden-edge suggestion.
 
 Press **Enter** to see the affected part numbers. Choose **Yes** to apply the repair across the shared curves, **No** to keep the current fit, or **Cancel** to decide later. You can also use **Fix**. Undo restores the previous curves. A pending repair never changes the CAD export. A dark contact alone cannot establish whether the designer intended a gap. Review the drawing and the proposed clearance before accepting. Existing saved traces need a fresh trace to generate these proposals.
+
+Isolated tips stay at their fitted positions until you accept a repair. A tip or pinched-loop proposal can separate an intentional join. Keep the original if the parts should touch. The tracer checks contacts against open details, other boundaries and retained hidden edges. It withholds a shared-band repair if it would sharpen a join on another outline. This can leave visible bends in a crowded junction. After a manual edit, a conflicting proposal may be refused when you apply it.
 
 ### Inspect a drawing in Guided
 

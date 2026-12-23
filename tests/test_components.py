@@ -115,7 +115,7 @@ def test_split_foreground_is_preview_only_and_depth_is_editable(tmp_path):
     assert next(p for p in history.result.parts if p.id==part.id).suggestion
 
 
-def test_isolated_tip_separates_without_moving_shared_band():
+def test_isolated_tip_stays_attached_until_review():
     image = np.full((300,320),255,np.uint8)
     cv2.rectangle(image,(20,20),(300,280),0,6)
     cv2.line(image,(160,20),(160,280),0,6)
@@ -124,14 +124,17 @@ def test_isolated_tip_separates_without_moving_shared_band():
     assert len(data.parts)==3
     key, = data.report["tip_clearance"]
     info = data.report["tip_clearance"][key]
-    assert info["before_px"]<.1 and info["after_px"]>1
+    assert info["before_px"]<.1 and info["proposed_px"]>1
     part = next(p for p in data.parts if p.id==key)
     edge = data.report["edges_fitted"][abs(part.displayed["edge_ids"][0])-1]
     assert edge["deviation_mm"]<=data.report["tolerances"]["smoothing_mm"]
     band,neighbour = [sh.Polygon(p.displayed["points"]) for p in data.parts if p.id!=key]
     assert band.boundary.intersection(neighbour.boundary).length>6
     tip = sh.Polygon(part.displayed["points"]).boundary
-    assert min(tip.distance(poly.boundary) for poly in (band,neighbour))>.03
+    assert all(tip.intersects(poly.boundary) for poly in (band,neighbour))
+    h = History(data)
+    h.edit("keep ink",[key])
+    assert [p.displayed for p in h.result.parts]==[p.displayed for p in data.parts]
 
 
 def test_paired_cubics_reduce_curvature_jump_without_opening_join():

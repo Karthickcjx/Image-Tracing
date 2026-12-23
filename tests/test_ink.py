@@ -1,6 +1,7 @@
 import json
 
 import cv2
+import ezdxf
 import numpy as np
 import pytest
 import shapely as sh
@@ -45,6 +46,16 @@ def test_tip_repair_is_optional_and_shared_after_export(tmp_path,rotation):
     changed = history.result
     assert [p.displayed for p in changed.parts]!=original
     edges = changed.report["edges_fitted"]
+    for idx in repair["changes"]:
+        if len(edges[idx-1]["owners"])!=2:
+            continue
+        before = data.report["edges_fitted"][idx-1]["segments"]
+        after = edges[idx-1]["segments"]
+        for side in (0,-1):
+            if before[side]["points"][side]==after[side]["points"][side]:
+                assert np.allclose(_tangent(before[side],side),_tangent(after[side],side))
+        for a,b in zip(after,after[1:]):
+            assert np.allclose(_tangent(a,-1),_tangent(b,0))
     for part in changed.parts:
         assert np.array_equal(sample_loop(resolve(edges,part.displayed["edge_ids"])),part.displayed["points"])
     band,other = [sh.Polygon(p.displayed["points"]).boundary for p in changed.parts if p.id!=key]
@@ -55,17 +66,32 @@ def test_tip_repair_is_optional_and_shared_after_export(tmp_path,rotation):
     info = json.loads(path.with_suffix(".dxf.report.json").read_bytes())
     assert info["report"]["ink_repairs"][0]["status"]=="applied"
     assert len(info["exported_objects"])==3
+    curves = {}
+    for obj in ezdxf.readfile(path).modelspace():
+        meta = json.loads("".join(t.value for t in obj.get_xdata("FILIGREE")))
+        curves[meta["id"]] = sh.LineString([tuple(v)[:2] for v in obj.flattening(.00005)])
+    assert all(line.is_ring for line in curves.values())
+    exported_tip = curves.pop(key)
+    assert min(exported_tip.distance(line) for line in curves.values())>.03
+    assert sh.intersection(*curves.values(),grid_size=1e-7).length>6
     history.restore()
     assert pending(history.result,key) and [p.displayed for p in history.result.parts]==original
 
 
 @pytest.mark.parametrize("tip",[None,160])
-def test_genuine_tee_and_join_stay_connected(tip):
-    data = trace_components(drawing(tip),.03)
+@pytest.mark.parametrize("angle",[0,5,35,45,80])
+def test_genuine_tee_and_join_stay_connected(tip,angle):
+    image = drawing(tip)
+    if angle:
+        image = cv2.warpAffine(image,cv2.getRotationMatrix2D((160,150),angle,.75),
+                               (320,300),borderValue=255)
+    data = trace_components(image,.03)
     assert not data.report["ink_repairs"]
     assert not data.report["tip_clearance"]
     assert len(data.parts)==3
     assert any(len(n["ends"])>=3 for n in data.report["nodes"])
+    boundaries = [sh.Polygon(part.displayed["points"]).boundary for part in data.parts]
+    assert all(a.intersects(b) for i,a in enumerate(boundaries) for b in boundaries[:i])
 
 
 def test_no_separation_without_merged_foreground():
@@ -110,3 +136,47 @@ def test_band_repair_preserves_nodes_and_matches_slopes():
     edges[1]["segments"] = [dict(type="line",points=[[25,35],[25,10]])]
     edges[2]["segments"] = [dict(type="line",points=[[25,35],[60,35]])]
     assert _band(edges,[1,-2,3]) is None
+
+
+@pytest.mark.parametrize("rotation",[0,37,123])
+def test_band_cannot_transfer_a_kink_to_the_other_owner(rotation):
+    from types import SimpleNamespace
+    from engine.parts import Part,PartSet,curve
+
+    # A curved band shares its short middle seam with the top of a drop.
+    # The drop starts tangent to that seam, as on the pendant.
+    pitch = .03
+    matrix = cv2.getRotationMatrix2D((0,0),rotation,1)[:,:2]
+    def edge(points,owners):
+        xy = (np.asarray(points)@matrix.T+100)*pitch
+        kind = "spline" if len(xy)==4 else "line"
+        return dict(owners=owners,segments=[dict(type=kind,points=xy.tolist())],
+                    estimate_px=(xy/pitch).tolist())
+    edges = [
+        edge([[-17,-30],[0,0]],[1]),
+        edge([[0,0],[3.4,1.2],[7.3,3.3],[9,7]],[1,2]),
+        edge([[9,7],[19,10],[30,17],[39,24]],[1]),
+        edge([[39,24],[36,-25],[12,-34],[-17,-30]],[1]),
+        edge([[0,0],[-42.5,-15],[-6,63],[9,7]],[2]),
+    ]
+    for i,e in enumerate(edges,1):
+        e["id"] = i
+    def part(key,ids):
+        outline = dict(curve(sample_loop(resolve(edges,ids))),edge_ids=ids)
+        return Part(key,outline,outline)
+    data = PartSet([part(1,[1,2,3,4]),part(2,[5,-2])],[],[],[],
+                   dict(nodes=[],edges_fitted=edges,pitch=pitch,stroke_px=7.5))
+    mask = np.zeros((200,200),np.uint8)
+    cv2.circle(mask,(100,100),15,255,-1)
+    proposals(data,SimpleNamespace(base_mask=mask,report=dict(pad=0)))
+    assert not data.report["ink_repairs"]
+
+    # Previously saved proposals must pass the same check at acceptance.
+    changes = _band(edges,[1,2,3])
+    assert changes
+    data.report["ink_repairs"].append(dict(part=2,owners=[1,2],status="pending",
+                                          changes=changes,kind="Smooth shared band"))
+    h = History(data)
+    with pytest.raises(ValueError,match="sharpen"):
+        h.edit("repair ink",[2])
+    assert h.result is data and pending(data,2)

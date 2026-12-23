@@ -431,8 +431,8 @@ def balance_joins(edges,nodes,pitch,tol,install,details,limits):
                     edge["segments"] = original
 
 
-def separate_tips(edges,refs,width,tol,pitch,fixed,install):
-    """Give a freestanding loop clearance at a fused tip, never split a shared run."""
+def tip_candidates(edges,refs,width,tol,pitch,fixed):
+    """Estimate possible clearance without detaching a tip before review."""
     lines = [sh.LineString(np.vstack([sample_loop(e["segments"]),
               sample_segment(e["segments"][-1],.0002)[-1]])/pitch) for e in edges]
     tree = sh.STRtree(lines)
@@ -471,25 +471,7 @@ def separate_tips(edges,refs,width,tol,pitch,fixed,install):
         depth = (sh.get_coordinates(line)-tip)@inward
         if depth.max()<3*width or depth.min()<-width:
             continue
-        # Affine taper preserves tangent continuity, anchors the far side.
-        gap = line.distance(wall)
-        for step in (1.,.75,.5,.25):
-            shift = step*(target-gap)
-            def move(s):
-                q = np.asarray(s["points"])
-                scale = (depth.max()-(q-tip)@inward)/np.ptp(depth)
-                return dict(type=s["type"],points=(q+shift*scale[:,None]*inward).tolist())
-            seq = [move(s) for s in scaled(e["segments"],1/pitch)]
-            xy = dense(seq,.01)
-            new = sh.LineString(xy)
-            if new.distance(wall)<=gap+.05 or not new.is_ring:
-                continue
-            if max(_directed(a,b,tol-.01)[2] for a,b in
-                   ((e["estimate_px"],xy),(xy,e["estimate_px"])))>tol-.01:
-                continue
-            install(e,seq)
-            changes[part] = dict(before_px=gap,after_px=new.distance(wall),shift_px=shift)
-            break
+        changes[part] = dict(before_px=line.distance(wall))
     return changes
 
 
@@ -614,16 +596,11 @@ def trace_shared(image,pitch,mode="Balanced",adjust=100,verification=.045,baseli
     else:
         raise ValueError("Shared loops could not be rebuilt. Original graph remains available.")
     if components:
-        r["tip_clearance"] = separate_tips(edges,refs,r["stroke_px"],tol,pitch,fixed,install)
+        r["tip_clearance"] = tip_candidates(edges,refs,r["stroke_px"],tol,pitch,fixed)
         for part in result.parts:
             if part.id in r["tip_clearance"]:
-                idx = abs(refs[part.id][0])
-                for node in nodes:
-                    node["ends"] = [end for end in node["ends"] if end[0]!=idx]
-                    node["pairs"] = [pair for pair in node["pairs"] if all(end[0]!=idx for end in pair)]
                 part.flags.append("Possible tip contact")
                 part.review.append("TOPOLOGY")
-        nodes[:] = [node for node in nodes if node["ends"]]
         issues[:] = [i for i in issues if i["reason"]!="Verification limit exceeded"]
         issues.extend(dict(reason="Verification limit exceeded",point_px=e["estimate_px"][0].tolist(),
                            edge=e["id"]) for e in edges if not e["verified"])
