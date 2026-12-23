@@ -14,6 +14,12 @@ Choose **Components + overlaps** and trace again to apply these checks to a new 
 
 The estimate uses continuing strokes at junctions, exposed arcs and foreground coverage. Several different stacks can produce the same image. Check narrow tip clearances and the proposed order before using the curves. The inspection report records candidate foreground IDs, crossed outlines, reasons for review and any isolated tip adjustments in pixels. Saved projects keep their existing geometry until retraced.
 
+### Review merged ink
+
+In **Components + overlaps**, retrace the image and open **Check the parts**. The list puts **Merged ink** items first. Turn on **Suggestions**, select an item and press **Z**. Purple dashes preview a possible repair. Orange dashes show a separate hidden-edge suggestion.
+
+Press **Enter** to see the affected part numbers. Choose **Yes** to apply the repair across the shared curves, **No** to keep the current fit, or **Cancel** to decide later. You can also use **Fix**. Undo restores the previous curves. A pending repair never changes the CAD export. A dark contact alone cannot establish whether the designer intended a gap. Review the drawing and the proposed clearance before accepting. Existing saved traces need a fresh trace to generate these proposals.
+
 ### Inspect a drawing in Guided
 
 In **Check the parts**, select a component in the drawing or list and click **Part** or press **Z** to fill the canvas with the selection. Ctrl-click multiple parts to inspect them together. The same view transform applies to the image, traced curves and edit points.

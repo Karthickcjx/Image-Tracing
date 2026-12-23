@@ -258,4 +258,7 @@ def trace_components(image,pitch,mode="Balanced",adjust=100,min_area=.05,**optio
         result.report["reconnected_hairlines"] = dict(otsu=before["otsu"],threshold=threshold)
     result.report.update(requested_min_area=min_area,detail_area_cap_mm2=detail_area)
     _open_strokes(result)
-    return complete_components(result)
+    from .ink import proposals
+    complete_components(result)
+    proposals(result,prep)
+    return result

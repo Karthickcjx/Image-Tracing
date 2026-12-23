@@ -75,7 +75,10 @@ class History:
         p = lookup[ids[0]]
         poly = Polygon(p.displayed["points"])
         removed = set()
-        if action in ("group","ungroup") and len(ids)>1:
+        if action in ("repair ink","keep ink"):
+            from .ink import decide
+            decide(work,p.id,action=="repair ink")
+        elif action in ("group","ungroup") and len(ids)>1:
             groups = work.report.setdefault("groups",{})
             for key in ids:
                 groups.pop(key,None)
@@ -147,7 +150,7 @@ class History:
             work.report.pop("group_suggestions",None)
         for key in removed:
             work.report.get("groups",{}).pop(key,None)
-        if action in ("delete","merge","split","redraw","reject","front","back") or (
+        if action in ("delete","merge","split","redraw","reject","front","back","repair ink") or (
                 action=="accept" and p.outline.get("front_ids")):
             polys = hierarchy(work.parts)
             work.adjacency,work.overlap = [],[]

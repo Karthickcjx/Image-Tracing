@@ -126,6 +126,12 @@ class Canvas(QGraphicsView):
                         badge.setBrush(QColor("#8f3900"))
                         badge.setFlag(QGraphicsPathItem.ItemIgnoresTransformations)
                         badge.setPos(item.boundingRect().center())
+                if self.layers["Suggestions"] and h.ids:
+                    from engine.ink import pending
+                    repair = pending(data,h.ids[0])
+                    if repair:
+                        for points in repair["preview"]:
+                            self.line(points,"#7950db",False,True,3,h.pitch)
             if self.layers["Facet lines"]:
                 for edge in data.open_curves:
                     self.line(edge["points"],"#5654b4",div=h.pitch)

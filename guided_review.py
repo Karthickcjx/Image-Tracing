@@ -10,12 +10,15 @@ from PySide6.QtWidgets import QMenu,QInputDialog,QMessageBox,QListWidgetItem
 from engine.assistance import priority,Prompts
 from engine.local_ai import REGISTRY
 from engine.parts import TYPES
+from engine.ink import pending
 from guided_canvas import TOOLS
 
 WEIGHTS = REGISTRY.parent/"sam" if getattr(sys,"frozen",False) else Path(__file__).parent/"build/ai/sam"
 
 
 def reason(p,ai):
+    if "Merged ink" in p.flags:
+        return "Merged ink · Fix to review"
     if p.completed and "accepted" not in p.flags:
         fronts = p.outline.get("front_ids",[])
         if fronts:
@@ -63,7 +66,7 @@ class Review:
         self.bulk.setToolTip("Mark clear parts as reviewed without changing their shapes")
         self.queue.blockSignals(True)
         self.queue.clear()
-        order = sorted(priority(data),key=lambda p:p.id in self.done)
+        order = sorted(priority(data),key=lambda p:(p.id in self.done,"Merged ink" not in p.flags))
         selected = 0
         for p in order:
             ai = self.predictions.get(p.id)
@@ -182,6 +185,10 @@ class Review:
                         ("Split",lambda:self.set_tool("Split")),("Redraw",lambda:self.set_tool("Redraw")),
                         ("Delete",lambda:self.edit("delete")),("Accept suggestion",self.accept_item)]:
             menu.addAction(name,fn)
+        repair = pending(self.history.result,self.ids[0])
+        if repair:
+            menu.addAction("Apply · "+repair["kind"],lambda:self.edit("repair ink"))
+            menu.addAction("Keep original ink",lambda:self.edit("keep ink"))
         if self.lookup[self.ids[0]].completed:
             menu.addAction("Reject suggestion",lambda:self.edit("reject"))
         if self.ids[0] in self.predictions:
@@ -221,6 +228,16 @@ class Review:
         if not self.ids:
             return
         key = self.ids[0]
+        repair = pending(self.history.result,key)
+        if repair:
+            owners = ", ".join(map(str,repair["owners"]))
+            answer = QMessageBox.question(self,"Merged ink",
+                f"{repair['kind']}? This changes parts {owners}.\n"
+                "Yes applies the proposed repair. No keeps the original curves.",
+                QMessageBox.Yes|QMessageBox.No|QMessageBox.Cancel,QMessageBox.Cancel)
+            if answer!=QMessageBox.Cancel:
+                self.edit("repair ink" if answer==QMessageBox.Yes else "keep ink",review=key not in self.predictions)
+            return
         if self.lookup[key].completed and "accepted" not in self.lookup[key].flags:
             proposal = self.history.result.report.get("completions",{}).get(key)
             if isinstance(proposal,dict) and (proposal.get("crossings") or proposal.get("review_reasons")):
