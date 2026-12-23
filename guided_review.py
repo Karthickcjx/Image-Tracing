@@ -5,13 +5,13 @@ import sys
 
 from PySide6.QtCore import Qt,QEvent
 from PySide6.QtGui import QIcon,QCursor
-from PySide6.QtWidgets import QMenu,QInputDialog,QMessageBox,QListWidgetItem
+from PySide6.QtWidgets import QMenu,QInputDialog,QMessageBox,QListWidgetItem,QFileDialog
 
 from engine.assistance import priority,Prompts
 from engine.local_ai import REGISTRY
 from engine.parts import TYPES
 from engine.ink import pending
-from guided_canvas import TOOLS
+from guided_canvas import TOOLS,DEEPSKETCH_LAYER
 
 WEIGHTS = REGISTRY.parent/"sam" if getattr(sys,"frozen",False) else Path(__file__).parent/"build/ai/sam"
 
@@ -277,11 +277,27 @@ class Review:
             action.setCheckable(True)
             action.setChecked(val)
             action.toggled.connect(lambda checked,k=key:self.toggle_layer(k,checked))
+        menu.addAction("Load DeepSketch SVG (experimental)…",self.load_deepsketch)
         menu.addSeparator()
         for text in ["Blue · stones and beads","Purple · petals and scrolls","Teal · other shapes",
                      "Orange · selection","Dashes · suggested edge or AI type"]:
             menu.addAction(text).setEnabled(False)
         menu.exec(self.layers.mapToGlobal(self.layers.rect().bottomLeft()))
+
+    def load_deepsketch(self):
+        from engine.deepsketch import read_strokes
+        filename,_ = QFileDialog.getOpenFileName(self,"Preview DeepSketch strokes","","SVG (*_final.svg)")
+        if not filename:
+            return
+        sheet = self.canvas.sheet
+        try:
+            strokes = read_strokes(Path(filename),sheet.width(),sheet.height())
+        except (OSError,ValueError) as exc:
+            QMessageBox.warning(self,"DeepSketch preview unchanged",str(exc))
+            return
+        self.canvas.deepsketch = strokes
+        self.toggle_layer(DEEPSKETCH_LAYER,True)
+        self.notify("Check pink stroke alignment. Preview only, excluded from saves and exports.")
 
     def toggle_layer(self,key,on):
         self.canvas.layers[key] = on

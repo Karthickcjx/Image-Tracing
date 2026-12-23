@@ -6,6 +6,7 @@ from PySide6.QtWidgets import QGraphicsView, QGraphicsScene, QGraphicsPathItem, 
 COLORS = {"stone":"#0072b2","stone_seat":"#0072b2","pearl":"#0072b2","bead":"#0072b2",
           "petal":"#a34c91","teardrop":"#a34c91","scroll":"#a34c91"}
 TOOLS = dict(Select="V", Pick="P", Merge="M", Split="X", Redraw="R", Measure="D")
+DEEPSKETCH_LAYER = "DeepSketch (pink, preview only)"
 
 
 def pixmap(rgb):
@@ -43,8 +44,11 @@ class Canvas(QGraphicsView):
         self.marks = []
         self.layers = dict.fromkeys(["Image","Parts","Facet lines","Suggestions"],True)
         self.layers["Confidence"] = False
+        self.deepsketch = []
 
     def image(self,rgb):
+        self.deepsketch = []
+        self.layers.pop(DEEPSKETCH_LAYER,None)
         self.sheet = pixmap(rgb)
         self.thumbnail = self.sheet.scaled(125,100,Qt.KeepAspectRatio,Qt.SmoothTransformation)
         self.cursor_pos = QPointF(self.sheet.rect().center())
@@ -99,6 +103,9 @@ class Canvas(QGraphicsView):
             sheet.setTransformationMode(Qt.SmoothTransformation)
         if h.step == 3:
             data = h.history.result
+            if self.layers.get(DEEPSKETCH_LAYER):
+                for stroke in self.deepsketch:
+                    self.line(stroke,"#ed1475",width=2)
             if self.layers["Parts"]:
                 for p in data.parts:
                     if not p.visible:

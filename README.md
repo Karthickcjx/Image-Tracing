@@ -22,6 +22,18 @@ Press **Enter** to see the affected part numbers. Choose **Yes** to apply the re
 
 Isolated tips stay at their fitted positions until you accept a repair. A tip or pinched-loop proposal can separate an intentional join. Keep the original if the parts should touch. The tracer checks contacts against open details, other boundaries and retained hidden edges. It withholds a shared-band repair if it would sharpen a join on another outline. This can leave visible bends in a crowded junction. After a manual edit, a conflicting proposal may be refused when you apply it.
 
+### Compare DeepSketch strokes (experimental, source checkout)
+
+In **Check the parts → Layers → Load DeepSketch SVG**, select an existing
+`*_final.svg` from the same image. Toggle the pink preview in Layers. Hide Parts
+to inspect strokes against the original ink. Check alignment at several landmarks
+before using it to guide manual review. The preview clears on image or project
+load. Failed imports leave the previous view intact.
+
+Filigree runs no model here. The strokes supply no part ownership or reliable
+evidence of a gap. They cannot be selected, accepted, saved or exported.
+See the [supported SVG subset and pendant benchmark plan](docs/deepsketch.md).
+
 ### Inspect a drawing in Guided
 
 In **Check the parts**, select a component in the drawing or list and click **Part** or press **Z** to fill the canvas with the selection. Ctrl-click multiple parts to inspect them together. The same view transform applies to the image, traced curves and edit points.
