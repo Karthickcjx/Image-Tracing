@@ -283,9 +283,6 @@ class Layout:
             field.currentIndexChanged.connect(update_snap)
         update_snap()
         form.addWidget(self.snap)
-        from engine.deep import ready
-        if ready():
-            form.addWidget(button("Deep Vectorization · trial export",self.deep_trial))
         self.drawer.hide()
         self.advanced = button("Advanced",lambda:self.drawer.setVisible(self.advanced.isChecked()))
         self.advanced.setCheckable(True)

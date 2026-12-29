@@ -865,10 +865,6 @@ if __name__ == "__main__":
                                 data = guided_project.trace(test,.02,"Centreline",1.,2,30,window.method.currentText())
                                 ok = any(p.displayed.get("component_fit") for p in data.parts)
                                 export_parts(root/"components.3dm",data,6.8,source=dict(method="Synthetic",mm_per_px=.02))
-                                if "--deep-test" in sys.argv:
-                                    from engine.deep import trial
-                                    for kind in ("curve","line"):
-                                        trial(root/(kind+".3dm"),kind,test,.02,dict(method="Synthetic",mm_per_px=.02))
                         except Exception:
                             ok = False
                     app.exit(0 if ok else 4)
